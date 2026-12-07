@@ -1,36 +1,19 @@
 #include "Game.hpp"
 
 
-int Game::parallaxe(SDL_Renderer* rendu, float posx)
+
+
+
+
+void run(Game& game, float dx, float dy, float secondes, SDL_Renderer& rendu)
 {
-	std::array<BackGround::Calque, 3> calques = {
-		BackGround::Calque{ "2.2.png", 0.2 },
-		BackGround::Calque{ "2.6.png", 0.5 },
-		BackGround::Calque{ "2.9.png", 1.0 }
-	};
+	// Lire le fichier txt pour obtenir les informations sur le niveau
+	// afficher le niveau en fonction des informations lues
+	// afficher les ennemis en fonction des informations lues
+	// afficher le joueur en fonction des informations lues
+	// Player::move(dx, dy, secondes) // fonction de mouvement du joueur dans la classe Player qui recupere les nouvelles coordonnes du joueur
+	// Ennemies::move(secondes) // fonction de mouvement des ennemis dans la classe Ennemies qui recupere les nouvelles coordonnes des ennemis
+	// Player::shoot() // fonction de tir du joueur dans la classe Player qui recupere les nouvelles coordonnes des projectiles du joueur
+	// vérifier les collisions entre le joueur et les ennemis et leurs projectiles
 
-	const char* chemin = SDL_GetBasePath();
-	if (chemin == nullptr) {
-		std::cerr << "Erreur lors de la récupération du chemin de base : " << SDL_GetError() << std::endl;
-		return 1;
-	}
-
-	for (auto& calque : calques) {
-		std::string cheminComplet = std::string(chemin) + "/assets/" + calque.fichier;
-		calque.texture = IMG_LoadTexture(rendu, cheminComplet.c_str());
-		if (!calque.texture) {
-			std::cerr << "Erreur lors du chargement de l'image : " << SDL_GetError() << std::endl;
-			return 1;
-		}
-		calque.positionX = 0;
-	}
-
-	for (auto& calque : calques) {
-		calque.positionX -= posx * calque.facteur;
-		if (calque.positionX <= -800.0f) {
-			calque.positionX += 800.0f;
-		}
-		level1.chargerCalques(rendu, calque);
-	}
-	return 0;
 }

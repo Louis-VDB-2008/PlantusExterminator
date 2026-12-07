@@ -147,10 +147,12 @@ xcopy /E /I /Y "$(ProjetDir)assets" "$(TargetDir)assets\"</Command>
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="affichage.cpp" />
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="main.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="affichage.hpp" />
     <ClInclude Include="BackGround.hpp" />
     <ClInclude Include="Game.hpp" />
   </ItemGroup>

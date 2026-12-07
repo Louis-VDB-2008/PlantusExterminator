@@ -1,10 +1,10 @@
 #include <SDL3/SDL.h>
-#include <SDL3_image/SDL_image.h>
-#include <iostream>
+
 #include <cmath>
 #include <string>
+#include <algorithm>
 
-#include "Game.hpp"
+#include "affichage.hpp"
 
 int main()
 {
@@ -28,7 +28,7 @@ int main()
 
 	SDL_FRect rectangle = { 100.0f, 500.0f, 32.0f, 32.0f };
 
-
+	Uint64 precedent = SDL_GetTicksNS();
 	Game game;
 	bool continuer = true;
 	while (continuer) {
@@ -38,14 +38,25 @@ int main()
 				continuer = false;
 			}
 		}
+		if (!continuer) break;
+		const Uint64 maintenant = SDL_GetTicksNS();
+		const float dt = std::min((maintenant - precedent) / 1.0e9f, 0.05f);
+		precedent = maintenant;
+		const bool* touches = SDL_GetKeyboardState(nullptr);
+		const float dx = touches[SDL_SCANCODE_RIGHT] - touches[SDL_SCANCODE_LEFT];
+		const float dy = touches[SDL_SCANCODE_DOWN] - touches[SDL_SCANCODE_UP];
 
-		SDL_SetRenderDrawColor(rendu, 0.0f, 0.0f, 0.0f, 255.0f);
-		SDL_RenderClear(rendu);
-		SDL_SetRenderDrawColor(rendu, 255.0f, 0.0f, 0.0f, 255.0f);
-		SDL_RenderFillRect(rendu, &rectangle);
 
-		game.parallaxe(rendu, rectangle.x);
-		SDL_RenderPresent(rendu);
+		//game.parallaxe(rendu, rectangle.x);
+
+		run(game, dx, dy, dt, *rendu);
+		if (!dessiner(rendu, game)) {
+			SDL_Log("Dessin : %s", SDL_GetError());
+			break;
+		}
+		SDL_Delay(16);
+
+
 	}
 	SDL_DestroyRenderer(rendu);
 	SDL_DestroyWindow(fenetre);

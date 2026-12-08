@@ -5,6 +5,7 @@
 #include <algorithm>
 
 #include "affichage.hpp"
+#include <SDL3_image/SDL_image.h>
 
 int main()
 {
@@ -39,6 +40,25 @@ int main()
 	BackGround::Calque{ "2.1.png", 1.0 }
 	};
 
+	const char* chemin = SDL_GetBasePath();
+	if (!chemin) {
+		SDL_Log("Chemin de base : %s", SDL_GetError());
+		SDL_DestroyRenderer(rendu);
+		SDL_DestroyWindow(fenetre);
+		SDL_Quit();
+		return 1;
+	}
+
+	for (auto& calque : calques) {
+		std::string cheminComplet = std::string(chemin) + "/assets/" + calque.fichier;
+		calque.texture = IMG_LoadTexture(rendu, cheminComplet.c_str());
+		if (!calque.texture) {
+			std::cerr << "Erreur lors du chargement de l'image : " << SDL_GetError() << std::endl;
+			return 1;
+		}
+		calque.positionX = 0;
+	}
+
 	Uint64 precedent = SDL_GetTicksNS();
 	Game game;
 	bool continuer = true;
@@ -58,7 +78,7 @@ int main()
 		const float dy = touches[SDL_SCANCODE_DOWN] - touches[SDL_SCANCODE_UP];
 
 		run(game, dx, dy, dt, *rendu);
-		if (!dessiner(rendu, game, game.playerData, &calques)) {
+		if (!dessiner(rendu, game, game.playerData, &calques, maintenant)) {
 			SDL_Log("Dessin : %s", SDL_GetError());
 			break;
 		}
@@ -69,5 +89,10 @@ int main()
 	SDL_DestroyRenderer(rendu);
 	SDL_DestroyWindow(fenetre);
 	SDL_Quit();
+
+	for (int i = 0; i < calques.size(); ++i) {
+		SDL_DestroyTexture((calques)[i].texture);
+
+	}
 	return 0;
 }

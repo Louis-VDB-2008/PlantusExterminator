@@ -2,7 +2,9 @@
 #include <SDL3/SDL_filesystem.h>
 #include <SDL3_image/SDL_image.h>
 
+
 #include "affichage.hpp"
+
 
 namespace {
     bool remplir(SDL_Renderer* rendu, const Entity::entityData& r,
@@ -15,48 +17,32 @@ namespace {
 }
 
 
-int parallaxe(SDL_Renderer* rendu, int* posx, BackGround* level1, std::array<BackGround::Calque, 10>* calques)
+void parallaxe(SDL_Renderer* rendu, BackGround* level1, std::array<BackGround::Calque, 10>* calques, Uint64 t64)
 {
+	Uint64 t64_2 = SDL_GetTicksNS();
+	int t2 = static_cast<int>(t64_2 / 1.0e7f);
 
-	const char* chemin = SDL_GetBasePath();
-	if (chemin == nullptr) {
-		std::cerr << "Erreur lors de la récupération du chemin de base : " << SDL_GetError() << std::endl;
-		return 1;
-	}
-
+	int t = static_cast<int>(t64 / 1.0e9f);
 	for (auto& calque : *calques) {
-		std::string cheminComplet = std::string(chemin) + "/assets/" + calque.fichier;
-		calque.texture = IMG_LoadTexture(rendu, cheminComplet.c_str());
-		if (!calque.texture) {
-			std::cerr << "Erreur lors du chargement de l'image : " << SDL_GetError() << std::endl;
-			return 1;
-		}
-		calque.positionX = 0;
-	}
 
-	for (auto& calque : *calques) {
-		calque.positionX -= *posx * calque.facteur;
+		calque.positionX = -t2 * calque.facteur;
+		int decalage = calque.positionX;
+		int facteur = decalage / -800;
 		if (calque.positionX <= -800.0f) {
-			calque.positionX += 800.0f;
+			calque.positionX += 800.0f * facteur;
 		}
 		level1->chargerCalques(rendu, calque);
 	}
-	for (int i = 0; i < calques->size(); ++i) {
-		SDL_DestroyTexture((*calques)[i].texture);
-
-	}
-
-	return 0;
 }
 
-bool dessiner(SDL_Renderer* rendu, Game& game, Entity::entityData data, std::array<BackGround::Calque, 10>* calques)
+bool dessiner(SDL_Renderer* rendu, Game& game, Entity::entityData data, std::array<BackGround::Calque, 10>* calques, Uint64 t)
 {
 	const bool gagne = false;
 
 	if (!gagne && !remplir(rendu, data, 65, 220, 205)) {
 		return false;
 	}
-	//int result = parallaxe(rendu, &data.position_x, &game.level1, calques);
+	parallaxe(rendu, &game.level1, calques, t);
 	return remplir(rendu, data, 255, 180, 65) && SDL_RenderPresent(rendu);
 
 }

@@ -5,14 +5,7 @@
 
 
 #include "BackGround.hpp"
-//#include "Player.hpp"
-
-struct Player {
-	float x;
-	float y;
-	float w;
-	float h;
-}; // temporaire en attendant de créer une classe Player
+#include "Player.h"
 
 
 
@@ -21,7 +14,8 @@ inline constexpr int hauteurFenetre = 600;
 
 
 struct Game {
-    Player player{ 368, 268, 64, 64 };
+    Player player;
+    Entity::entityData playerData = player.initializePlayer(368, 268, 64, 64, 240.0f, 100, 10);
     BackGround level1;
 
 };

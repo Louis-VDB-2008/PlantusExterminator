@@ -1,6 +1,10 @@
 #include "Player.h"
 
-void Player::Move(float deltaTime, const float dx, const float dy, entityData data_P)
+void Player::Update(float deltaTime)
+{
+}
+
+void Player::Move(float deltaTime, const float dx, const float dy, Entity::entityData& data_P)
 {
     const float longueur = std::sqrt(dx * dx + dy * dy);
     if (longueur > 0.0f) {

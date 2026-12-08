@@ -26,7 +26,18 @@ int main()
 		return 1;
 	}
 
-	SDL_FRect rectangle = { 100.0f, 500.0f, 32.0f, 32.0f };
+	std::array<BackGround::Calque, 10> calques = {
+	BackGround::Calque{ "2.10.png", 0.2 },
+	BackGround::Calque{ "2.9.png", 0.2 },
+	BackGround::Calque{ "2.8.png", 0.3 },
+	BackGround::Calque{ "2.7.png", 0.3 },
+	BackGround::Calque{ "2.6.png", 0.4 },
+	BackGround::Calque{ "2.5.png", 0.5 },
+	BackGround::Calque{ "2.4.png", 0.6 },
+	BackGround::Calque{ "2.3.png", 0.7 },
+	BackGround::Calque{ "2.2.png", 1.0 },
+	BackGround::Calque{ "2.1.png", 1.0 }
+	};
 
 	Uint64 precedent = SDL_GetTicksNS();
 	Game game;
@@ -43,14 +54,11 @@ int main()
 		const float dt = std::min((maintenant - precedent) / 1.0e9f, 0.05f);
 		precedent = maintenant;
 		const bool* touches = SDL_GetKeyboardState(nullptr);
-		const float dx = touches[SDL_SCANCODE_RIGHT] - touches[SDL_SCANCODE_LEFT];
+		float dx = touches[SDL_SCANCODE_RIGHT] - touches[SDL_SCANCODE_LEFT];
 		const float dy = touches[SDL_SCANCODE_DOWN] - touches[SDL_SCANCODE_UP];
 
-
-		//game.parallaxe(rendu, rectangle.x);
-
 		run(game, dx, dy, dt, *rendu);
-		if (!dessiner(rendu, game)) {
+		if (!dessiner(rendu, game, game.playerData, &calques)) {
 			SDL_Log("Dessin : %s", SDL_GetError());
 			break;
 		}

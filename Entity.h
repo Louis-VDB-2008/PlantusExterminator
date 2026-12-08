@@ -15,10 +15,10 @@ public:
 	};
 
 
-	Entity();
-	~Entity();
+	Entity() {};
+	~Entity() {};
 	virtual void Update(float deltaTime) = 0;
-	virtual void Move(float deltaTime, const float dx, const float dy, entityData data) = 0;
+	virtual void Move(float deltaTime, const float dx, const float dy, entityData& data) = 0;
 	virtual void Attack(float deltaTime, entityData data) = 0;
 	
 	//getter

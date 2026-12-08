@@ -15,16 +15,13 @@ int Entity::getPosition(entityData& data)
 	return data.position_x;
 }
 
-void Entity::setPosition(entityData& data, int x, int y)
-{
-	data.position_x = x;
-	data.position_y = y;
-}
 
-int Entity::set_damage(entityData& data, int damage)
+void Entity::set_damage(entityData& data, int damage)
 {
 	data.life -= damage;
-	return data.life;
+	if (data.life < 0) {
+		data.life = 0;
+	}
 }
 
 int Entity::heal(entityData& data, int heal)

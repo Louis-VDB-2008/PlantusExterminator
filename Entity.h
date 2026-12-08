@@ -1,4 +1,5 @@
 #pragma once
+#include <cmath>
 class Entity
 {
 public:
@@ -12,22 +13,22 @@ public:
 		float speed;
 		int life;
 		int damage;
+		int type; // 0 = player, 1 = enemy
 	};
 
 
 	Entity() {};
 	~Entity() {};
-	virtual void Update(float deltaTime) = 0;
+	virtual void Update(float deltaTime, entityData& data) = 0;
 	virtual void Move(float deltaTime, const float dx, const float dy, entityData& data) = 0;
-	virtual void Attack(float deltaTime, entityData data) = 0;
+	virtual void Attack(float deltaTime, entityData data_, entityData data_target) = 0;
 	
 	//getter
 	int getLife(entityData& data);
 	bool isAlive(entityData& data);
 	int getPosition(entityData& data);
-	void setPosition(entityData& data, int x, int y); //pas sur si c utile
 
-	int set_damage(entityData& data, int damage);
+	void set_damage(entityData& data, int damage);
 	int heal(entityData& data, int heal);
 
 };

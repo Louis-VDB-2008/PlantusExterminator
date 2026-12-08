@@ -17,10 +17,17 @@ namespace {
 
 int parallaxe(SDL_Renderer* rendu, float* posx, BackGround* level1)
 {
-	std::array<BackGround::Calque, 3> calques = {
-		BackGround::Calque{ "2.2.png", 0.2 },
-		BackGround::Calque{ "2.6.png", 0.5 },
-		BackGround::Calque{ "2.9.png", 1.0 }
+	std::array<BackGround::Calque, 10> calques = {
+		BackGround::Calque{ "2.10.png", 0.2 },
+		BackGround::Calque{ "2.9.png", 0.2 },
+		BackGround::Calque{ "2.8.png", 0.3 },
+		BackGround::Calque{ "2.7.png", 0.3 },
+		BackGround::Calque{ "2.6.png", 0.4 },
+		BackGround::Calque{ "2.5.png", 0.5 },
+		BackGround::Calque{ "2.4.png", 0.6 },
+		BackGround::Calque{ "2.3.png", 0.7 },
+		BackGround::Calque{ "2.2.png", 1.0 },
+		BackGround::Calque{ "2.1.png", 1.0 }
 	};
 
 	const char* chemin = SDL_GetBasePath();
@@ -46,18 +53,22 @@ int parallaxe(SDL_Renderer* rendu, float* posx, BackGround* level1)
 		}
 		level1->chargerCalques(rendu, calque);
 	}
-	
+	for (int i = 0; i < calques.size(); ++i) {
+		SDL_DestroyTexture(calques[i].texture);
+
+	}
+
 	return 0;
 }
 
 bool dessiner(SDL_Renderer* rendu, Game& game)
 {
 	const bool gagne = false;
-	if (!SDL_SetRenderDrawColor(rendu, 20, gagne ? 95 : 30,
+/*	if (!SDL_SetRenderDrawColor(rendu, 20, gagne ? 95 : 30,
 		gagne ? 58 : 48, 255) ||
 		!SDL_RenderClear(rendu)) {
 		return false;
-	}
+	}*/
 	if (!gagne && !remplir(rendu, game.player, 65, 220, 205)) {
 		return false;
 	}

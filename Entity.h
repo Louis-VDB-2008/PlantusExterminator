@@ -25,7 +25,7 @@ public:
 	int getLife(entityData& data);
 	bool isAlive(entityData& data);
 	int getPosition(entityData& data);
-	void setPosition(entityData& data, int x, int y);
+	void setPosition(entityData& data, int x, int y); //pas sur si c utile
 
 	int set_damage(entityData& data, int damage);
 	int heal(entityData& data, int heal);

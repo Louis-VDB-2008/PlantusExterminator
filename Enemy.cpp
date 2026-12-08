@@ -1,9 +1,15 @@
 #include "Enemy.h"
 
-void Enemy::Move(float deltaTime, const float dx, float dy, entityData& data_E)
+void Enemy::Update(float deltaTime, Entity::entityData& data)
 {
-	dy = 0.0f; // Enemy only moves horizontally
-	data_E.position_x += dx * data_E.speed * deltaTime;
+	if (!isAlive(data))
+	{
+		bool enemyDead = true;  //if true destru enemi[i] and remove from vector
+	}
+}
+
+void Enemy::Attack(float deltaTime, Entity::entityData data_E, Entity::entityData data_target)
+{
 }
 
 void Enemy::spawnEnemy(int x, int y, int width, int height, float speed, int life, int damage)
@@ -13,3 +19,4 @@ void Enemy::spawnEnemy(int x, int y, int width, int height, float speed, int lif
 	};
 	enemyData.push_back(newEnemy);
 }
+

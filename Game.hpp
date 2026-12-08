@@ -16,7 +16,8 @@ inline constexpr int hauteurFenetre = 600;
 struct Game {
     Player player;
     Entity::entityData playerData = player.initializePlayer(368, 268, 64, 64, 240.0f, 100, 10);
-    BackGround level1;
+    BackGround level;
+    int niveau = 1;
 
 };
 

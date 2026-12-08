@@ -17,7 +17,7 @@ namespace {
 }
 
 
-void parallaxe(SDL_Renderer* rendu, BackGround* level1, std::array<BackGround::Calque, 10>* calques, Uint64 t64)
+void parallaxe(SDL_Renderer* rendu, BackGround* level, std::array<BackGround::Calque, 10>* calques, Uint64 t64)
 {
 	Uint64 t64_2 = SDL_GetTicksNS();
 	int t2 = static_cast<int>(t64_2 / 1.0e7f);
@@ -31,7 +31,7 @@ void parallaxe(SDL_Renderer* rendu, BackGround* level1, std::array<BackGround::C
 		if (calque.positionX <= -800.0f) {
 			calque.positionX += 800.0f * facteur;
 		}
-		level1->chargerCalques(rendu, calque);
+		level->chargerCalques(rendu, calque);
 	}
 }
 
@@ -42,7 +42,7 @@ bool dessiner(SDL_Renderer* rendu, Game& game, Entity::entityData data, std::arr
 	if (!gagne && !remplir(rendu, data, 65, 220, 205)) {
 		return false;
 	}
-	parallaxe(rendu, &game.level1, calques, t);
+	parallaxe(rendu, &game.level, calques, t);
 	return remplir(rendu, data, 255, 180, 65) && SDL_RenderPresent(rendu);
 
 }

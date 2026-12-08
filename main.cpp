@@ -27,7 +27,7 @@ int main()
 		return 1;
 	}
 
-	std::array<BackGround::Calque, 10> calques = {
+	std::array<BackGround::Calque, 10> niveau2 = {
 	BackGround::Calque{ "2.10.png", 0.2 },
 	BackGround::Calque{ "2.9.png", 0.2 },
 	BackGround::Calque{ "2.8.png", 0.3 },
@@ -49,7 +49,7 @@ int main()
 		return 1;
 	}
 
-	for (auto& calque : calques) {
+	for (auto& calque : niveau2) {
 		std::string cheminComplet = std::string(chemin) + "/assets/" + calque.fichier;
 		calque.texture = IMG_LoadTexture(rendu, cheminComplet.c_str());
 		if (!calque.texture) {
@@ -78,7 +78,7 @@ int main()
 		const float dy = touches[SDL_SCANCODE_DOWN] - touches[SDL_SCANCODE_UP];
 
 		run(game, dx, dy, dt, *rendu);
-		if (!dessiner(rendu, game, game.playerData, &calques, maintenant)) {
+		if (!dessiner(rendu, game, game.playerData, &niveau2, maintenant)) {
 			SDL_Log("Dessin : %s", SDL_GetError());
 			break;
 		}
@@ -90,8 +90,8 @@ int main()
 	SDL_DestroyWindow(fenetre);
 	SDL_Quit();
 
-	for (int i = 0; i < calques.size(); ++i) {
-		SDL_DestroyTexture((calques)[i].texture);
+	for (int i = 0; i < niveau2.size(); ++i) {
+		SDL_DestroyTexture((niveau2)[i].texture);
 
 	}
 	return 0;

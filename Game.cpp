@@ -11,7 +11,6 @@ void recommencer(Game& game)
 
 void run(Game& game, float dx, float dy, float secondes, SDL_Renderer& rendu)
 {
-
 	// Lire le fichier txt pour obtenir les informations sur le niveau
 	// afficher le niveau en fonction des informations lues
 	// afficher les ennemis en fonction des informations lues

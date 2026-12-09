@@ -7,8 +7,7 @@
 
 
 namespace {
-    bool remplir(SDL_Renderer* rendu, const Entity::entityData& r,
-        Uint8 rouge, Uint8 vert, Uint8 bleu)
+    bool remplir(SDL_Renderer* rendu, const Entity::entityData& r, Uint8 rouge, Uint8 vert, Uint8 bleu)
     {
         const SDL_FRect zone{ r.position_x, r.position_y, r.width, r.height };
         return SDL_SetRenderDrawColor(rendu, rouge, vert, bleu, 255)
@@ -35,13 +34,20 @@ void parallaxe(SDL_Renderer* rendu, BackGround* level, std::array<BackGround::Ca
 	}
 }
 
-bool dessiner(SDL_Renderer* rendu, Game& game, Entity::entityData data, std::array<BackGround::Calque, 10>* calques, Uint64 t)
+bool dessiner(SDL_Renderer* rendu, Game& game, Entity::entityData data, std::array<BackGround::Calque, 10>* calques, Uint64 t, std::vector<Entity::entityData> bulletsData)
 {
 	const bool gagne = false;
 
-	if (!gagne && !remplir(rendu, data, 65, 220, 205)) {
+	if (!gagne && !remplir(rendu, data, 0, 0, 255)) {
 		return false;
 	}
+	for (int i = 0; i < game.bulletsData.size(); i++) {
+		if (!gagne && !remplir(rendu, game.bulletsData[i], 255, 0, 0)) {
+			return false;
+		}
+	}
+
+
 	parallaxe(rendu, &game.level, calques, t);
 	return remplir(rendu, data, 255, 180, 65) && SDL_RenderPresent(rendu);
 

@@ -62,11 +62,16 @@ int main()
 	Uint64 precedent = SDL_GetTicksNS();
 	Game game;
 	bool continuer = true;
+	bool* PlayerShoot = false;
 	while (continuer) {
-		SDL_Event evenement;
-		while (SDL_PollEvent(&evenement)) {
-			if (evenement.type == SDL_EVENT_QUIT) {
+		SDL_Event e;
+		while (SDL_PollEvent(&e)) {
+			if (e.type == SDL_EVENT_QUIT) {
 				continuer = false;
+			}
+			if (e.type == SDL_EVENT_KEY_DOWN && !e.key.repeat &&
+				e.key.scancode == SDL_SCANCODE_SPACE) {
+				*PlayerShoot == true;
 			}
 		}
 		if (!continuer) break;
@@ -77,8 +82,8 @@ int main()
 		float dx = touches[SDL_SCANCODE_RIGHT] - touches[SDL_SCANCODE_LEFT];
 		const float dy = touches[SDL_SCANCODE_DOWN] - touches[SDL_SCANCODE_UP];
 
-		run(game, dx, dy, dt, *rendu);
-		if (!dessiner(rendu, game, game.playerData, &niveau2, maintenant)) {
+		run(game, dx, dy, dt, *rendu, PlayerShoot);
+		if (!dessiner(rendu, game, game.playerData, &niveau2, maintenant, game.bulletsData)) {
 			SDL_Log("Dessin : %s", SDL_GetError());
 			break;
 		}

@@ -9,7 +9,7 @@ void recommencer(Game& game)
 {
 }
 
-void run(Game& game, float dx, float dy, float secondes, SDL_Renderer& rendu)
+void run(Game& game, float dx, float dy, float secondes, SDL_Renderer& rendu, bool* PlayerShoot)
 {
 	// Lire le fichier txt pour obtenir les informations sur le niveau
 	// afficher le niveau en fonction des informations lues
@@ -17,7 +17,17 @@ void run(Game& game, float dx, float dy, float secondes, SDL_Renderer& rendu)
 	// afficher le joueur en fonction des informations lues
 	game.player.Move(secondes, dx, dy, game.playerData);
 	// Ennemies::move(secondes) // fonction de mouvement des ennemis dans la classe Ennemies qui recupere les nouvelles coordonnes des ennemis
-	// Player::shoot() // fonction de tir du joueur dans la classe Player qui recupere les nouvelles coordonnes des projectiles du joueur
+	
+	
+	if (*PlayerShoot == true) {
+		Bullet bullet(game.player.shoot(game.playerData));
+		game.bulletsData.push_back(bullet);
+		PlayerShoot = false;
+	}
+
+	for (int i = 0; i < game.bulletsData.size(); i++) {
+		game.bulletsData[i].Move(secondes, dx, dy, game.bulletsData[i]);
+	}
 	// vérifier les collisions entre le joueur et les ennemis et leurs projectiles
 
 }
@@ -28,8 +38,6 @@ bool victoire(const Game& game)
 }
 
 
-// fonction shoot qui creer une structure data de bullet, espace appele player.shoot
-// affichage afficher chaque bullet
 // dans run fonction qui fait bullet.move pour chaque bullet
 // hugo doit faire un tableau de bullet
 // appeler ennemis.shoot avec un timer

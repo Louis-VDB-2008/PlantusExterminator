@@ -29,8 +29,3 @@ Entity::entityData Enemi_basic::shoot(Entity::entityData data_E)
 			timer_move += 1;
 		}
 	}
-
-	std::vector<int> Enemi_basic::get_value() {
-		std::vector<int> value = { width, height, speed, life, damage };
-		return value;
-	}

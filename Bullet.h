@@ -3,7 +3,7 @@
 class Bullet: public Entity
 {
 public:
-	Bullet() {};
+	Bullet(Entity::entityData data){};
 	~Bullet() {};
 
 	void Update(float deltaTime, Entity::entityData& data) override;

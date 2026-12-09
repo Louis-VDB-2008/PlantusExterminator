@@ -12,5 +12,7 @@ public:
 	void spawnEnemy(int x, int y, int width, int height, float speed, int life, int damage, int type);
 	virtual Entity::entityData shoot(Entity::entityData data_E) = 0;
 
+	int enemy_cd_per_type[5] = {1000};
+
 };
 

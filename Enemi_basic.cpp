@@ -1,6 +1,6 @@
 #include "Enemi_basic.h"
 
-Entity::entityData Enemi_basic::shoot(float deltaTime, Entity::entityData data_E)
+Entity::entityData Enemi_basic::shoot(Entity::entityData data_E)
 {
 	Entity::entityData bulletData{
 		data_E.position_x + data_E.width / 2, // x position of the bullet (centered on the enemy)
@@ -10,22 +10,22 @@ Entity::entityData Enemi_basic::shoot(float deltaTime, Entity::entityData data_E
 		500.0f, // speed of the bullet
 		1, //not used
 		data_E.damage, // damage of the bullet (same as enemy)
-		1 // type of the bullet (1 = enemy)
+		1
 	};
 	return bulletData;
 }
 
 	void Enemi_basic::Move(float deltaTime, const float dx, const float dy, Entity::entityData & data_E)
 	{
-		if (timer == 500) {
-			timer = 0;
+		if (timer_move == 500) {
+			timer_move = 0;
 		}
-		if (timer < 250) {
+		if (timer_move < 250) {
 			data_E.position_y += data_E.speed * deltaTime;
-			timer += 1;
+			timer_move	 += 1;
 		}
-		else if (timer < 500) {
+		else if (timer_move < 500) {
 			data_E.position_y -= data_E.speed * deltaTime;
-			timer += 1;
+			timer_move += 1;
 		}
 	}

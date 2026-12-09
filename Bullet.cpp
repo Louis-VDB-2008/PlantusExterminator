@@ -12,18 +12,19 @@ bool Bullet::Update(float deltaTime, Entity::entityData& data)
 
 void Bullet::Move(float deltaTime, const float dx, const float dy, Entity::entityData& data_B)
 {
-	if (dx == 0 && dy == 0)
-	{
 		data_B.position_x += data_B.speed * deltaTime;
-	}
-	else
-	{
-		const float longueur = std::sqrt(dx * dx + dy * dy);
-		data_B.position_x += dx / longueur * data_B.speed * deltaTime;
-		data_B.position_y += dy / longueur * data_B.speed * deltaTime;
-	}
 }
 
 void Bullet::collisionDetection(Entity::entityData& data, Entity::entityData& data_target)
 {
+	if (data.position_x < data_target.position_x + data_target.width &&
+		data.position_x + data.width > data_target.position_x &&
+		data.position_y < data_target.position_y + data_target.height &&
+		data.position_y + data.height > data_target.position_y)
+	{
+		if (data.type != data_target.type)
+		{
+			Entity::set_damage(data_target, data.damage);
+		}
+	}
 }

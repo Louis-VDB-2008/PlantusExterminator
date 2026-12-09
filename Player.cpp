@@ -31,7 +31,7 @@ void Player::collisionDetection(Entity::entityData& data, Entity::entityData& da
 		data.position_y < data_target.position_y + data_target.height &&
 		data.position_y + data.height > data_target.position_y)
 	{
-		Entity::set_damage(data, data_target.damage);
+		Entity::set_damage(data_target, data.damage);
 	}
 }
 
@@ -46,7 +46,7 @@ Entity::entityData Player::shoot(Entity::entityData data_P)
 		500.0f, // speed of the bullet
 		1, //not used
 		data_P.damage, // damage of the bullet (same as player)
-		1
+		0
 	};
     return bulletData;
 }

@@ -94,7 +94,7 @@ int main()
 		const float dy = touches[SDL_SCANCODE_DOWN] - touches[SDL_SCANCODE_UP];
 
 		run(game, dx, dy, dt, *rendu, &PlayerShoot);
-		if (!dessiner(rendu, game, game.playerData, &niveau2, maintenant, game.bulletsData)) {
+		if (!dessiner(rendu, game, game.playerData, &niveau2, maintenant, game.bulletsData, game.Enemi_basicData)) {
 			SDL_Log("Dessin : %s", SDL_GetError());
 			break;
 		}

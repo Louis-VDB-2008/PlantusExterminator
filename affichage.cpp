@@ -34,7 +34,7 @@ void parallaxe(SDL_Renderer* rendu, BackGround* level, std::array<BackGround::Ca
 	}
 }
 
-bool dessiner(SDL_Renderer* rendu, Game& game, Entity::entityData data, std::array<BackGround::Calque, 10>* calques, Uint64 t, std::vector<Bullet> bulletsData)
+bool dessiner(SDL_Renderer* rendu, Game& game, Entity::entityData data, std::array<BackGround::Calque, 10>* calques, Uint64 t, std::vector<Bullet> bulletsData, std::vector<Enemi_basic> Enemi_basicData)
 {
 	const bool gagne = false;
 	parallaxe(rendu, &game.level, calques, t);
@@ -46,7 +46,11 @@ bool dessiner(SDL_Renderer* rendu, Game& game, Entity::entityData data, std::arr
 			return false;
 		}
 	}
-
+	for (int i = 0; i < game.Enemi_basicData.size(); i++) {
+		if (!gagne && !remplir(rendu, game.Enemi_basicData[i].data_E, 255, 0, 0)) {
+			return false;
+		}
+	}
 
 
 	return remplir(rendu, data, 255, 180, 65) && SDL_RenderPresent(rendu);

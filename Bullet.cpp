@@ -21,3 +21,7 @@ void Bullet::Move(float deltaTime, const float dx, const float dy, Entity::entit
 		data_B.position_y += dy / longueur * data_B.speed * deltaTime;
 	}
 }
+
+void Bullet::collisionDetection(Entity::entityData& data, Entity::entityData& data_target)
+{
+}

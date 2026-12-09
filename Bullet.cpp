@@ -4,7 +4,7 @@ bool Bullet::Update(float deltaTime, Entity::entityData& data)
 {
 	if(data.position_x < 0 || data.position_x > 800 || data.position_y < 0 || data.position_y > 600)
 	{
-		Bullet::~Bullet();
+		isAlive = false;
 		return true;
 	}
 	return false;

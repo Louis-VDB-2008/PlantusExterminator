@@ -3,7 +3,7 @@
 class Enemy : public Entity
 {
 public:
-	Enemy(Entity::entityData data) : Entity(data) {};
+	Enemy() {};
 	~Enemy() {};
 
 	std::vector<Entity::entityData> enemyData;

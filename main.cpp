@@ -7,6 +7,10 @@
 #include "affichage.hpp"
 #include <SDL3_image/SDL_image.h>
 
+
+
+
+
 int main()
 {
 
@@ -59,10 +63,17 @@ int main()
 		calque.positionX = 0;
 	}
 
+
+
 	Uint64 precedent = SDL_GetTicksNS();
 	Game game;
+
+	std::vector<std::vector<int>> coordonnes;
+	std::string cheminLevel = "C:/Users/lvandenbossche/Documents/Projects/PlantusExterminator/Level/2.txt";
+	ReadTXT(game, cheminLevel, coordonnes);
+
 	bool continuer = true;
-	bool* PlayerShoot = false;
+	bool PlayerShoot = false;
 	while (continuer) {
 		SDL_Event e;
 		while (SDL_PollEvent(&e)) {
@@ -71,7 +82,7 @@ int main()
 			}
 			if (e.type == SDL_EVENT_KEY_DOWN && !e.key.repeat &&
 				e.key.scancode == SDL_SCANCODE_SPACE) {
-				*PlayerShoot == true;
+				PlayerShoot = true;
 			}
 		}
 		if (!continuer) break;
@@ -82,7 +93,7 @@ int main()
 		float dx = touches[SDL_SCANCODE_RIGHT] - touches[SDL_SCANCODE_LEFT];
 		const float dy = touches[SDL_SCANCODE_DOWN] - touches[SDL_SCANCODE_UP];
 
-		run(game, dx, dy, dt, *rendu, PlayerShoot);
+		run(game, dx, dy, dt, *rendu, &PlayerShoot);
 		if (!dessiner(rendu, game, game.playerData, &niveau2, maintenant, game.bulletsData)) {
 			SDL_Log("Dessin : %s", SDL_GetError());
 			break;

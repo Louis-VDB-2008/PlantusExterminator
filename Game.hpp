@@ -7,6 +7,7 @@
 #include "BackGround.hpp"
 #include "Player.h"
 #include "Bullet.h"
+#include "Enemi_basic.h"
 
 
 
@@ -19,6 +20,7 @@ struct Game {
     Entity::entityData playerData = player.initializePlayer(368, 268, 64, 64, 240.0f, 100, 10);
     BackGround level;
     std::vector < Bullet > bulletsData{};
+    std::vector < Enemi_basic > Enemi_basicData{};
     int niveau = 1;
 
 };
@@ -26,3 +28,4 @@ struct Game {
 void recommencer(Game& game);
 void run(Game& game, float dx, float dy, float secondes, SDL_Renderer& rendu, bool* PlayerShoot);
 bool victoire(const Game& game);
+void ReadTXT(Game& game, const std::string& path, std::vector<std::vector<int>> coordonnes);

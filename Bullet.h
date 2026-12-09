@@ -12,5 +12,7 @@ public:
 	void Move(float deltaTime, const float dx, const float dy, Entity::entityData& data_B) override;
 	void collisionDetection(Entity::entityData& data, Entity::entityData& data_target) override;
 	Entity::entityData data_B;
+
+	bool isAlive = true;
 };
 

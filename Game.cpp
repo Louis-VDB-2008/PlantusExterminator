@@ -1,7 +1,47 @@
 #include "Game.hpp"
+#include <fstream>
+#include <iostream>
+#include <string>
 
+void SetEnnemies(Game& game, std::vector<std::vector<int>> coordonnes) {
+	int type = coordonnes[0][0];
+	int x = coordonnes[0][1];
+	int y = coordonnes[0][2];
+	int time = coordonnes[0][3];
+	Enemi_basic basic;
+	std::vector<int> ennemiValue;
+	if (type == 5) {
+		ennemiValue = basic.get_value();
+		Entity::entityData dataEnemi = basic.spawnEnemy(x, y, ennemiValue[0], ennemiValue[1], ennemiValue[2], ennemiValue[3], ennemiValue[4], type);
+		Enemi_basic::get_value();
+		game.Enemi_basicData.push_back(basic);
+	}
+	
+}
 
-
+void ReadTXT(Game& game, const std::string& path, std::vector<std::vector<int>> coordonnes) {
+	std::ifstream file(path);
+	if (!file.is_open()) {
+		throw std::runtime_error("Impossible d'ouvrir le fichier : " + path);
+	}
+	std::string b;
+	std::string line;
+	while (std::getline(file, line)) {
+		std::vector<int> coordonne;
+		int z = 0;
+		for (int i = 0; i < 4; i++) {
+			for (int y = 0; y < 3; y++) {
+				char a = line[y + i * 3 + z];
+				b += a;
+			}
+			coordonne.push_back(std::stoi(b));
+			z++;
+			b = "";
+		}
+		coordonnes.push_back(coordonne);
+	}
+	SetEnnemies(coordonnes);
+}
 
 
 
@@ -11,31 +51,39 @@ void recommencer(Game& game)
 
 void run(Game& game, float dx, float dy, float secondes, SDL_Renderer& rendu, bool* PlayerShoot)
 {
-	// Lire le fichier txt pour obtenir les informations sur le niveau
+
 	// afficher le niveau en fonction des informations lues
 	// afficher les ennemis en fonction des informations lues
 	// afficher le joueur en fonction des informations lues
 	game.player.Move(secondes, dx, dy, game.playerData);
 	// Ennemies::move(secondes) // fonction de mouvement des ennemis dans la classe Ennemies qui recupere les nouvelles coordonnes des ennemis
-	
-	
-	if (*PlayerShoot == true) {
+
+	if (*PlayerShoot == true)
+	{
 		Bullet bullet(game.player.shoot(game.playerData));
 		game.bulletsData.push_back(bullet);
-		PlayerShoot = false;
+		*PlayerShoot = false;
 	}
 
-	for (int i = 0; i < game.bulletsData.size(); i++) {
-		game.bulletsData[i].Move(secondes, dx, dy, game.bulletsData[i]);
+	for (int i = 0; i < game.bulletsData.size(); i++)
+	{
+ 		game.bulletsData[i].Move(secondes, dx, dy, game.bulletsData[i].data_B);
+		// vérifier les collisions entre le joueur et les ennemis et leurs projectile
+		game.bulletsData[i].Update(secondes, game.bulletsData[i].data_B);
 	}
-	// vérifier les collisions entre le joueur et les ennemis et leurs projectiles
+	for (int i = 0; i < game.bulletsData.size(); i++) {
+		if (!game.bulletsData[i].isAlive) {
+			game.bulletsData.erase(game.bulletsData.begin() + i);
+		}
+	}
 
 }
-
 bool victoire(const Game& game)
 {
 	return false;
 }
+
+
 
 
 // dans run fonction qui fait bullet.move pour chaque bullet

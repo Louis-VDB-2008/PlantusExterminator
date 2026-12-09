@@ -10,12 +10,12 @@ bool Enemy::Update(float deltaTime, Entity::entityData& data)
 	return true;
 }
 
-void Enemy::spawnEnemy(int x, int y, int width, int height, float speed, int life, int damage, int type)
+Entity::entityData Enemy::spawnEnemy(int x, int y, int width, int height, float speed, int life, int damage, int type)
 {
 	Entity::entityData newEnemy{
 		x, y, width, height, speed, life, damage, type
 	};
-	enemyData.push_back(newEnemy);
+	return newEnemy;
 }
 
 int score(Entity::entityData data) {

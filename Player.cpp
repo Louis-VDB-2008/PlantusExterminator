@@ -22,13 +22,19 @@ void Player::Move(float deltaTime, const float dx, const float dy, Entity::entit
     // data_P.position_y = std::clamp(data_P.position_y, 0.0f, 600.0f - data_P.height);
 }
 
-void Player::Attack(float deltaTime, entityData data_P, entityData data_target)
+void Player::collisionDetection(Entity::entityData& data, Entity::entityData& data_target)
 {
-    //bullet type dans game
-    //bullet type = 1 (joueur)
+	if (data.position_x < data_target.position_x + data_target.width &&
+		data.position_x + data.width > data_target.position_x &&
+		data.position_y < data_target.position_y + data_target.height &&
+		data.position_y + data.height > data_target.position_y)
+	{
+		Entity::set_damage(data, data_target.damage);
+	}
 }
 
-Entity::entityData Player::shoot(float deltaTime, Entity::entityData data_P)
+
+Entity::entityData Player::shoot(Entity::entityData data_P)
 {
 	Entity::entityData bulletData{
 		data_P.position_x + data_P.width / 2, // x position of the bullet (centered on the player)
@@ -38,7 +44,7 @@ Entity::entityData Player::shoot(float deltaTime, Entity::entityData data_P)
 		500.0f, // speed of the bullet
 		1, //not used
 		data_P.damage, // damage of the bullet (same as player)
-		1 // type of the bullet (1 = player)
+		1
 	};
     return bulletData;
 }

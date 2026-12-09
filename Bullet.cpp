@@ -21,12 +21,3 @@ void Bullet::Move(float deltaTime, const float dx, const float dy, Entity::entit
 		data_B.position_y += dy / longueur * data_B.speed * deltaTime;
 	}
 }
-
-void Bullet::Attack(float deltaTime, Entity::entityData data_B, Entity::entityData data_target)
-{
-	if(data_B.type != data_target.type )
-	{
-		Entity::set_damage(data_target, data_B.damage);
-		Bullet::~Bullet();
-	}
-}

@@ -14,7 +14,7 @@ public:
 		float speed;
 		int life;
 		int damage;
-		int type; // 0 = player, 1 = enemy
+		int type; // 0 = player, 2-6 = enemy, 1 bullet
 	};
 
 
@@ -22,7 +22,7 @@ public:
 	~Entity() {};
 	virtual void Update(float deltaTime, entityData& data) = 0;
 	virtual void Move(float deltaTime, const float dx, const float dy, entityData& data) = 0;
-	virtual void Attack(float deltaTime, entityData data_, entityData data_target) = 0;
+	virtual void collisionDetection(entityData& data, entityData& data_target) = 0;
 	
 	//getter
 	int getLife(entityData& data);

@@ -39,8 +39,8 @@ Entity::entityData Player::shoot(Entity::entityData data_P)
 	Entity::entityData bulletData{
 		data_P.position_x + data_P.width / 2, // x position of the bullet (centered on the player)
 		data_P.position_y, // top of the player
-		5,
-		10,
+		50,
+		100,
 		500.0f, // speed of the bullet
 		1, //not used
 		data_P.damage, // damage of the bullet (same as player)

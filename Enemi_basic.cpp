@@ -31,6 +31,6 @@ Entity::entityData Enemi_basic::shoot(Entity::entityData data_E)
 	}
 
 	std::vector<int> Enemi_basic::get_value() {
-		std::vector<int> value = { width, height, speed, life };
+		std::vector<int> value = { width, height, speed, life, damage };
 		return value;
 	}

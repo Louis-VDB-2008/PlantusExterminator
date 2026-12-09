@@ -7,7 +7,7 @@ public:
 
 	std::vector<Entity::entityData> enemyData;
 
-	void Update(float deltaTime, Entity::entityData& data) override;
+	bool Update(float deltaTime, Entity::entityData& data) override;
 	virtual void Move(float deltaTime, const float dx, const float dy, Entity::entityData& data_E) = 0;
 	void spawnEnemy(int x, int y, int width, int height, float speed, int life, int damage, int type);
 	virtual Entity::entityData shoot(Entity::entityData data_E) = 0;

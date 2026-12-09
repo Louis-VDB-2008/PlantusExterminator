@@ -20,7 +20,7 @@ public:
 
 	Entity() {};
 	~Entity() {};
-	virtual void Update(float deltaTime, entityData& data) = 0;
+	virtual bool Update(float deltaTime, entityData& data) = 0;
 	virtual void Move(float deltaTime, const float dx, const float dy, entityData& data) = 0;
 	virtual void collisionDetection(entityData& data, entityData& data_target) = 0;
 	

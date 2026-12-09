@@ -1,11 +1,13 @@
 #include "Bullet.h"
 
-void Bullet::Update(float deltaTime, Entity::entityData& data)
+bool Bullet::Update(float deltaTime, Entity::entityData& data)
 {
 	if(data.position_x < 0 || data.position_x > 800 || data.position_y < 0 || data.position_y > 600)
 	{
 		Bullet::~Bullet();
+		return true;
 	}
+	return false;
 }
 
 void Bullet::Move(float deltaTime, const float dx, const float dy, Entity::entityData& data_B)

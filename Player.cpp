@@ -1,11 +1,13 @@
 #include "Player.h"
 
-void Player::Update(float deltaTime, Entity::entityData& data)
+bool Player::Update(float deltaTime, Entity::entityData& data)
 {
 	if (!isAlive(data))
 	{
 		bool isDead = true;
+		return false;
 	}
+	return true;
 }
 
 void Player::Move(float deltaTime, const float dx, const float dy, Entity::entityData& data_P)

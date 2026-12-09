@@ -26,3 +26,14 @@ bool victoire(const Game& game)
 {
 	return false;
 }
+
+
+// fonction shoot qui creer une structure data de bullet, espace appele player.shoot
+// affichage afficher chaque bullet
+// dans run fonction qui fait bullet.move pour chaque bullet
+// hugo doit faire un tableau de bullet
+// appeler ennemis.shoot avec un timer
+// fonction qui verifie update pour pouvoir lancer le game over
+// ficheir txt, Ennemi::spawnEnemy(x,y, type), time 
+// assets pour player ennemi; zombies avec hélice, liane pour tenir la plante 
+// for (i in range taille ennemi) verifie update de ennemy[i] et le detruit 

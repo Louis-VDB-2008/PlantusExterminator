@@ -15,7 +15,7 @@ Entity::entityData Enemi_basic::shoot(Entity::entityData data_E)
 	return bulletData;
 }
 
-bool Enemi_basic::Update(float deltaTime, Entity::entityData& data)
+bool Enemi_basic::Update(Entity::entityData& data)
 {
 		if (!isAlive(data))
 		{

@@ -1,6 +1,6 @@
 #include "Bullet.h"
 
-bool Bullet::Update(float deltaTime, Entity::entityData& data)
+bool Bullet::Update(Entity::entityData& data)
 {
 	if(data.position_x < 0 || data.position_x > 800 || data.position_y < 0 || data.position_y > 600)
 	{

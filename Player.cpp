@@ -1,6 +1,6 @@
 #include "Player.h"
 
-bool Player::Update(float deltaTime, Entity::entityData& data)
+bool Player::Update(Entity::entityData& data)
 {
 	if (!isAlive(data))
 	{

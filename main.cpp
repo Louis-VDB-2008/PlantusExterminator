@@ -74,6 +74,7 @@ int main()
 
 	bool continuer = true;
 	bool PlayerShoot = false;
+	bool EnnemyShoot = false;
 	while (continuer) {
 		SDL_Event e;
 		while (SDL_PollEvent(&e)) {
@@ -84,6 +85,10 @@ int main()
 				e.key.scancode == SDL_SCANCODE_SPACE) {
 				PlayerShoot = true;
 			}
+			if (e.type == SDL_EVENT_KEY_DOWN && !e.key.repeat &&
+				e.key.scancode == SDL_SCANCODE_A) {
+				EnnemyShoot = true;
+			}
 		}
 		if (!continuer) break;
 		const Uint64 maintenant = SDL_GetTicksNS();
@@ -93,7 +98,7 @@ int main()
 		float dx = touches[SDL_SCANCODE_RIGHT] - touches[SDL_SCANCODE_LEFT];
 		const float dy = touches[SDL_SCANCODE_DOWN] - touches[SDL_SCANCODE_UP];
 
-		run(game, dx, dy, dt, *rendu, &PlayerShoot);
+		run(game, dx, dy, dt, *rendu, &PlayerShoot, &EnnemyShoot);
 		if (!dessiner(rendu, game, game.playerData, &niveau2, maintenant, game.bulletsData, game.Enemi_basicData)) {
 			SDL_Log("Dessin : %s", SDL_GetError());
 			break;

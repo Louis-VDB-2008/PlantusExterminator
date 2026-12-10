@@ -18,7 +18,7 @@ void SetEnnemies(Game& game, std::vector<std::vector<int>> coordonnes) {
 	int time = coordonnes[0][3];
 
 	std::vector<int> ennemiValue;
-	if (type == 5) {
+	if (type == 1) {
 		ennemiValue = get_value(5);
 		Entity::entityData dataEnemi = { x, y, ennemiValue[0], ennemiValue[1], ennemiValue[2], ennemiValue[3], ennemiValue[4], type };
 		Enemi_basic basic(dataEnemi);
@@ -56,9 +56,10 @@ void colisionCheck(Game& game)
 {
 	for (int i = 0; i < game.bulletsData.size(); i++) {
 		game.bulletsData[i].collisionDetection(game.bulletsData[i].data_B, game.playerData);
+		game.player.Update(game.playerData);
 		for (int y = 0; y < game.Enemi_basicData.size(); y++) {
 			game.bulletsData[i].collisionDetection(game.bulletsData[i].data_B, game.Enemi_basicData[y].data_E);
-/*			game.Enemi_basicData[y].Update(0.05, game.Enemi_basicData[y].data_E);*/
+			game.Enemi_basicData[y].Update(game.Enemi_basicData[y].data_E);
 		}
 	}
 	for (int i = 0; i < game.bulletsData.size(); i++) {
@@ -71,6 +72,9 @@ void colisionCheck(Game& game)
 			game.Enemi_basicData.erase(game.Enemi_basicData.begin() + i);
 		}
 	}
+	if (game.player.isDead) {
+		game.Enemi_basicData.erase(game.Enemi_basicData.begin());
+	}
 }
 
 
@@ -79,7 +83,7 @@ void recommencer(Game& game)
 {
 }
 
-void run(Game& game, float dx, float dy, float secondes, SDL_Renderer& rendu, bool* PlayerShoot)
+void run(Game& game, float dx, float dy, float secondes, SDL_Renderer& rendu, bool* PlayerShoot, bool* EnnemyShoot)
 {
 	game.player.Move(secondes, dx, dy, game.playerData);
 	// Ennemies::move(secondes) // fonction de mouvement des ennemis dans la classe Ennemies qui recupere les nouvelles coordonnes des ennemis
@@ -91,11 +95,18 @@ void run(Game& game, float dx, float dy, float secondes, SDL_Renderer& rendu, bo
 		*PlayerShoot = false;
 	}
 
+	if (*EnnemyShoot == true)
+	{
+		Bullet bullet(game.Enemi_basicData[0].shoot(game.Enemi_basicData[0].data_E));
+		game.bulletsData.push_back(bullet);
+		*EnnemyShoot = false;
+	}
+
 	for (int i = 0; i < game.bulletsData.size(); i++)
 	{
  		game.bulletsData[i].Move(secondes, dx, dy, game.bulletsData[i].data_B);
 		// vérifier les collisions entre le joueur et les ennemis et leurs projectile
-		game.bulletsData[i].Update(secondes, game.bulletsData[i].data_B);
+		game.bulletsData[i].Update(game.bulletsData[i].data_B);
 	}
 	for (int i = 0; i < game.bulletsData.size(); i++) {
 		if (!game.bulletsData[i].isAlive) {

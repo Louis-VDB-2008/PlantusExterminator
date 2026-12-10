@@ -52,6 +52,27 @@ void ReadTXT(Game& game, const std::string& path, std::vector<std::vector<int>> 
 	SetEnnemies(game, coordonnes);
 }
 
+void colisionCheck(Game& game)
+{
+	for (int i = 0; i < game.bulletsData.size(); i++) {
+		game.bulletsData[i].collisionDetection(game.bulletsData[i].data_B, game.playerData);
+		for (int y = 0; y < game.Enemi_basicData.size(); y++) {
+			game.bulletsData[i].collisionDetection(game.bulletsData[i].data_B, game.Enemi_basicData[y].data_E);
+/*			game.Enemi_basicData[y].Update(0.05, game.Enemi_basicData[y].data_E);*/
+		}
+	}
+	for (int i = 0; i < game.bulletsData.size(); i++) {
+		if (!game.bulletsData[i].isAlive) {
+			game.bulletsData.erase(game.bulletsData.begin() + i);
+		}
+	}
+	for (int i = 0; i < game.Enemi_basicData.size(); i++) {
+		if (game.Enemi_basicData[i].enemyDead) {
+			game.Enemi_basicData.erase(game.Enemi_basicData.begin() + i);
+		}
+	}
+}
+
 
 
 void recommencer(Game& game)
@@ -60,10 +81,6 @@ void recommencer(Game& game)
 
 void run(Game& game, float dx, float dy, float secondes, SDL_Renderer& rendu, bool* PlayerShoot)
 {
-
-	// afficher le niveau en fonction des informations lues
-	// afficher les ennemis en fonction des informations lues
-	// afficher le joueur en fonction des informations lues
 	game.player.Move(secondes, dx, dy, game.playerData);
 	// Ennemies::move(secondes) // fonction de mouvement des ennemis dans la classe Ennemies qui recupere les nouvelles coordonnes des ennemis
 
@@ -85,7 +102,7 @@ void run(Game& game, float dx, float dy, float secondes, SDL_Renderer& rendu, bo
 			game.bulletsData.erase(game.bulletsData.begin() + i);
 		}
 	}
-
+	colisionCheck(game);
 }
 bool victoire(const Game& game)
 {

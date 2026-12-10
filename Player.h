@@ -8,6 +8,7 @@ class Player : public Entity
 public:
 	Player() {};
 	~Player() {};
+	bool isDead = false;
 	bool Update(Entity::entityData& data) override;
 	void Move(float deltaTime, const float dx, const float dy, Entity::entityData& data_P) override;
 	void collisionDetection(Entity::entityData& data, Entity::entityData& data_target) override;

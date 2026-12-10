@@ -4,7 +4,7 @@ bool Player::Update(Entity::entityData& data)
 {
 	if (!isAlive(data))
 	{
-		bool isDead = true;
+		isDead = true;
 		return false;
 	}
 	return true;

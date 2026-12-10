@@ -15,6 +15,17 @@ Entity::entityData Enemi_basic::shoot(Entity::entityData data_E)
 	return bulletData;
 }
 
+bool Enemi_basic::Update(float deltaTime, Entity::entityData& data)
+{
+		if (!isAlive(data))
+		{
+			bool enemyDead = true;  //if true destroy enemy[i] and remove from vector
+			return false;
+		}
+		return true;
+
+}
+
 	void Enemi_basic::Move(float deltaTime, const float dx, const float dy, Entity::entityData & data_E)
 	{
 		if (timer_move == 500) {

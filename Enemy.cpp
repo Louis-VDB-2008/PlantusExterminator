@@ -1,15 +1,5 @@
 #include "Enemy.h"
 
-bool Enemy::Update(float deltaTime, Entity::entityData& data)
-{
-	if (!isAlive(data))
-	{
-		bool enemyDead = true;  //if true destroy enemy[i] and remove from vector
-		return false;
-	}
-	return true;
-}
-
 Entity::entityData Enemy::spawnEnemy(int x, int y, int width, int height, float speed, int life, int damage, int type)
 {
 	Entity::entityData newEnemy{

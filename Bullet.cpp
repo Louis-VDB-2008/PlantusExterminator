@@ -25,6 +25,7 @@ void Bullet::collisionDetection(Entity::entityData& data, Entity::entityData& da
 		if (data.type != data_target.type)
 		{
 			Entity::set_damage(data_target, data.damage);
+			isAlive = false;
 		}
 	}
 }

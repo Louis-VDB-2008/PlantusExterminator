@@ -22,6 +22,7 @@ struct Game {
     std::vector < Bullet > bulletsData{};
     std::vector < Enemi_basic > Enemi_basicData{};
     int niveau = 1;
+    bool gameOver = false;
 
 };
 

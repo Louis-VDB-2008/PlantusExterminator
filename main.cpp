@@ -25,11 +25,12 @@ int main()
 	SDL_Window* fenetre = nullptr;
 	SDL_Renderer* rendu = nullptr;
 
-	if (!SDL_CreateWindowAndRenderer("Decouverte SDL", windowWidth, windowHeight, 0, &fenetre, &rendu)) {
+	if (!SDL_CreateWindowAndRenderer("Game", windowWidth, windowHeight, 0, &fenetre, &rendu)) {
 		SDL_Log("Creation de la fenetre : %s", SDL_GetError());
 		SDL_Quit();
 		return 1;
 	}
+
 
 	std::array<BackGround::Calque, 10> niveau2 = {
 	BackGround::Calque{ "2.10.png", 0.2 },
@@ -104,8 +105,22 @@ int main()
 			break;
 		}
 		SDL_Delay(16);
+		if (game.gameOver) {
+			SDL_DestroyRenderer(rendu);
+			SDL_Renderer* renduGameOver = nullptr;
+			SDL_SetRenderDrawColor(renduGameOver, 255, 255, 255, 255);
+			if (!SDL_CreateWindowAndRenderer("Game Over", windowWidth, windowHeight, 0, &fenetre, &renduGameOver)) {
+				SDL_Log("Creation de la fenetre : %s", SDL_GetError());
+				SDL_Quit();
+				return 1;
+			}
+			SDL_SetRenderDrawColor(renduGameOver, 255, 0, 0, 255);
+			SDL_FRect zone = { 420.0f, 320.0f, 300, 400 };
+			SDL_RenderDebugText(renduGameOver, zone.x, zone.y, "Game Over");
 
-
+			SDL_RenderPresent(renduGameOver);
+			SDL_Delay(1000000000000);
+		}
 	}
 	SDL_DestroyRenderer(rendu);
 	SDL_DestroyWindow(fenetre);

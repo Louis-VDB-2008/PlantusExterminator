@@ -19,7 +19,7 @@ bool Enemi_basic::Update(float deltaTime, Entity::entityData& data)
 {
 		if (!isAlive(data))
 		{
-			bool enemyDead = true;  //if true destroy enemy[i] and remove from vector
+			enemyDead = true;  //if true destroy enemy[i] and remove from vector
 			return false;
 		}
 		return true;

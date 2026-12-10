@@ -29,3 +29,4 @@ void recommencer(Game& game);
 void run(Game& game, float dx, float dy, float secondes, SDL_Renderer& rendu, bool* PlayerShoot);
 bool victoire(const Game& game);
 void ReadTXT(Game& game, const std::string& path, std::vector<std::vector<int>> coordonnes);
+void colisionCheck(Game& game);

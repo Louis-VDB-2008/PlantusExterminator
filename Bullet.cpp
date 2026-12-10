@@ -12,7 +12,12 @@ bool Bullet::Update(Entity::entityData& data)
 
 void Bullet::Move(float deltaTime, const float dx, const float dy, Entity::entityData& data_B)
 {
+	if (data_B.type == 0) { // Player bullet
 		data_B.position_x += data_B.speed * deltaTime;
+	}
+	if (data_B.type == 1) { // Enemy bullet
+		data_B.position_x -= data_B.speed * deltaTime;
+	}
 }
 
 void Bullet::collisionDetection(Entity::entityData& data, Entity::entityData& data_target)

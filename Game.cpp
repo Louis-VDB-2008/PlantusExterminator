@@ -4,9 +4,15 @@
 #include <string>
 
 std::vector<int> get_value(int type) {
-	if (type == 5) {
-		std::vector<int> value = { 50, 50, 100, 1, 1 };
-		return value;
+	switch (type) {
+		case 2: {
+			std::vector<int> value = { 50, 50, 100, 1, 1 };  // width, height, speed, life, damage
+			return value;
+		}
+		case 3: {
+			std::vector<int> value = { 50, 50, 120, 2, 1 };
+			return value;
+		}
 	}
 }
 
@@ -19,12 +25,21 @@ void SetEnnemies(Game& game, std::vector<std::vector<int>> coordonnes) {
 		int time = coordonnes[i][3];
 
 		std::vector<int> ennemiValue;
-		if (type == 1) {
-			ennemiValue = get_value(5);
+
+		//type 2 = basic, type 3 = doubleShot
+		if (type == 2) {
+			ennemiValue = get_value(2);
 			Entity::entityData dataEnemi = { x, y, ennemiValue[0], ennemiValue[1], ennemiValue[2], ennemiValue[3], ennemiValue[4], type };
 			Enemi_basic basic(dataEnemi);
 
 			game.Enemi_basicData.push_back(basic);
+		}
+		if (type == 3) {
+			ennemiValue = get_value(3);
+			Entity::entityData dataEnemi = { x, y, ennemiValue[0], ennemiValue[1], ennemiValue[2], ennemiValue[3], ennemiValue[4], type };
+			Enemi_doubleShot doubleShot(dataEnemi);
+
+			game.Enemi_doubleShotData.push_back(doubleShot);
 		}
 	}
 }
@@ -62,6 +77,10 @@ void colisionCheck(Game& game)
 			game.bulletsData[i].collisionDetection(game.bulletsData[i].data_B, game.Enemi_basicData[y].data_E);
 			game.Enemi_basicData[y].Update(game.Enemi_basicData[y].data_E);
 		}
+		for (int z = 0; z < game.Enemi_doubleShotData.size(); z++) {
+			game.bulletsData[i].collisionDetection(game.bulletsData[i].data_B, game.Enemi_doubleShotData[z].data_E);
+			game.Enemi_doubleShotData[z].Update(game.Enemi_doubleShotData[z].data_E);
+		}
 	}
 	for (int i = 0; i < game.bulletsData.size(); i++) {
 		if (!game.bulletsData[i].isAlive) {
@@ -71,6 +90,12 @@ void colisionCheck(Game& game)
 	for (int i = 0; i < game.Enemi_basicData.size(); i++) {
 		if (game.Enemi_basicData[i].enemyDead) {
 			game.Enemi_basicData.erase(game.Enemi_basicData.begin() + i);
+			game.score += 10;
+		}
+	}
+	for (int i = 0; i < game.Enemi_doubleShotData.size(); i++) {
+		if (game.Enemi_doubleShotData[i].enemyDead) {
+			game.Enemi_doubleShotData.erase(game.Enemi_doubleShotData.begin() + i);
 			game.score += 10;
 		}
 	}

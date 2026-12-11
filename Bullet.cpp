@@ -27,8 +27,12 @@ void Bullet::collisionDetection(Entity::entityData& data, Entity::entityData& da
 		data.position_y < data_target.position_y + data_target.height &&
 		data.position_y + data.height > data_target.position_y)
 	{
-		if (data.type != data_target.type)
+		if (data.type != 0 && data_target.type == 0)
 		{
+			Entity::set_damage(data_target, data.damage);
+			isAlive = false;
+		}
+		else if (data.type == 0 && data_target.type >= 2) {
 			Entity::set_damage(data_target, data.damage);
 			isAlive = false;
 		}

@@ -10,7 +10,7 @@ Entity::entityData Enemi_basic::shoot(Entity::entityData data_E)
 		500.0f, // speed of the bullet
 		1, //not used
 		data_E.damage, // damage of the bullet (same as enemy)
-		1
+		1  //type = 1 for enemy bullet
 	};
 	return bulletData;
 }

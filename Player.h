@@ -12,6 +12,7 @@ public:
 	bool Update(Entity::entityData& data) override;
 	void Move(float deltaTime, const float dx, const float dy, Entity::entityData& data_P) override;
 	void collisionDetection(Entity::entityData& data, Entity::entityData& data_target) override;
+	void change_weapon(Entity::entityData& data);  //increase damage with a limit at 10
 
 	// create a bullet from player
 	Entity::entityData shoot(Entity::entityData data_P);

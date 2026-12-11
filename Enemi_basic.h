@@ -12,6 +12,6 @@ public:
 	Entity::entityData data_E;
 
 	bool enemyDead = false;
-	int timer_move = 200;
+	int timer_move = 120;
 };
 

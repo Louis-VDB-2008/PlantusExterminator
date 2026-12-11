@@ -11,6 +11,7 @@ class Enemi_Tank : public Enemy
 	void Move(float deltaTime, const float dx, const float dy, Entity::entityData& data_E) override;
 	Entity::entityData shoot(Entity::entityData data_E) override;
 	bool Update(Entity::entityData& data) override;
+	void get_hit();    //exlusive at Tank, animation when hit
 
 	Entity::entityData data_E;
 	bool enemyDead = false;

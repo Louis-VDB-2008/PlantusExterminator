@@ -35,6 +35,16 @@ void Player::collisionDetection(Entity::entityData& data, Entity::entityData& da
 	}
 }
 
+void Player::change_weapon(Entity::entityData& data)
+{
+	if (data.damage <= 10) {
+		data.damage += 3;
+		if (data.damage < 10) {
+			data.damage = 10;
+		}
+	}
+}
+
 
 Entity::entityData Player::shoot(Entity::entityData data_P)
 {

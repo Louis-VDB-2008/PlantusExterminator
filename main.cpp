@@ -7,8 +7,28 @@
 #include "affichage.hpp"
 #include <SDL3_image/SDL_image.h>
 
+void ChargerNiveau(std::vector <BackGround::Calque> niveau, int niveaux) {
+	niveau.clear();
+	switch (niveaux) {
+	case '1': {
+		break;
+	}
+	case '2': {
+		std::vector<BackGround::Calque> niveau2 = {
+	BackGround::Calque{ "2.9.png", 0.2 },
+	BackGround::Calque{ "2.8.png", 0.3 },
+	BackGround::Calque{ "2.7.png", 0.3 },
+	BackGround::Calque{ "2.6.png", 0.4 },
+	BackGround::Calque{ "2.5.png", 0.5 },
+	BackGround::Calque{ "2.4.png", 0.6 },
+	BackGround::Calque{ "2.3.png", 0.7 },
+	BackGround::Calque{ "2.2.png", 1.0 },
+	BackGround::Calque{ "2.1.png", 1.0 }
+		};
+	}
+	}
 
-
+}
 
 
 int main()
@@ -30,18 +50,7 @@ int main()
 		return 1;
 	}
 
-	std::array<BackGround::Calque, 10> niveau2 = {
-	BackGround::Calque{ "2.10.png", 0.2 },
-	BackGround::Calque{ "2.9.png", 0.2 },
-	BackGround::Calque{ "2.8.png", 0.3 },
-	BackGround::Calque{ "2.7.png", 0.3 },
-	BackGround::Calque{ "2.6.png", 0.4 },
-	BackGround::Calque{ "2.5.png", 0.5 },
-	BackGround::Calque{ "2.4.png", 0.6 },
-	BackGround::Calque{ "2.3.png", 0.7 },
-	BackGround::Calque{ "2.2.png", 1.0 },
-	BackGround::Calque{ "2.1.png", 1.0 }
-	};
+
 
 	const char* chemin = SDL_GetBasePath();
 	if (!chemin) {

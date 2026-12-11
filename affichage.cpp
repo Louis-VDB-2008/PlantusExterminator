@@ -35,6 +35,19 @@ void parallaxe(SDL_Renderer* rendu, BackGround* level, std::array<BackGround::Ca
 	}
 }
 
+void afficherParametre(SDL_Renderer* rendu, Game& game) {
+	std::vector<const char*> Stat;
+	std::string Score = "Score : " + std::to_string(game.score);
+	Stat.push_back(Score.c_str());
+	std::string Life = "Vie restante : " + std::to_string(game.playerData.life);
+	Stat.push_back(Life.c_str());
+
+	SDL_SetRenderDrawColor(rendu, 255, 0, 0, 255);
+	for (int i = 0; i < Stat.size(); i++) {
+		SDL_RenderDebugText(rendu, 20, 20+i*10, Stat[i]);
+	}
+}
+
 bool dessiner(SDL_Renderer* rendu, Game& game, Entity::entityData data, std::array<BackGround::Calque, 10>* calques, Uint64 t, std::vector<Bullet> bulletsData, std::vector<Enemi_basic> Enemi_basicData)
 {
 	const bool gagne = false;
@@ -52,10 +65,9 @@ bool dessiner(SDL_Renderer* rendu, Game& game, Entity::entityData data, std::arr
 			return false;
 		}
 	}
-	std::string str = std::to_string(game.score);
-	const char* Score = str.c_str();
-	SDL_SetRenderDrawColor(rendu, 255, 0, 0, 255);
-	SDL_RenderDebugText(rendu, 20, 20, Score);
+
+	afficherParametre(rendu, game);
+
 
 	return remplir(rendu, data, 255, 180, 65) && SDL_RenderPresent(rendu);
 

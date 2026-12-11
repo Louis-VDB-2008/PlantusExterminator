@@ -28,15 +28,15 @@ bool Enemi_basic::Update(Entity::entityData& data)
 
 	void Enemi_basic::Move(float deltaTime, const float dx, const float dy, Entity::entityData & data_E)
 	{
-		if (timer_move == 500) {
+		if (timer_move == 400) {
 			timer_move = 0;
 		}
-		if (timer_move < 250) {
-			data_E.position_y += data_E.speed * deltaTime;
+		if (timer_move < 200) {
+			data_E.position_y -= data_E.speed * deltaTime;
 			timer_move	 += 1;
 		}
-		else if (timer_move < 500) {
-			data_E.position_y -= data_E.speed * deltaTime;
+		else if (timer_move < 400) {
+			data_E.position_y += data_E.speed * deltaTime;
 			timer_move += 1;
 		}
 	}

@@ -72,7 +72,6 @@ void colisionCheck(Game& game)
 			game.Enemi_basicData.erase(game.Enemi_basicData.begin() + i);
 		}
 	}
-	game.player.isDead = true;
 	if (game.player.isDead) {
 		game.gameOver = true;
 	}

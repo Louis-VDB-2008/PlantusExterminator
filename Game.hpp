@@ -17,13 +17,13 @@ inline constexpr int hauteurFenetre = 600;
 
 struct Game {
     Player player;
-    Entity::entityData playerData = player.initializePlayer(368, 268, 64, 64, 240.0f, 100, 10);
+    Entity::entityData playerData = player.initializePlayer(368, 268, 64, 64, 240.0f, 1, 10); // x, y, w, h, speed, life, damage
     BackGround level;
     std::vector < Bullet > bulletsData{};
     std::vector < Enemi_basic > Enemi_basicData{};
     int niveau = 1;
     bool gameOver = false;
-
+    int score = 0;
 };
 
 void recommencer(Game& game);

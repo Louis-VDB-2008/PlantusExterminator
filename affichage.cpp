@@ -1,6 +1,7 @@
 
 #include <SDL3/SDL_filesystem.h>
 #include <SDL3_image/SDL_image.h>
+#include <string>
 
 
 #include "affichage.hpp"
@@ -51,7 +52,10 @@ bool dessiner(SDL_Renderer* rendu, Game& game, Entity::entityData data, std::arr
 			return false;
 		}
 	}
-
+	std::string str = std::to_string(game.score);
+	const char* Score = str.c_str();
+	SDL_SetRenderDrawColor(rendu, 255, 0, 0, 255);
+	SDL_RenderDebugText(rendu, 20, 20, Score);
 
 	return remplir(rendu, data, 255, 180, 65) && SDL_RenderPresent(rendu);
 

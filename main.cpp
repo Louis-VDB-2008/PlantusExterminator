@@ -76,11 +76,6 @@ int main()
 		return 1;
 	}
 
-
-
-
-
-
 	Uint64 precedent = SDL_GetTicksNS();
 	Game game;
 
@@ -89,7 +84,7 @@ int main()
 
 	std::vector<std::vector<int>> coordonnes;
 	std::string cheminLevel = "C:/Users/lvandenbossche/Documents/Projects/PlantusExterminator/Level/2.txt";
-	ReadTXT(game, cheminLevel, coordonnes);
+	coordonnes = ReadTXT(game, cheminLevel, coordonnes);
 
 	bool continuer = true;
 	bool PlayerShoot = false;
@@ -116,8 +111,7 @@ int main()
 		const bool* touches = SDL_GetKeyboardState(nullptr);
 		float dx = touches[SDL_SCANCODE_RIGHT] - touches[SDL_SCANCODE_LEFT];
 		const float dy = touches[SDL_SCANCODE_DOWN] - touches[SDL_SCANCODE_UP];
-
-		run(game, dx, dy, dt, *rendu, &PlayerShoot, &EnnemyShoot);
+		run(game, dx, dy, dt, *rendu, &PlayerShoot, &EnnemyShoot, coordonnes);
 		if (!dessiner(rendu, game, game.playerData, &niveau, maintenant, game.bulletsData, game.Enemi_basicData)) {
 			SDL_Log("Dessin : %s", SDL_GetError());
 			break;

@@ -77,6 +77,5 @@ bool dessiner(SDL_Renderer* rendu, Game& game, Entity::entityData data, std::vec
 
 	afficherParametre(rendu, game);
 
-	SDL_SetRenderDrawColor(rendu, 52, 152, 219, 255);
 	return remplir(rendu, data, 255, 180, 65) && SDL_RenderPresent(rendu);
 }

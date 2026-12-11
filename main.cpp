@@ -13,7 +13,6 @@
 
 int main()
 {
-
 	constexpr double windowWidth = 800.0;
 	constexpr double windowHeight = 600.0;
 
@@ -30,7 +29,6 @@ int main()
 		SDL_Quit();
 		return 1;
 	}
-
 
 	std::array<BackGround::Calque, 10> niveau2 = {
 	BackGround::Calque{ "2.10.png", 0.2 },

@@ -23,7 +23,7 @@ struct Game {
     std::vector < Enemi_basic > Enemi_basicData{};
     int niveau = 1;
     bool gameOver = false;
-
+    int score = 0;
 };
 
 void recommencer(Game& game);

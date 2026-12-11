@@ -12,20 +12,21 @@ std::vector<int> get_value(int type) {
 
 
 void SetEnnemies(Game& game, std::vector<std::vector<int>> coordonnes) {
-	int type = coordonnes[0][0];
-	int x = coordonnes[0][1];
-	int y = coordonnes[0][2];
-	int time = coordonnes[0][3];
+	for (int i = 0; i < coordonnes.size(); i++) {
+		int type = coordonnes[i][0];
+		int x = coordonnes[i][1];
+		int y = coordonnes[i][2];
+		int time = coordonnes[i][3];
 
-	std::vector<int> ennemiValue;
-	if (type == 1) {
-		ennemiValue = get_value(5);
-		Entity::entityData dataEnemi = { x, y, ennemiValue[0], ennemiValue[1], ennemiValue[2], ennemiValue[3], ennemiValue[4], type };
-		Enemi_basic basic(dataEnemi);
+		std::vector<int> ennemiValue;
+		if (type == 1) {
+			ennemiValue = get_value(5);
+			Entity::entityData dataEnemi = { x, y, ennemiValue[0], ennemiValue[1], ennemiValue[2], ennemiValue[3], ennemiValue[4], type };
+			Enemi_basic basic(dataEnemi);
 
-		game.Enemi_basicData.push_back(basic);
+			game.Enemi_basicData.push_back(basic);
+		}
 	}
-	
 }
 
 void ReadTXT(Game& game, const std::string& path, std::vector<std::vector<int>> coordonnes) {
@@ -70,6 +71,7 @@ void colisionCheck(Game& game)
 	for (int i = 0; i < game.Enemi_basicData.size(); i++) {
 		if (game.Enemi_basicData[i].enemyDead) {
 			game.Enemi_basicData.erase(game.Enemi_basicData.begin() + i);
+			game.score += 10;
 		}
 	}
 	if (game.player.isDead) {
@@ -97,9 +99,11 @@ void run(Game& game, float dx, float dy, float secondes, SDL_Renderer& rendu, bo
 
 	if (*EnnemyShoot == true)
 	{
-		Bullet bullet(game.Enemi_basicData[0].shoot(game.Enemi_basicData[0].data_E));
-		game.bulletsData.push_back(bullet);
-		*EnnemyShoot = false;
+		for (int i = 0; i < game.Enemi_basicData.size(); i++) {
+			Bullet bullet(game.Enemi_basicData[i].shoot(game.Enemi_basicData[i].data_E));
+			game.bulletsData.push_back(bullet);
+			*EnnemyShoot = false;
+		}
 	}
 
 	for (int i = 0; i < game.bulletsData.size(); i++)

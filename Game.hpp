@@ -27,6 +27,7 @@ struct Game {
 /*    std::vector < Enemi_basic > Enemi_basicData{};
     std::vector < Enemi_doubleShot > Enemi_doubleShotData{};*/
     int niveau = 1;
+    bool prochainNiveau = true;
     bool gameOver = false;
     int score = 0;
     int precedant = 0;

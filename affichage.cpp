@@ -56,6 +56,7 @@ void afficherParametre(SDL_Renderer* rendu, Game& game) {
 
 bool dessiner(SDL_Renderer* rendu, Game& game, Entity::entityData data, std::vector<BackGround::Calque>* calques, Uint64 t, std::vector<Bullet> bulletsData, std::vector<std::unique_ptr<Enemy>>& EnnemiData)
 {
+	SDL_RenderClear(rendu);
 	const bool gagne = false;
 	parallaxe(rendu, &game.level, calques, t);
 	if (!gagne && !remplir(rendu, data, 0, 0, 255)) {
@@ -76,6 +77,6 @@ bool dessiner(SDL_Renderer* rendu, Game& game, Entity::entityData data, std::vec
 
 	afficherParametre(rendu, game);
 
-
+	SDL_SetRenderDrawColor(rendu, 52, 152, 219, 255);
 	return remplir(rendu, data, 255, 180, 65) && SDL_RenderPresent(rendu);
 }

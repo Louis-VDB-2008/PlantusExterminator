@@ -106,6 +106,10 @@ void colisionCheck(Game& game)
 		if (game.EnnemiData[i]->enemyDead) {
 			game.EnnemiData.erase(game.EnnemiData.begin() + i);
 			game.score += 10;
+			if (game.score == 30) {
+				game.prochainNiveau = true;
+				game.niveau += 1;
+			}
 		}
 	}
 	if (game.player.isDead) {

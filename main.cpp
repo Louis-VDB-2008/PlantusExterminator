@@ -7,13 +7,14 @@
 #include "affichage.hpp"
 #include <SDL3_image/SDL_image.h>
 
-void ChargerNiveau(SDL_Renderer* rendu, std::vector <BackGround::Calque>* niveau, int niveaux) {
+bool ChargerNiveau(SDL_Renderer* rendu, std::vector <BackGround::Calque>* niveau, Game& game) {
+	int niveaux = game.niveau;
 	for (int i = 0; i < niveau->size(); ++i) {
 		SDL_DestroyTexture((*niveau)[i].texture);
 	}
 	niveau->clear();
 
-
+	int a = 3;
 	switch (niveaux)
 	{
 	case 0: {
@@ -33,6 +34,8 @@ void ChargerNiveau(SDL_Renderer* rendu, std::vector <BackGround::Calque>* niveau
 		break;
 	}
 	case 2: {
+		a = 5;
+		2;
 		break;
 	}
 	case 10: {
@@ -43,7 +46,6 @@ void ChargerNiveau(SDL_Renderer* rendu, std::vector <BackGround::Calque>* niveau
 	const char* chemin = SDL_GetBasePath();
 	if (!chemin) {
 		SDL_Log("Chemin de base : %s", SDL_GetError());
-		return;
 	}
 
 	for (auto& calque : *niveau) {
@@ -51,9 +53,12 @@ void ChargerNiveau(SDL_Renderer* rendu, std::vector <BackGround::Calque>* niveau
 		calque.texture = IMG_LoadTexture(rendu, cheminComplet.c_str());
 		if (!calque.texture) {
 			std::cerr << "Erreur lors du chargement de l'image : " << SDL_GetError() << std::endl;
-			return;
 		}
 	}
+	if (niveaux != 10 && niveaux != 0) {
+		return true;
+	}
+	else return false;
 }
 
 
@@ -80,7 +85,6 @@ int main()
 	Game game;
 
 	std::vector<BackGround::Calque> niveau;
-	ChargerNiveau(rendu, &niveau, game.niveau);
 
 	std::vector<std::vector<int>> coordonnes;
 	std::string cheminLevel = "C:/Users/lvandenbossche/Documents/Projects/PlantusExterminator/Level/2.txt";
@@ -89,6 +93,8 @@ int main()
 	bool continuer = true;
 	bool PlayerShoot = false;
 	bool EnnemyShoot = false;
+	bool jouable = true;
+	bool LoadNiveau = true;
 	while (continuer) {
 		SDL_Event e;
 		while (SDL_PollEvent(&e)) {
@@ -105,16 +111,33 @@ int main()
 			}
 		}
 		if (!continuer) break;
+
+		if (game.prochainNiveau == true) {
+			LoadNiveau = true;
+			game.prochainNiveau = false;
+		}
+
+		if (LoadNiveau)
+		{
+			if (!ChargerNiveau(rendu, &niveau, game))
+			{
+				jouable = false;
+			}
+			LoadNiveau = false;
+		}
+
 		const Uint64 maintenant = SDL_GetTicksNS();
 		const float dt = std::min((maintenant - precedent) / 1.0e9f, 0.05f);
 		precedent = maintenant;
 		const bool* touches = SDL_GetKeyboardState(nullptr);
 		float dx = touches[SDL_SCANCODE_RIGHT] - touches[SDL_SCANCODE_LEFT];
 		const float dy = touches[SDL_SCANCODE_DOWN] - touches[SDL_SCANCODE_UP];
-		run(game, dx, dy, dt, *rendu, &PlayerShoot, &EnnemyShoot, coordonnes);
-		if (!dessiner(rendu, game, game.playerData, &niveau, maintenant, game.bulletsData, game.EnnemiData)) {
-			SDL_Log("Dessin : %s", SDL_GetError());
-			break;
+		if (jouable = true) {
+			run(game, dx, dy, dt, *rendu, &PlayerShoot, &EnnemyShoot, coordonnes);
+			if (!dessiner(rendu, game, game.playerData, &niveau, maintenant, game.bulletsData, game.EnnemiData)) {
+				SDL_Log("Dessin : %s", SDL_GetError());
+				break;
+			}
 		}
 		SDL_Delay(16);
 		if (game.gameOver) {

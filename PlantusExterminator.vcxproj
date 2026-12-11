@@ -150,6 +150,8 @@ xcopy /E /I /Y "$(ProjetDir)assets" "$(TargetDir)assets\"</Command>
     <ClCompile Include="affichage.cpp" />
     <ClCompile Include="Bullet.cpp" />
     <ClCompile Include="Enemi_basic.cpp" />
+    <ClCompile Include="Enemi_doubleShot.cpp" />
+    <ClCompile Include="Enemi_Tank.cpp" />
     <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="Entity.cpp" />
     <ClCompile Include="Game.cpp" />
@@ -161,6 +163,8 @@ xcopy /E /I /Y "$(ProjetDir)assets" "$(TargetDir)assets\"</Command>
     <ClInclude Include="BackGround.hpp" />
     <ClInclude Include="Bullet.h" />
     <ClInclude Include="Enemi_basic.h" />
+    <ClInclude Include="Enemi_doubleShot.h" />
+    <ClInclude Include="Enemi_Tank.h" />
     <ClInclude Include="Enemy.h" />
     <ClInclude Include="Entity.h" />
     <ClInclude Include="Game.hpp" />

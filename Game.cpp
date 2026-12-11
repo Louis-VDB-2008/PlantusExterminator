@@ -2,6 +2,7 @@
 #include <fstream>
 #include <iostream>
 #include <string>
+#include <SDL3/SDL_timer.h>
 
 std::vector<int> get_value(int type) {
 	switch (type) {
@@ -17,34 +18,47 @@ std::vector<int> get_value(int type) {
 }
 
 
-void SetEnnemies(Game& game, std::vector<std::vector<int>> coordonnes) {
+int SetEnnemies(Game& game, std::vector<std::vector<int>> coordonnes, int precedant) {
+	bool dejaFait = false;
+	int dt = 0;
 	for (int i = 0; i < coordonnes.size(); i++) {
 		int type = coordonnes[i][0];
 		int x = coordonnes[i][1];
 		int y = coordonnes[i][2];
 		int time = coordonnes[i][3];
-
+		const Uint64 maintenant = SDL_GetTicksNS();
+		dt = (maintenant/ 1.0e9f);
 		std::vector<int> ennemiValue;
 
-		//type 2 = basic, type 3 = doubleShot
-		if (type == 2) {
-			ennemiValue = get_value(2);
-			Entity::entityData dataEnemi = { x, y, ennemiValue[0], ennemiValue[1], ennemiValue[2], ennemiValue[3], ennemiValue[4], type };
-			Enemi_basic basic(dataEnemi);
+		if (dt == time && (precedant-dt)<0) {
+			//type 2 = basic, type 3 = doubleShot
+			if (type == 2) {
+				ennemiValue = get_value(2);
+				Entity::entityData dataEnemi = { x, y, ennemiValue[0], ennemiValue[1], ennemiValue[2], ennemiValue[3], ennemiValue[4], type };
+				Enemi_basic basic(dataEnemi);
 
-			game.Enemi_basicData.push_back(basic);
-		}
-		if (type == 3) {
-			ennemiValue = get_value(3);
-			Entity::entityData dataEnemi = { x, y, ennemiValue[0], ennemiValue[1], ennemiValue[2], ennemiValue[3], ennemiValue[4], type };
-			Enemi_doubleShot doubleShot(dataEnemi);
+				game.Enemi_basicData.push_back(basic);
+				dejaFait = true;
+			}
+			if (type == 3) {
+				ennemiValue = get_value(3);
+				Entity::entityData dataEnemi = { x, y, ennemiValue[0], ennemiValue[1], ennemiValue[2], ennemiValue[3], ennemiValue[4], type };
+				Enemi_doubleShot doubleShot(dataEnemi);
 
-			game.Enemi_doubleShotData.push_back(doubleShot);
+				game.Enemi_doubleShotData.push_back(doubleShot);
+				dejaFait = true;
+			}
 		}
+	}
+	if (dejaFait == true) {
+		return dt;
+	}
+	else {
+		return precedant;
 	}
 }
 
-void ReadTXT(Game& game, const std::string& path, std::vector<std::vector<int>> coordonnes) {
+std::vector<std::vector<int>> ReadTXT(Game& game, const std::string& path, std::vector<std::vector<int>> coordonnes) {
 	std::ifstream file(path);
 	if (!file.is_open()) {
 		throw std::runtime_error("Impossible d'ouvrir le fichier : " + path);
@@ -52,7 +66,7 @@ void ReadTXT(Game& game, const std::string& path, std::vector<std::vector<int>> 
 	std::string b;
 	std::string line;
 	while (std::getline(file, line)) {
-		std::vector<int> coordonne;
+		std::vector<int> coordonne{};
 		int z = 0;
 		for (int i = 0; i < 4; i++) {
 			for (int y = 0; y < 3; y++) {
@@ -65,7 +79,7 @@ void ReadTXT(Game& game, const std::string& path, std::vector<std::vector<int>> 
 		}
 		coordonnes.push_back(coordonne);
 	}
-	SetEnnemies(game, coordonnes);
+	return coordonnes;
 }
 
 void colisionCheck(Game& game)
@@ -104,17 +118,18 @@ void colisionCheck(Game& game)
 	}
 }
 
-
-
 void recommencer(Game& game)
 {
 }
 
-void run(Game& game, float dx, float dy, float secondes, SDL_Renderer& rendu, bool* PlayerShoot, bool* EnnemyShoot)
+void run(Game& game, float dx, float dy, float secondes, SDL_Renderer& rendu, bool* PlayerShoot, bool* EnnemyShoot, std::vector<std::vector<int>> coordonnes)
 {
+	game.precedant = SetEnnemies(game, coordonnes, game.precedant);
 	game.player.Move(secondes, dx, dy, game.playerData);
-	// Ennemies::move(secondes) // fonction de mouvement des ennemis dans la classe Ennemies qui recupere les nouvelles coordonnes des ennemis
-
+	
+	for (int i = 0; i < game.Enemi_basicData.size(); i++) {
+		game.Enemi_basicData[i].Move(secondes, 0, 0, game.Enemi_basicData[i].data_E);
+	}
 	if (*PlayerShoot == true)
 	{
 		Bullet bullet(game.player.shoot(game.playerData));
@@ -134,7 +149,6 @@ void run(Game& game, float dx, float dy, float secondes, SDL_Renderer& rendu, bo
 	for (int i = 0; i < game.bulletsData.size(); i++)
 	{
  		game.bulletsData[i].Move(secondes, dx, dy, game.bulletsData[i].data_B);
-		// vérifier les collisions entre le joueur et les ennemis et leurs projectile
 		game.bulletsData[i].Update(game.bulletsData[i].data_B);
 	}
 	for (int i = 0; i < game.bulletsData.size(); i++) {
@@ -152,10 +166,5 @@ bool victoire(const Game& game)
 
 
 
-// dans run fonction qui fait bullet.move pour chaque bullet
-// hugo doit faire un tableau de bullet
 // appeler ennemis.shoot avec un timer
-// fonction qui verifie update pour pouvoir lancer le game over
-// ficheir txt, Ennemi::spawnEnemy(x,y, type), time 
 // assets pour player ennemi; zombies avec hélice, liane pour tenir la plante 
-// for (i in range taille ennemi) verifie update de ennemy[i] et le detruit 

@@ -7,27 +7,53 @@
 #include "affichage.hpp"
 #include <SDL3_image/SDL_image.h>
 
-void ChargerNiveau(std::vector <BackGround::Calque> niveau, int niveaux) {
-	niveau.clear();
-	switch (niveaux) {
-	case '1': {
+void ChargerNiveau(SDL_Renderer* rendu, std::vector <BackGround::Calque>* niveau, int niveaux) {
+	for (int i = 0; i < niveau->size(); ++i) {
+		SDL_DestroyTexture((*niveau)[i].texture);
+	}
+	niveau->clear();
+
+
+	switch (niveaux)
+	{
+	case 0: {
+		// Asset menu;
 		break;
 	}
-	case '2': {
-		std::vector<BackGround::Calque> niveau2 = {
-	BackGround::Calque{ "2.9.png", 0.2 },
-	BackGround::Calque{ "2.8.png", 0.3 },
-	BackGround::Calque{ "2.7.png", 0.3 },
-	BackGround::Calque{ "2.6.png", 0.4 },
-	BackGround::Calque{ "2.5.png", 0.5 },
-	BackGround::Calque{ "2.4.png", 0.6 },
-	BackGround::Calque{ "2.3.png", 0.7 },
-	BackGround::Calque{ "2.2.png", 1.0 },
-	BackGround::Calque{ "2.1.png", 1.0 }
-		};
+	case 1: {
+		niveau->push_back(BackGround::Calque{ "2.9.png", 0.2 });
+		niveau->push_back(BackGround::Calque{ "2.8.png", 0.3 });
+		niveau->push_back(BackGround::Calque{ "2.7.png", 0.3 });
+		niveau->push_back(BackGround::Calque{ "2.6.png", 0.3 });
+		niveau->push_back(BackGround::Calque{ "2.5.png", 0.3 });
+		niveau->push_back(BackGround::Calque{ "2.4.png", 0.3 });
+		niveau->push_back(BackGround::Calque{ "2.3.png", 0.3 });
+		niveau->push_back(BackGround::Calque{ "2.2.png", 0.3 });
+		niveau->push_back(BackGround::Calque{ "2.1.png", 0.3 });
+		break;
+	}
+	case 2: {
+		break;
+	}
+	case 10: {
+		// Asset Game Over;
 	}
 	}
 
+	const char* chemin = SDL_GetBasePath();
+	if (!chemin) {
+		SDL_Log("Chemin de base : %s", SDL_GetError());
+		return;
+	}
+
+	for (auto& calque : *niveau) {
+		std::string cheminComplet = std::string(chemin) + "/assets/" + calque.fichier;
+		calque.texture = IMG_LoadTexture(rendu, cheminComplet.c_str());
+		if (!calque.texture) {
+			std::cerr << "Erreur lors du chargement de l'image : " << SDL_GetError() << std::endl;
+			return;
+		}
+	}
 }
 
 
@@ -52,29 +78,14 @@ int main()
 
 
 
-	const char* chemin = SDL_GetBasePath();
-	if (!chemin) {
-		SDL_Log("Chemin de base : %s", SDL_GetError());
-		SDL_DestroyRenderer(rendu);
-		SDL_DestroyWindow(fenetre);
-		SDL_Quit();
-		return 1;
-	}
-
-	for (auto& calque : niveau2) {
-		std::string cheminComplet = std::string(chemin) + "/assets/" + calque.fichier;
-		calque.texture = IMG_LoadTexture(rendu, cheminComplet.c_str());
-		if (!calque.texture) {
-			std::cerr << "Erreur lors du chargement de l'image : " << SDL_GetError() << std::endl;
-			return 1;
-		}
-		calque.positionX = 0;
-	}
 
 
 
 	Uint64 precedent = SDL_GetTicksNS();
 	Game game;
+
+	std::vector<BackGround::Calque> niveau;
+	ChargerNiveau(rendu, &niveau, game.niveau);
 
 	std::vector<std::vector<int>> coordonnes;
 	std::string cheminLevel = "C:/Users/lvandenbossche/Documents/Projects/PlantusExterminator/Level/2.txt";
@@ -107,12 +118,13 @@ int main()
 		const float dy = touches[SDL_SCANCODE_DOWN] - touches[SDL_SCANCODE_UP];
 
 		run(game, dx, dy, dt, *rendu, &PlayerShoot, &EnnemyShoot);
-		if (!dessiner(rendu, game, game.playerData, &niveau2, maintenant, game.bulletsData, game.Enemi_basicData)) {
+		if (!dessiner(rendu, game, game.playerData, &niveau, maintenant, game.bulletsData, game.Enemi_basicData)) {
 			SDL_Log("Dessin : %s", SDL_GetError());
 			break;
 		}
 		SDL_Delay(16);
 		if (game.gameOver) {
+			//ChargerNiveau(rendu, &niveau, 10);
 			SDL_DestroyRenderer(rendu);
 			SDL_Renderer* renduGameOver = nullptr;
 			SDL_SetRenderDrawColor(renduGameOver, 255, 255, 255, 255);
@@ -133,8 +145,8 @@ int main()
 	SDL_DestroyWindow(fenetre);
 	SDL_Quit();
 
-	for (int i = 0; i < niveau2.size(); ++i) {
-		SDL_DestroyTexture((niveau2)[i].texture);
+	for (int i = 0; i < niveau.size(); ++i) {
+		SDL_DestroyTexture((niveau)[i].texture);
 
 	}
 	return 0;

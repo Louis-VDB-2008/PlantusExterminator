@@ -4,7 +4,8 @@ class Enemy : public Entity
 {
 public:
 	Enemy() {};
-	~Enemy() {};
+	Enemy(const Entity::entityData& data) : data_E(data) {}
+	virtual ~Enemy() = default;
 
 	std::vector<Entity::entityData> enemyData;
 
@@ -16,6 +17,6 @@ public:
 	int enemy_cd_per_type[5] = {1000};
 
 	Entity::entityData data_E;
-
+	bool enemyDead = false;
 };
 

@@ -54,8 +54,9 @@ void afficherParametre(SDL_Renderer* rendu, Game& game) {
 	}
 }
 
-bool dessiner(SDL_Renderer* rendu, Game& game, Entity::entityData data, std::vector<BackGround::Calque>* calques, Uint64 t, std::vector<Bullet> bulletsData, std::vector<Enemi_basic> Enemi_basicData)
+bool dessiner(SDL_Renderer* rendu, Game& game, Entity::entityData data, std::vector<BackGround::Calque>* calques, Uint64 t, std::vector<Bullet> bulletsData, std::vector<std::unique_ptr<Enemy>>& EnnemiData)
 {
+	//probleme dans l'apelle de la fonction
 	const bool gagne = false;
 	parallaxe(rendu, &game.level, calques, t);
 	if (!gagne && !remplir(rendu, data, 0, 0, 255)) {
@@ -66,8 +67,8 @@ bool dessiner(SDL_Renderer* rendu, Game& game, Entity::entityData data, std::vec
 			return false;
 		}
 	}
-	for (int i = 0; i < game.Enemi_basicData.size(); i++) {
-		if (!gagne && !remplir(rendu, game.Enemi_basicData[i].data_E, 255, 0, 0)) {
+	for (int i = 0; i < game.EnnemiData.size(); i++) {
+		if (!gagne && !remplir(rendu, game.EnnemiData[i]->data_E, 255, 0, 0)) {
 			return false;
 		}
 	}
@@ -76,5 +77,4 @@ bool dessiner(SDL_Renderer* rendu, Game& game, Entity::entityData data, std::vec
 
 
 	return remplir(rendu, data, 255, 180, 65) && SDL_RenderPresent(rendu);
-
 }

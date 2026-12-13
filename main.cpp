@@ -6,6 +6,7 @@
 
 #include "affichage.hpp"
 #include <SDL3_image/SDL_image.h>
+#include <filesystem>
 
 bool ChargerNiveau(SDL_Renderer* rendu, std::vector <BackGround::Calque>* niveau, Game& game) {
 	int niveaux = game.niveau;
@@ -87,14 +88,26 @@ int main()
 	std::vector<BackGround::Calque> niveau;
 
 	std::vector<std::vector<int>> coordonnes;
-	std::string cheminLevel = "C:/Users/lvandenbossche/Documents/Projects/PlantusExterminator/Level/2.txt";
+	const char* chemin = SDL_GetBasePath();
+	std::string cheminLevel;
+	if (chemin) {
+		std::filesystem::path racine = std::filesystem::path(chemin)
+			.parent_path()  // Retire le '/' final
+			.parent_path()  // Retire 'debug'
+			.parent_path(); // Retire '64'
+
+		std::filesystem::path cheminComplet = racine / "Level" / (std::to_string(1) + ".txt"); // "/" ajoute entre deux / et permet de lier sans le +
+		 cheminLevel = cheminComplet.string(); // to string
+	}
 	coordonnes = ReadTXT(game, cheminLevel, coordonnes);
 
 	bool continuer = true;
 	bool PlayerShoot = false;
 	bool EnnemyShoot = false;
 	bool jouable = true;
+	bool pause = false;
 	bool LoadNiveau = true;
+	bool quiter = false;
 	while (continuer) {
 		SDL_Event e;
 		while (SDL_PollEvent(&e)) {
@@ -108,6 +121,11 @@ int main()
 			if (e.type == SDL_EVENT_KEY_DOWN && !e.key.repeat &&
 				e.key.scancode == SDL_SCANCODE_A) {
 				EnnemyShoot = true;
+			}
+			if (e.type == SDL_EVENT_KEY_DOWN && !e.key.repeat &&
+				e.key.scancode == SDL_SCANCODE_ESCAPE) {
+				pause = true;
+				jouable = false;
 			}
 		}
 		if (!continuer) break;
@@ -132,14 +150,20 @@ int main()
 		const bool* touches = SDL_GetKeyboardState(nullptr);
 		float dx = touches[SDL_SCANCODE_RIGHT] - touches[SDL_SCANCODE_LEFT];
 		const float dy = touches[SDL_SCANCODE_DOWN] - touches[SDL_SCANCODE_UP];
-		if (jouable = true) {
+		if (jouable == true) {
 			run(game, dx, dy, dt, *rendu, &PlayerShoot, &EnnemyShoot, coordonnes);
 			if (!dessiner(rendu, game, game.playerData, &niveau, maintenant, game.bulletsData, game.EnnemiData)) {
 				SDL_Log("Dessin : %s", SDL_GetError());
 				break;
 			}
 		}
-		SDL_Delay(16);
+		else if (pause == true) {
+			if (!Pause(game, *rendu)) {
+				continuer = false;
+			}
+			pause = false;
+			jouable = true;
+		}
 		if (game.gameOver) {
 			//ChargerNiveau(rendu, &niveau, 10);
 			SDL_DestroyRenderer(rendu);
@@ -157,6 +181,7 @@ int main()
 			SDL_RenderPresent(renduGameOver);
 			SDL_Delay(1000000000000);
 		}
+		SDL_Delay(16);
 	}
 	SDL_DestroyRenderer(rendu);
 	SDL_DestroyWindow(fenetre);

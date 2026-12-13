@@ -31,9 +31,11 @@ struct Game {
     bool gameOver = false;
     int score = 0;
     int precedant = 0;
+    float TempsPerdu = 0;
 };
 
 void recommencer(Game& game);
+bool Pause(Game& game, SDL_Renderer& rendu);
 void run(Game& game, float dx, float dy, float secondes, SDL_Renderer& rendu, bool* PlayerShoot, bool* EnnemyShoot, std::vector<std::vector<int>> coordonnes);
 int SetEnnemies(Game& game, std::vector<std::vector<int>> coordonnes, int precedant);
 bool victoire(const Game& game);

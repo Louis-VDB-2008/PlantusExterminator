@@ -28,7 +28,7 @@ int SetEnnemies(Game& game, std::vector<std::vector<int>> coordonnes, int preced
 		int y = coordonnes[i][2];
 		int time = coordonnes[i][3];
 		const Uint64 maintenant = SDL_GetTicksNS();
-		dt = (maintenant/ 1.0e9f);
+		dt = (maintenant/ 1.0e9f) - game.TempsPerdu;
 		std::vector<int> ennemiValue;
 
 		if (dt == time && (precedant-dt)<0) {
@@ -119,6 +119,46 @@ void colisionCheck(Game& game)
 
 void recommencer(Game& game)
 {
+}
+
+bool Pause(Game& game, SDL_Renderer& rendu)
+{
+
+	SDL_Event e;
+	bool Choisi = false;
+	float choix = 0;
+	while (Choisi == false)
+	{
+
+		while (SDL_PollEvent(&e)) {
+			if (e.type == SDL_EVENT_QUIT) {
+				return false;
+			}
+			if (e.type == SDL_EVENT_KEY_DOWN && !e.key.repeat &&
+				e.key.scancode == SDL_SCANCODE_SPACE) {
+				Choisi = true;
+			}
+		}
+		const bool* touches = SDL_GetKeyboardState(nullptr);
+		if (touches[SDL_SCANCODE_RIGHT] - touches[SDL_SCANCODE_LEFT] != 0) {
+			choix = touches[SDL_SCANCODE_RIGHT] - touches[SDL_SCANCODE_LEFT];
+		}
+
+		if (Choisi == true && choix > 1)
+		{
+			return true;
+		}
+		else if (Choisi == true && choix < 1)
+		{
+			return false;
+		}
+		SDL_SetRenderDrawColor(&rendu, (choix <0 ? 255 : 0), 0, (choix > 0 ? 255 : 0), 255);
+		SDL_RenderClear(&rendu);
+		SDL_RenderPresent(&rendu);
+		SDL_Delay(16);
+		game.TempsPerdu += 0.016;
+		// probleme le temps passe entre deux les ennmemis qui sont cener spawn avec le temps ne spawn pas
+	}
 }
 
 void run(Game& game, float dx, float dy, float secondes, SDL_Renderer& rendu, bool* PlayerShoot, bool* EnnemyShoot, std::vector<std::vector<int>> coordonnes)

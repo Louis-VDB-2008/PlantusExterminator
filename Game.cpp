@@ -119,6 +119,7 @@ void colisionCheck(Game& game)
 
 void recommencer(Game& game)
 {
+	Game game();
 }
 
 bool Pause(Game& game, SDL_Renderer& rendu)
@@ -143,6 +144,9 @@ bool Pause(Game& game, SDL_Renderer& rendu)
 		if (touches[SDL_SCANCODE_RIGHT] - touches[SDL_SCANCODE_LEFT] != 0) {
 			choix = touches[SDL_SCANCODE_RIGHT] - touches[SDL_SCANCODE_LEFT];
 		}
+		if (touches[SDL_SCANCODE_DOWN]) {
+			choix = 0;
+		}
 
 		if (Choisi == true && choix > 1)
 		{
@@ -152,6 +156,11 @@ bool Pause(Game& game, SDL_Renderer& rendu)
 		{
 			return false;
 		}
+		else if (Choisi == true && choix < 1)
+		{
+			recommencer(game);
+		}
+
 		SDL_SetRenderDrawColor(&rendu, (choix <0 ? 255 : 0), 0, (choix > 0 ? 255 : 0), 255);
 		SDL_RenderClear(&rendu);
 		SDL_RenderPresent(&rendu);

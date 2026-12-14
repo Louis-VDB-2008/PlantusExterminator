@@ -4,11 +4,12 @@
 #include <string>
 #include <SDL3/SDL_timer.h>
 
+
 std::vector<int> get_value(int type) {
 	switch (type) {
 		case 2: {
 			std::vector<int> value = { 50, 50, 100, 1, 1 };  // width, height, speed, life, damage
-			return value;
+			return value; // value a des valeurs bizard
 		}
 		case 3: {
 			std::vector<int> value = { 50, 50, 120, 2, 1 };
@@ -27,25 +28,29 @@ int SetEnnemies(Game& game, std::vector<std::vector<int>> coordonnes, int preced
 		int y = coordonnes[i][2];
 		int time = coordonnes[i][3];
 		const Uint64 maintenant = SDL_GetTicksNS();
-		dt = (maintenant/ 1.0e9f);
+		dt = game.Time;
 		std::vector<int> ennemiValue;
 
 		if (dt == time && (precedant-dt)<0) {
 			//type 2 = basic, type 3 = doubleShot
 			if (type == 2) {
-				ennemiValue = get_value(2);
-				Entity::entityData dataEnemi = { x, y, ennemiValue[0], ennemiValue[1], ennemiValue[2], ennemiValue[3], ennemiValue[4], type };
-				Enemi_basic basic(dataEnemi);
+				ennemiValue = get_value(2); //ennemiValu est vide;
+				Entity::entityData dataEnemi = { x, y, ennemiValue[0], ennemiValue[1], ennemiValue[2], ennemiValue[3], ennemiValue[4], type }; // tout est bon pour dataEnemi
 
-				game.Enemi_basicData.push_back(basic);
+				//Enemi_basic(Entity::entityData data) : data_E(data) {};
+				game.EnnemiData.push_back(std::make_unique<Enemi_basic> (dataEnemi));
+				//Enemi_basic basic(dataEnemi); // tout est bon pour basic
+				//game.EnnemiData.push_back(&basic); // on pert les information ici
+				//probleme memoire de basic, sur la duree de vie
 				dejaFait = true;
 			}
 			if (type == 3) {
 				ennemiValue = get_value(3);
 				Entity::entityData dataEnemi = { x, y, ennemiValue[0], ennemiValue[1], ennemiValue[2], ennemiValue[3], ennemiValue[4], type };
-				Enemi_doubleShot doubleShot(dataEnemi);
-
-				game.Enemi_doubleShotData.push_back(doubleShot);
+				game.EnnemiData.push_back(std::make_unique<Enemi_doubleShot>(dataEnemi));
+				game.EnnemiData[0]->data_E.position_x;
+				//Enemi_doubleShot doubleShot(dataEnemi);
+				//game.EnnemiData.push_back(&doubleShot);
 				dejaFait = true;
 			}
 		}
@@ -87,13 +92,9 @@ void colisionCheck(Game& game)
 	for (int i = 0; i < game.bulletsData.size(); i++) {
 		game.bulletsData[i].collisionDetection(game.bulletsData[i].data_B, game.playerData);
 		game.player.Update(game.playerData);
-		for (int y = 0; y < game.Enemi_basicData.size(); y++) {
-			game.bulletsData[i].collisionDetection(game.bulletsData[i].data_B, game.Enemi_basicData[y].data_E);
-			game.Enemi_basicData[y].Update(game.Enemi_basicData[y].data_E);
-		}
-		for (int z = 0; z < game.Enemi_doubleShotData.size(); z++) {
-			game.bulletsData[i].collisionDetection(game.bulletsData[i].data_B, game.Enemi_doubleShotData[z].data_E);
-			game.Enemi_doubleShotData[z].Update(game.Enemi_doubleShotData[z].data_E);
+		for (int y = 0; y < game.EnnemiData.size(); y++) {
+			game.bulletsData[i].collisionDetection(game.bulletsData[i].data_B, game.EnnemiData[y]->data_E);
+			game.EnnemiData[y]->Update(game.EnnemiData[y]->data_E);
 		}
 	}
 	for (int i = 0; i < game.bulletsData.size(); i++) {
@@ -101,16 +102,14 @@ void colisionCheck(Game& game)
 			game.bulletsData.erase(game.bulletsData.begin() + i);
 		}
 	}
-	for (int i = 0; i < game.Enemi_basicData.size(); i++) {
-		if (game.Enemi_basicData[i].enemyDead) {
-			game.Enemi_basicData.erase(game.Enemi_basicData.begin() + i);
+	for (int i = 0; i < game.EnnemiData.size(); i++) {
+		if (game.EnnemiData[i]->enemyDead) {
+			game.EnnemiData.erase(game.EnnemiData.begin() + i);
 			game.score += 10;
-		}
-	}
-	for (int i = 0; i < game.Enemi_doubleShotData.size(); i++) {
-		if (game.Enemi_doubleShotData[i].enemyDead) {
-			game.Enemi_doubleShotData.erase(game.Enemi_doubleShotData.begin() + i);
-			game.score += 10;
+			if (game.score == 30) {
+				game.prochainNiveau = true;
+				game.niveau += 1;
+			}
 		}
 	}
 	if (game.player.isDead) {
@@ -120,6 +119,57 @@ void colisionCheck(Game& game)
 
 void recommencer(Game& game)
 {
+	game = Game();
+}
+
+bool Pause(Game& game, SDL_Renderer& rendu)
+{
+
+	SDL_Event e;
+	bool Choisi = false;
+	float choix = 0;
+	while (Choisi == false)
+	{
+
+		while (SDL_PollEvent(&e)) {
+			if (e.type == SDL_EVENT_QUIT) {
+				return false;
+			}
+			if (e.type == SDL_EVENT_KEY_DOWN && !e.key.repeat &&
+				e.key.scancode == SDL_SCANCODE_SPACE) {
+				Choisi = true;
+			}
+		}
+		const bool* touches = SDL_GetKeyboardState(nullptr);
+		if (touches[SDL_SCANCODE_RIGHT] - touches[SDL_SCANCODE_LEFT] != 0) {
+			choix = touches[SDL_SCANCODE_RIGHT] - touches[SDL_SCANCODE_LEFT];
+		}
+		if (touches[SDL_SCANCODE_DOWN]) {
+			choix = 0;
+		}
+
+		if (Choisi == true && choix > 1)
+		{
+			return true;
+		}
+		else if (Choisi == true && choix == 0)
+		{
+			recommencer(game);
+			return true;
+			// probleme avec game.TempsPerdu qui est reinitialiser
+		}
+		else if (Choisi == true && choix < 1)
+		{
+			return false;
+		}
+
+
+		SDL_SetRenderDrawColor(&rendu, (choix <0 ? 255 : 0), 0, (choix > 0 ? 255 : 0), 255);
+		SDL_RenderClear(&rendu);
+		SDL_RenderPresent(&rendu);
+		SDL_Delay(16);
+		game.Time -= 0.016;
+	}
 }
 
 void run(Game& game, float dx, float dy, float secondes, SDL_Renderer& rendu, bool* PlayerShoot, bool* EnnemyShoot, std::vector<std::vector<int>> coordonnes)
@@ -127,8 +177,8 @@ void run(Game& game, float dx, float dy, float secondes, SDL_Renderer& rendu, bo
 	game.precedant = SetEnnemies(game, coordonnes, game.precedant);
 	game.player.Move(secondes, dx, dy, game.playerData);
 	
-	for (int i = 0; i < game.Enemi_basicData.size(); i++) {
-		game.Enemi_basicData[i].Move(secondes, 0, 0, game.Enemi_basicData[i].data_E);
+	for (int i = 0; i < game.EnnemiData.size(); i++) {
+		game.EnnemiData[i]->Move(secondes, 0, 0, game.EnnemiData[i]->data_E); // ca pete tout
 	}
 	if (*PlayerShoot == true)
 	{
@@ -139,8 +189,8 @@ void run(Game& game, float dx, float dy, float secondes, SDL_Renderer& rendu, bo
 
 	if (*EnnemyShoot == true)
 	{
-		for (int i = 0; i < game.Enemi_basicData.size(); i++) {
-			Bullet bullet(game.Enemi_basicData[i].shoot(game.Enemi_basicData[i].data_E));
+		for (int i = 0; i < game.EnnemiData.size(); i++) {
+			Bullet bullet(game.EnnemiData[i]->shoot(game.EnnemiData[i]->data_E));
 			game.bulletsData.push_back(bullet);
 			*EnnemyShoot = false;
 		}

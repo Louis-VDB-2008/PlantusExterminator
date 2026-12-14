@@ -44,7 +44,7 @@ void afficherParametre(SDL_Renderer* rendu, Game& game) {
 	Stat.push_back(Life.c_str());
 
 	const Uint64 maintenant = SDL_GetTicksNS();
-	const int dt = (maintenant / 1.0e9f);
+	const int dt = game.Time;
 	std::string Time = "Time : " + std::to_string(dt);
 	Stat.push_back(Time.c_str());
 
@@ -54,27 +54,28 @@ void afficherParametre(SDL_Renderer* rendu, Game& game) {
 	}
 }
 
-bool dessiner(SDL_Renderer* rendu, Game& game, Entity::entityData data, std::vector<BackGround::Calque>* calques, Uint64 t, std::vector<Bullet> bulletsData, std::vector<Enemi_basic> Enemi_basicData)
+bool dessiner(SDL_Renderer* rendu, Game& game, Entity::entityData data, std::vector<BackGround::Calque>* calques, Uint64 t, std::vector<Bullet> bulletsData, std::vector<std::unique_ptr<Enemy>>& EnnemiData)
 {
+	SDL_RenderClear(rendu);
 	const bool gagne = false;
 	parallaxe(rendu, &game.level, calques, t);
 	if (!gagne && !remplir(rendu, data, 0, 0, 255)) {
 		return false;
 	}
 	for (int i = 0; i < game.bulletsData.size(); i++) {
-		if (!gagne && !remplir(rendu, game.bulletsData[i].data_B, 255, 0, 0)) {
+		int couleur = game.bulletsData[i].data_B.type * 150;
+		if (!gagne && !remplir(rendu, game.bulletsData[i].data_B, couleur+100, couleur+190, couleur+150)) {
 			return false;
 		}
 	}
-	for (int i = 0; i < game.Enemi_basicData.size(); i++) {
-		if (!gagne && !remplir(rendu, game.Enemi_basicData[i].data_E, 255, 0, 0)) {
+	for (int i = 0; i < game.EnnemiData.size(); i++) {
+		int couleur = game.EnnemiData[i]->data_E.type * 100;
+		if (!gagne && !remplir(rendu, game.EnnemiData[i]->data_E, couleur +200, couleur, couleur+25)) {
 			return false;
 		}
 	}
 
 	afficherParametre(rendu, game);
 
-
 	return remplir(rendu, data, 255, 180, 65) && SDL_RenderPresent(rendu);
-
 }

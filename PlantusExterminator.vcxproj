@@ -42,13 +42,13 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
-    <PlatformToolset>v145</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
-    <PlatformToolset>v145</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
@@ -111,21 +111,22 @@
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>C:\Users\lvandenbossche\Desktop\Librairie\SDL3\include;C:\Users\lvandenbossche\Desktop\Librairie\SDL3_image\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\lvandenbossche\Desktop\Librairie\SDL3\include;C:\Users\lvandenbossche\Desktop\Librairie\SDL3_image\include;C:\Users\Windows\Documents\Programation\librairie\SDL3\include;C:\Users\Windows\Documents\Programation\librairie\SDL3_image\include;%(AdditionalIncludeDirectories);C:\Users\lvandenbossche\Desktop\Librairie\SDL3\include;C:\Users\lvandenbossche\Desktop\Librairie\SDL3_image\include</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>C:\Users\lvandenbossche\Desktop\Librairie\SDL3\lib\x64;C:\Users\lvandenbossche\Desktop\Librairie\SDL3_image\lib\x64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>SDL3.lib;SDL3_image.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>C:\Users\lvandenbossche\Desktop\Librairie\SDL3\lib\x64;C:\Users\lvandenbossche\Desktop\Librairie\SDL3_image\lib\x64;C:\Users\Windows\Documents\Programation\librairie\SDL3\lib\x64;C:\Users\Windows\Documents\Programation\librairie\SDL3_image\lib\x64;%(AdditionalLibraryDirectories);C:\Users\lvandenbossche\Desktop\Librairie\SDL3_image\lib\x64;C:\Users\lvandenbossche\Desktop\Librairie\SDL3\lib\x64</AdditionalLibraryDirectories>
+      <AdditionalDependencies>SDL3.lib;SDL3_image.lib;%(AdditionalDependencies);SDL3.lib;SDL3_image.lib</AdditionalDependencies>
     </Link>
     <Manifest>
       <EnableSegmentHeap>true</EnableSegmentHeap>
     </Manifest>
     <PostBuildEvent>
-      <Command>copy /Y : "C:\Users\lvandenbossche\Desktop\Librairie\SDL3\lib\x64\SDL3.dll" "$(TargetDir)SDL3.dll"
-copy /Y: "C:\Users\lvandenbossche\Desktop\Librairie\SDL3_image\lib\x64\SDL3_image.dll"  "$(TargetDir)SDL3_image.dll"
-xcopy /E /I /Y "$(ProjetDir)assets" "$(TargetDir)assets\"</Command>
+      <Command>
+copy /Y "C:\Users\lvandenbossche\Desktop\Librairie\SDL3\lib\x64\SDL3.dll" "$(TargetDir)SDL3.dll"
+copy /Y "C:\Users\lvandenbossche\Desktop\Librairie\SDL3_image\lib\x64\SDL3_image.dll" "$(TargetDir)SDL3_image.dll"
+xcopy /E /I /Y "$(ProjectDir)assets" "$(TargetDir)assets\"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -137,14 +138,23 @@ xcopy /E /I /Y "$(ProjetDir)assets" "$(TargetDir)assets\"</Command>
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>;C:\Users\lvandenbossche\Desktop\Librairie\SDL3\include;C:\Users\lvandenbossche\Desktop\Librairie\SDL3_image\include</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>;C:\Users\lvandenbossche\Desktop\Librairie\SDL3_image\lib\x64;C:\Users\lvandenbossche\Desktop\Librairie\SDL3\lib\x64</AdditionalLibraryDirectories>
+      <AdditionalDependencies>$(CoreLibraryDependencies);%(AdditionalDependencies);SDL3.lib;SDL3_image.lib</AdditionalDependencies>
     </Link>
     <Manifest>
       <EnableSegmentHeap>true</EnableSegmentHeap>
     </Manifest>
+    <PostBuildEvent>
+      <Command>
+copy /Y "C:\Users\lvandenbossche\Desktop\Librairie\SDL3\lib\x64\SDL3.dll" "$(TargetDir)SDL3.dll"
+copy /Y "C:\Users\lvandenbossche\Desktop\Librairie\SDL3_image\lib\x64\SDL3_image.dll" "$(TargetDir)SDL3_image.dll"
+xcopy /E /I /Y "$(ProjectDir)assets" "$(TargetDir)assets\"</Command>
+    </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="affichage.cpp" />

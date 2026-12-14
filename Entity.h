@@ -14,7 +14,7 @@ public:
 		float speed;
 		int life;
 		int damage;
-		int type; // 0 = player, 2-6 = enemy, 1 = bullet enemy
+		int type; // 0 = player, 2-6 = enemy (2 = classic, 3 = double, 4 = fast, 5 = tank, 6 = boss), 1 = bullet enemy
 	};
 
 

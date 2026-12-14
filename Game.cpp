@@ -178,7 +178,11 @@ void run(Game& game, float dx, float dy, float secondes, SDL_Renderer& rendu, bo
 	game.player.Move(secondes, dx, dy, game.playerData);
 	
 	for (int i = 0; i < game.EnnemiData.size(); i++) {
-		game.EnnemiData[i]->Move(secondes, 0, 0, game.EnnemiData[i]->data_E); // ca pete tout
+		game.EnnemiData[i]->Move(secondes, 0, 0, game.EnnemiData[i]->data_E);
+		if (game.EnnemiData[i]->cd_attak - game.Time == 0) {
+			*EnnemyShoot = true;
+			game.EnnemiData[i]->cd_attak += 2;
+		}
 	}
 	if (*PlayerShoot == true)
 	{
@@ -190,9 +194,20 @@ void run(Game& game, float dx, float dy, float secondes, SDL_Renderer& rendu, bo
 	if (*EnnemyShoot == true)
 	{
 		for (int i = 0; i < game.EnnemiData.size(); i++) {
-			Bullet bullet(game.EnnemiData[i]->shoot(game.EnnemiData[i]->data_E));
-			game.bulletsData.push_back(bullet);
-			*EnnemyShoot = false;
+			switch (game.EnnemiData[i]->data_E.type) {
+			case 2: {																				//classic shot
+				Bullet bullet(game.EnnemiData[i]->shoot(game.EnnemiData[i]->data_E));
+				game.bulletsData.push_back(bullet);
+				*EnnemyShoot = false;
+			}
+			case 3: {																				// Enemi doubleshot's shot
+				Bullet bullet(game.EnnemiData[i]->shoot(game.EnnemiData[i]->data_E));
+				game.bulletsData.push_back(bullet);
+				Bullet bullet(game.EnnemiData[i]->second_shoot(game.EnnemiData[i]->data_E));
+				game.bulletsData.push_back(bullet);
+				*EnnemyShoot = false;
+			}
+			}
 		}
 	}
 

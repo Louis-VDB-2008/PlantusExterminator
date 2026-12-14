@@ -13,8 +13,9 @@ public:
 	Entity::entityData spawnEnemy(int x, int y, int width, int height, float speed, int life, int damage, int type);
 	virtual Entity::entityData shoot(Entity::entityData data_E) = 0;
 	void collisionDetection(entityData& data, entityData& data_target) override {};
+	virtual Entity::entityData second_shoot(Entity::entityData data_E) = 0;
 
-	int enemy_cd_per_type[5] = {1000};
+	int cd_attak = 2;
 
 	Entity::entityData data_E;
 	bool enemyDead = false;

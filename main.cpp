@@ -35,8 +35,6 @@ bool ChargerNiveau(SDL_Renderer* rendu, std::vector <BackGround::Calque>* niveau
 		break;
 	}
 	case 2: {
-		a = 5;
-		2;
 		break;
 	}
 	case 10: {
@@ -182,6 +180,7 @@ int main()
 			SDL_Delay(1000000000000);
 		}
 		SDL_Delay(16);
+		game.Time += 0.016;
 	}
 	SDL_DestroyRenderer(rendu);
 	SDL_DestroyWindow(fenetre);

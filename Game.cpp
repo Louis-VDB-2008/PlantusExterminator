@@ -28,7 +28,7 @@ int SetEnnemies(Game& game, std::vector<std::vector<int>> coordonnes, int preced
 		int y = coordonnes[i][2];
 		int time = coordonnes[i][3];
 		const Uint64 maintenant = SDL_GetTicksNS();
-		dt = (maintenant/ 1.0e9f) - game.TempsPerdu;
+		dt = game.Time;
 		std::vector<int> ennemiValue;
 
 		if (dt == time && (precedant-dt)<0) {
@@ -119,7 +119,7 @@ void colisionCheck(Game& game)
 
 void recommencer(Game& game)
 {
-	Game game();
+	game = Game();
 }
 
 bool Pause(Game& game, SDL_Renderer& rendu)
@@ -152,21 +152,23 @@ bool Pause(Game& game, SDL_Renderer& rendu)
 		{
 			return true;
 		}
+		else if (Choisi == true && choix == 0)
+		{
+			recommencer(game);
+			return true;
+			// probleme avec game.TempsPerdu qui est reinitialiser
+		}
 		else if (Choisi == true && choix < 1)
 		{
 			return false;
 		}
-		else if (Choisi == true && choix < 1)
-		{
-			recommencer(game);
-		}
+
 
 		SDL_SetRenderDrawColor(&rendu, (choix <0 ? 255 : 0), 0, (choix > 0 ? 255 : 0), 255);
 		SDL_RenderClear(&rendu);
 		SDL_RenderPresent(&rendu);
 		SDL_Delay(16);
-		game.TempsPerdu += 0.016;
-		// probleme le temps passe entre deux les ennmemis qui sont cener spawn avec le temps ne spawn pas
+		game.Time -= 0.016;
 	}
 }
 

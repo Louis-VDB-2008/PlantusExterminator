@@ -44,7 +44,7 @@ void afficherParametre(SDL_Renderer* rendu, Game& game) {
 	Stat.push_back(Life.c_str());
 
 	const Uint64 maintenant = SDL_GetTicksNS();
-	const int dt = (maintenant / 1.0e9f) - game.TempsPerdu;
+	const int dt = game.Time;
 	std::string Time = "Time : " + std::to_string(dt);
 	Stat.push_back(Time.c_str());
 

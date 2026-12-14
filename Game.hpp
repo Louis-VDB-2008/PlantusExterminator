@@ -31,7 +31,7 @@ struct Game {
     bool gameOver = false;
     int score = 0;
     int precedant = 0;
-    float TempsPerdu = 0;
+    float Time = 0;
 };
 
 void recommencer(Game& game);

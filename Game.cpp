@@ -207,8 +207,8 @@ void run(Game& game, float dx, float dy, float secondes, SDL_Renderer& rendu, bo
 			case 3: {																				// Enemi doubleshot's shot
 				Bullet bullet(game.EnnemiData[i]->shoot(game.EnnemiData[i]->data_E));
 				game.bulletsData.push_back(bullet);
-				Bullet bullet(game.EnnemiData[i]->second_shoot(game.EnnemiData[i]->data_E));
-				game.bulletsData.push_back(bullet);
+				Bullet bullet2(game.EnnemiData[i]->second_shoot(game.EnnemiData[i]->data_E));
+				game.bulletsData.push_back(bullet2);
 				*EnnemyShoot = false;
 			}
 			case 4: {																				// Enemi_fastShot

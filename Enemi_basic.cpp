@@ -26,6 +26,11 @@ bool Enemi_basic::Update(Entity::entityData& data)
 
 }
 
+Entity::entityData Enemi_basic::second_shoot(Entity::entityData data_E)
+{
+	return Entity::entityData();
+}
+
 	void Enemi_basic::Move(float deltaTime, const float dx, const float dy, Entity::entityData & data_E)
 	{
 		if (timer_move == 240) {

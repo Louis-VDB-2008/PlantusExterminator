@@ -7,8 +7,8 @@ public:
 
 	struct entityData
 	{
-		int position_x;
-		int position_y;
+		float position_x;
+		float position_y;
 		int width;
 		int height;
 		float speed;

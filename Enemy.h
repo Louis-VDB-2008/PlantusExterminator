@@ -3,7 +3,6 @@
 class Enemy : public Entity
 {
 public:
-	Enemy() {};
 	Enemy(const Entity::entityData& data) : data_E(data) {}
 	virtual ~Enemy() = default;
 

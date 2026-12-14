@@ -26,8 +26,8 @@ void parallaxe(SDL_Renderer* rendu, BackGround* level, std::vector<BackGround::C
 	for (auto& calque : *calques) {
 
 		calque.positionX = -t2 * calque.facteur;
-		int decalage = calque.positionX;
-		int facteur = decalage / -800;
+		float decalage = calque.positionX;
+		float facteur = decalage / -800;
 		if (calque.positionX <= -800.0f) {
 			calque.positionX += 800.0f * facteur;
 		}

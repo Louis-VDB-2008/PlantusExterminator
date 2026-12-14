@@ -8,7 +8,7 @@ public:
 	void Move(float deltaTime, const float dx, const float dy, Entity::entityData& data_E) override;
 	Entity::entityData shoot(Entity::entityData data_E) override;
 	bool Update(Entity::entityData& data) override;
-	Entity::entityData second_shoot(Entity::entityData data_E) override {};
+	Entity::entityData second_shoot(Entity::entityData data_E) override;
 
 	int timer_move = 120;
 };

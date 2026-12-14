@@ -39,3 +39,8 @@ bool Enemi_fastShot::Update(Entity::entityData& data)
 	}
 	return true;
 }
+
+Entity::entityData Enemi_fastShot::second_shoot(Entity::entityData data_E)
+{
+	return Entity::entityData();
+}

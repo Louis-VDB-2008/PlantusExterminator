@@ -6,7 +6,7 @@ class BackGround {
 public:
 	struct Calque {
 		const char* fichier;
-		double facteur;
+		float facteur;
 		SDL_Texture* texture = nullptr;
 		float positionX = 0.0f;
 	};

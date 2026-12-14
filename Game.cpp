@@ -9,10 +9,14 @@ std::vector<int> get_value(int type) {
 	switch (type) {
 		case 2: {
 			std::vector<int> value = { 50, 50, 100, 1, 1 };  // width, height, speed, life, damage
-			return value; // value a des valeurs bizard
+			return value;
 		}
 		case 3: {
-			std::vector<int> value = { 50, 50, 120, 2, 1 };
+			std::vector<int> value = { 50, 50, 120, 2, 2 };
+			return value;
+		}
+		case 4: {
+			std::vector<int> value = { 40, 40, 200, 1, 1 };
 			return value;
 		}
 	}
@@ -32,27 +36,23 @@ int SetEnnemies(Game& game, std::vector<std::vector<int>> coordonnes, int preced
 		std::vector<int> ennemiValue;
 
 		if (dt == time && (precedant-dt)<0) {
-			//type 2 = basic, type 3 = doubleShot
+			//type 2 = basic, type 3 = doubleShot, 4 = fastShot
 			if (type == 2) {
-				ennemiValue = get_value(2); //ennemiValu est vide;
-				Entity::entityData dataEnemi = { x, y, ennemiValue[0], ennemiValue[1], ennemiValue[2], ennemiValue[3], ennemiValue[4], type }; // tout est bon pour dataEnemi
-
-				//Enemi_basic(Entity::entityData data) : data_E(data) {};
-				game.EnnemiData.push_back(std::make_unique<Enemi_basic> (dataEnemi));
-				//Enemi_basic basic(dataEnemi); // tout est bon pour basic
-				//game.EnnemiData.push_back(&basic); // on pert les information ici
-				//probleme memoire de basic, sur la duree de vie
-				dejaFait = true;
+				ennemiValue = get_value(2);
+				Entity::entityData dataEnemi = { x, y, ennemiValue[0], ennemiValue[1], ennemiValue[2], ennemiValue[3], ennemiValue[4], type };
+				game.EnnemiData.push_back(std::make_unique<Enemi_basic>(dataEnemi));
 			}
 			if (type == 3) {
 				ennemiValue = get_value(3);
 				Entity::entityData dataEnemi = { x, y, ennemiValue[0], ennemiValue[1], ennemiValue[2], ennemiValue[3], ennemiValue[4], type };
 				game.EnnemiData.push_back(std::make_unique<Enemi_doubleShot>(dataEnemi));
-				game.EnnemiData[0]->data_E.position_x;
-				//Enemi_doubleShot doubleShot(dataEnemi);
-				//game.EnnemiData.push_back(&doubleShot);
-				dejaFait = true;
 			}
+			if (type == 4) {
+				ennemiValue = get_value(4);
+				Entity::entityData dataEnemi = { x, y, ennemiValue[0], ennemiValue[1], ennemiValue[2], ennemiValue[3], ennemiValue[4], type };
+				game.EnnemiData.push_back(std::make_unique<Enemi_fastShot>(dataEnemi));
+			}
+			dejaFait = true;
 		}
 	}
 	if (dejaFait == true) {
@@ -205,6 +205,17 @@ void run(Game& game, float dx, float dy, float secondes, SDL_Renderer& rendu, bo
 				game.bulletsData.push_back(bullet);
 				Bullet bullet(game.EnnemiData[i]->second_shoot(game.EnnemiData[i]->data_E));
 				game.bulletsData.push_back(bullet);
+				*EnnemyShoot = false;
+			}
+			case 4: {																				// Enemi_fastShot
+				for (int nb = 0; nb < 5; nb++) {
+					int delta = 50;
+					while (delta > 0) {
+						delta -= 1;
+					}
+					Bullet bullet(game.EnnemiData[i]->shoot(game.EnnemiData[i]->data_E));
+					game.bulletsData.push_back(bullet);
+				}
 				*EnnemyShoot = false;
 			}
 			}

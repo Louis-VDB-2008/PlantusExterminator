@@ -10,6 +10,7 @@
 #include "Bullet.h"
 #include "Enemi_basic.h"
 #include "Enemi_doubleShot.h"
+#include "Enemi_fastShot.h"
 
 
 
@@ -19,13 +20,10 @@ inline constexpr int hauteurFenetre = 600;
 
 struct Game {
     Player player;
-    Entity::entityData playerData = player.initializePlayer(368, 268, 64, 64, 240.0f, 1, 10); // x, y, w, h, speed, life, damage
+    Entity::entityData playerData = player.initializePlayer(368, 268, 64, 64, 240.0f, 3, 1); // x, y, w, h, speed, life, damage
     BackGround level;
     std::vector < Bullet > bulletsData{};
     std::vector<std::unique_ptr<Enemy>> EnnemiData{};
-    //std::vector<Enemy*> EnnemiData{};
-/*    std::vector < Enemi_basic > Enemi_basicData{};
-    std::vector < Enemi_doubleShot > Enemi_doubleShotData{};*/
     int niveau = 1;
     bool prochainNiveau = true;
     bool gameOver = false;

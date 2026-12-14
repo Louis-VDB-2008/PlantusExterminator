@@ -19,6 +19,10 @@ std::vector<int> get_value(int type) {
 			std::vector<int> value = { 40, 40, 200, 1, 1 };
 			return value;
 		}
+		case 5: {
+			std::vector<int> value = { 10, 70, 50, 6, 1 };
+			return value;
+		}
 	}
 }
 

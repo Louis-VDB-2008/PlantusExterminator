@@ -60,11 +60,14 @@ bool Assets::ChargerAssets(SDL_Renderer* rendu, Assets& assets)
 	std::vector<SDL_Texture*> Attack;
 	std::vector<SDL_Texture*> Hurt;
 	std::vector<SDL_Texture*> Dead;
+	std::vector<SDL_Texture*> Projectile;
 	std::array<std::vector<SDL_Texture*>, 4> PlayerAsset{ Idle, Attack, Hurt, Dead };
 	std::array<std::vector<SDL_Texture*>, 4> Enemi_basicAsset{ Idle, Attack, Hurt, Dead };
 	std::array<std::vector<SDL_Texture*>, 4> Enemi_doubleShotAsset{ Idle, Attack, Hurt, Dead };
 	std::array<std::vector<SDL_Texture*>, 4> Enemi_fastShotAsset{ Idle, Attack, Hurt, Dead };
 	std::array<std::vector<SDL_Texture*>, 4> Enemi_TankAsset{ Idle, Attack, Hurt, Dead };
+	std::array<std::vector<SDL_Texture*>, 4> PlayerProjectile{ Projectile };
+	std::array<std::vector<SDL_Texture*>, 4> EnnemiProjectile{ Projectile };
 	//Boss
 	const char* chemin = SDL_GetBasePath();
 
@@ -107,11 +110,24 @@ bool Assets::ChargerAssets(SDL_Renderer* rendu, Assets& assets)
 				}
 			}
 		}
+		std::string CheminSpecial = "assets/Projectile_Player.png";
+		std::string cheminStr = chemin + CheminSpecial;
+		SDL_Texture* image = IMG_LoadTexture(rendu, cheminStr.c_str());
+		PlayerProjectile[0].push_back(image);
+
+		CheminSpecial = "assets/Projectile_Enemi.png";
+		cheminStr = chemin + CheminSpecial;
+		image = IMG_LoadTexture(rendu, cheminStr.c_str());
+		EnnemiProjectile[0].push_back(image);
+
+
 		assets.texture.push_back(PlayerAsset);
 		assets.texture.push_back(Enemi_basicAsset);
 		assets.texture.push_back(Enemi_doubleShotAsset);
 		assets.texture.push_back(Enemi_fastShotAsset);
 		assets.texture.push_back(Enemi_TankAsset);
+		assets.texture.push_back(PlayerProjectile);
+		assets.texture.push_back(EnnemiProjectile);
 	}
 	return true;
 }

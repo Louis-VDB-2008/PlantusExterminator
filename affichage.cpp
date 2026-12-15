@@ -8,23 +8,19 @@
 
 
 namespace {
-    bool remplir(SDL_Renderer* rendu, const Entity::entityData& r, Uint8 rouge, Uint8 vert, Uint8 bleu)
+    bool remplir(SDL_Renderer* rendu, Assets& assets, Entity::entityData& data, int target )
     {
-        const SDL_FRect zone{ r.position_x, r.position_y, r.width, r.height };
-        return SDL_SetRenderDrawColor(rendu, rouge, vert, bleu, 255)
-            && SDL_RenderFillRect(rendu, &zone);
-
-
-/*		const SDL_FRect destination
+		const SDL_FRect destination
 		{
 		   static_cast<float>(data.position_x),
 		   static_cast<float>(data.position_y),
-		   data.width,
-		   data.height,
+		   target >= 1 && target <= 4 ? data.width +50 : data.width,
+		   target >= 1 && target <= 4 ? data.height + 50 : data.height,
 		};
-		if (!SDL_RenderTexture(rendu, assets.texture[a][0][0], nullptr, &destination)) {
+		SDL_FRect source{ 0, 0, 61, 46 };
+		if (!SDL_RenderTexture(rendu, assets.texture[target][0][0], (target >= 1 && target <=4 ? &source : nullptr), &destination)) {
 			return false;
-		}*/
+		}
 
     }
 
@@ -74,30 +70,21 @@ bool dessiner(SDL_Renderer* rendu, Game& game, std::vector<BackGround::Calque>* 
 	SDL_RenderClear(rendu);
 	parallaxe(rendu, &game.level, calques);
 	for (int i = 0; i < game.bulletsData.size(); i++) {
-		Uint8 couleur = game.bulletsData[i].data_B.type * 150;
-		if (game.jouable && !remplir(rendu, game.bulletsData[i].data_B, couleur+100, couleur+190, couleur+150)) {
+		if (game.jouable && !remplir(rendu, assets, game.bulletsData[i].data_B, game.bulletsData[i].data_B.type+5)) {
 			return false;
 
 		}
 	}
 	for (int i = 0; i < game.EnnemiData.size(); i++) {
-		Uint8 couleur = game.EnnemiData[i]->data_E.type * 100;
-		if (game.jouable && !remplir(rendu, game.EnnemiData[i]->data_E, couleur +200, couleur, couleur+25)) {
+		if (game.jouable && !remplir(rendu, assets, game.EnnemiData[i]->data_E, game.EnnemiData[i]->data_E.type-1)) {
 			return false;
 		}
 	}
 
-	afficherParametre(rendu, game);
 
-	const SDL_FRect destination{
-		   static_cast<float>(game.playerData.position_x),
-		   static_cast<float>(game.playerData.position_y),
-		   game.playerData.width,
-		   game.playerData.height,
-	};
-	if (!SDL_RenderTexture(rendu, assets.texture[0][0][0], nullptr, &destination)) {
+	if (game.jouable && !remplir(rendu, assets, game.playerData, 0 )) {
 		return false;
 	}
-	
+	afficherParametre(rendu, game);
 	return SDL_RenderPresent(rendu);
 }

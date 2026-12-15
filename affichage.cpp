@@ -13,7 +13,22 @@ namespace {
         const SDL_FRect zone{ r.position_x, r.position_y, r.width, r.height };
         return SDL_SetRenderDrawColor(rendu, rouge, vert, bleu, 255)
             && SDL_RenderFillRect(rendu, &zone);
+
+
+/*		const SDL_FRect destination
+		{
+		   static_cast<float>(data.position_x),
+		   static_cast<float>(data.position_y),
+		   data.width,
+		   data.height,
+		};
+		if (!SDL_RenderTexture(rendu, assets.texture[a][0][0], nullptr, &destination)) {
+			return false;
+		}*/
+
     }
+
+
 }
 
 
@@ -58,9 +73,6 @@ bool dessiner(SDL_Renderer* rendu, Game& game, std::vector<BackGround::Calque>* 
 
 	SDL_RenderClear(rendu);
 	parallaxe(rendu, &game.level, calques);
-	if (game.jouable && !remplir(rendu, game.playerData, 0, 0, 255)) {
-		return false;
-	}
 	for (int i = 0; i < game.bulletsData.size(); i++) {
 		Uint8 couleur = game.bulletsData[i].data_B.type * 150;
 		if (game.jouable && !remplir(rendu, game.bulletsData[i].data_B, couleur+100, couleur+190, couleur+150)) {
@@ -77,7 +89,13 @@ bool dessiner(SDL_Renderer* rendu, Game& game, std::vector<BackGround::Calque>* 
 
 	afficherParametre(rendu, game);
 
-	if (game.jouable && !remplir(rendu, game.playerData, 255, 180, 65)) {
+	const SDL_FRect destination{
+		   static_cast<float>(game.playerData.position_x),
+		   static_cast<float>(game.playerData.position_y),
+		   game.playerData.width,
+		   game.playerData.height,
+	};
+	if (!SDL_RenderTexture(rendu, assets.texture[0][0][0], nullptr, &destination)) {
 		return false;
 	}
 	

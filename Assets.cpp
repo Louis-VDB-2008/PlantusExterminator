@@ -68,7 +68,7 @@ bool Assets::ChargerAssets(SDL_Renderer* rendu, Assets& assets)
 	//Boss
 	const char* chemin = SDL_GetBasePath();
 
-	std::array<std::string, 6> type = { "Player", "Enemi_basic", "Enemi_doubleShot", "Enemi_fastShot", "Enemi_Tank", "Boss" };
+	std::array<std::string, 5> type = { "Player", "Enemi_basic", "Enemi_doubleShot", "Enemi_fastShot", "Enemi_Tank"}; //, "Boss" 
 	std::array<std::string, 4> mode = { "Idle", "Attack", "Hurt", "Dead" };
 
 	if (chemin) {
@@ -76,12 +76,16 @@ bool Assets::ChargerAssets(SDL_Renderer* rendu, Assets& assets)
 		{
 			for (int y = 0; y < mode.size(); y++)
 			{
-				std::string cheminSpecial = "/assets/" + type[i] + "/" + mode[y] + "/" + type[i] + "_" + mode[y] + "_";
+				std::string a = "0";
+				std::string cheminSpecial = "assets/" + type[i] + "/" + mode[y] + "/";
 
 				for (auto const& dir_entry : std::filesystem::directory_iterator{ chemin + cheminSpecial })
 				{
 					std::string cheminStr = dir_entry.path().string();
 					SDL_Texture* image = IMG_LoadTexture(rendu, cheminStr.c_str());
+					int b = std::stoi(a);
+					b++;
+					a = std::to_string(b);
 
 					if (image != nullptr)
 					{
@@ -103,11 +107,11 @@ bool Assets::ChargerAssets(SDL_Renderer* rendu, Assets& assets)
 				}
 			}
 		}
-		assets.texture->push_back(PlayerAsset);
-		assets.texture->push_back(Enemi_basicAsset);
-		assets.texture->push_back(Enemi_doubleShotAsset);
-		assets.texture->push_back(Enemi_fastShotAsset);
-		assets.texture->push_back(Enemi_TankAsset);
+		assets.texture.push_back(PlayerAsset);
+		assets.texture.push_back(Enemi_basicAsset);
+		assets.texture.push_back(Enemi_doubleShotAsset);
+		assets.texture.push_back(Enemi_fastShotAsset);
+		assets.texture.push_back(Enemi_TankAsset);
 	}
 	return true;
 }

@@ -211,7 +211,7 @@ void run(Game& game, int dx, int dy, float secondes, SDL_Renderer& rendu, bool* 
 			}
 			case 6: {																				// Boss
 				Boss boss(game.EnnemiData[i]->data_E);
-				game.bulletsData = boss.attack_phase1(game.EnnemiData[i]->data_E, game.bulletsData);
+				game.bulletsData = boss.Attaque(game.EnnemiData[i]->data_E, game.playerData, game.bulletsData);
 				}
 				*EnnemyShoot = false;
 				break;

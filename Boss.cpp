@@ -58,18 +58,17 @@ std::vector<Bullet> Boss::Attaque(Entity::entityData& data, Entity::entityData& 
 {
 	switch (Phase) {
 		case 1:{
-			Boss::attack_phase1(data, bullet);
+			std::vector<Bullet> Boss_bulletData = Boss::attack_phase1(data, bullet);
+			return Boss_bulletData;
 			break;
 		}
 		case 2: {
-			Boss::attack_phase2(data, data_target, bullet);
+			std::vector<Bullet> Boss_bulletData = Boss::attack_phase2(data, data_target, bullet);
+			return Boss_bulletData;
 			break;
 		}
 	}
-
-	std::vector<Bullet> Boss_bulletData{};
-	Boss_bulletData.push_back(data);
-	return Boss_bulletData;
+	return bullet;
 }
 
 std::vector<Bullet> Boss::attack_phase1(Entity::entityData& data, std::vector<Bullet> bulletV)
@@ -84,10 +83,10 @@ std::vector<Bullet> Boss::attack_phase1(Entity::entityData& data, std::vector<Bu
 		}
 		return bulletV;
 	}
-	else if (attack_chosen <= 60 && attack_chosen > 40) {  //20% to cast a bramble
+/*	else if (attack_chosen <= 60 && attack_chosen > 40) {  //20% to cast a bramble
 			Bramble bramble1;
 			bramble1.init_bramble(data.position_y + rand() % static_cast<int>(data_E.height) / static_cast<float>(2));
-	}
+	}*/
 	else if (attack_chosen <= 90 && attack_chosen > 60) {  // 30% to shoot fast projectile
 		Entity::entityData bulletD;
 		for (int i = 0; i < 3; i++) {

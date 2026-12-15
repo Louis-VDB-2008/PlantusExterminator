@@ -158,7 +158,7 @@ void run(Game& game, int dx, int dy, float secondes, SDL_Renderer& rendu, bool* 
 	
 	for (int i = 0; i < game.EnnemiData.size(); i++) {
 		game.EnnemiData[i]->Move(secondes, 0, 0, game.EnnemiData[i]->data_E);
-		if (game.EnnemiData[i]->cd_attak - game.Time == 0) {
+		if (game.EnnemiData[i]->cd_attak - game.Time <= 0) {
 			*EnnemyShoot = true;
 			game.EnnemiData[i]->cd_attak += 2;
 		}

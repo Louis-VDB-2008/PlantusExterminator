@@ -36,17 +36,16 @@ bool Assets::ChargerNiveau(SDL_Renderer* rendu, Assets& assets, int niveaux) {
 	}
 
 	const char* chemin = SDL_GetBasePath();
-	if (!chemin) {
-		SDL_Log("Chemin de base : %s", SDL_GetError());
-	}
-
-	for (auto& calque : assets.niveau) {
-		std::string cheminComplet = std::string(chemin) + "/assets/" + calque.fichier;
-		calque.texture = IMG_LoadTexture(rendu, cheminComplet.c_str());
-		if (!calque.texture) {
-			std::cerr << "Erreur lors du chargement de l'image : " << SDL_GetError() << std::endl;
+	if (chemin) {
+		for (auto& calque : assets.niveau) {
+			std::string cheminComplet = std::string(chemin) + "/assets/" + calque.fichier;
+			calque.texture = IMG_LoadTexture(rendu, cheminComplet.c_str());
+			if (!calque.texture) {
+				std::cerr << "Erreur lors du chargement de l'image : " << SDL_GetError() << std::endl;
+			}
 		}
 	}
+	else SDL_Log("Chemin de base : %s", SDL_GetError());
 	if (niveaux != 10 && niveaux != 0) {
 		return true;
 	}

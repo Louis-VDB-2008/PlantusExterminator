@@ -8,7 +8,7 @@
 
 
 namespace {
-    bool remplir(SDL_Renderer* rendu, Assets& assets, Entity::entityData& data, int target )
+    bool remplir(SDL_Renderer* rendu, Assets& assets, Entity::entityData& data, float target )
     {
 		const SDL_FRect destination
 		{
@@ -21,10 +21,8 @@ namespace {
 		if (!SDL_RenderTexture(rendu, assets.texture[target][0][0], (target >= 1 && target <=4 ? &source : nullptr), &destination)) {
 			return false;
 		}
-
+		return true;
     }
-
-
 }
 
 
@@ -72,7 +70,6 @@ bool dessiner(SDL_Renderer* rendu, Game& game, std::vector<BackGround::Calque>* 
 	for (int i = 0; i < game.bulletsData.size(); i++) {
 		if (game.jouable && !remplir(rendu, assets, game.bulletsData[i].data_B, game.bulletsData[i].data_B.type+5)) {
 			return false;
-
 		}
 	}
 	for (int i = 0; i < game.EnnemiData.size(); i++) {

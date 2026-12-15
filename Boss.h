@@ -1,0 +1,24 @@
+#pragma once
+#include "Enemy.h"
+#include "Bullet.h"
+#include "Bramble.h"
+class Boss : public Enemy
+{
+public:
+	Boss(Entity::entityData data) : Enemy(data) {};
+	~Boss() {};
+	void Move(float deltaTime, const int dx, const int dy, Entity::entityData& data_E) override {};
+	Entity::entityData shoot(Entity::entityData data_E) override;
+	bool Update(Entity::entityData& data) override;
+	Entity::entityData second_shoot(Entity::entityData data_E) override;
+
+	std::vector < Bullet > Attaque(Entity::entityData& data);   //sauvegarde les projectiles du boss
+
+	void attack_phase1(Entity::entityData& data);
+
+	Entity::entityData Boss_data{ 800, 300, 50, 250, 0, 200, 3, 6 };
+
+	int timer_move = 90;
+	bool Boss_Dead = false;
+	int Phase = 0;
+};

@@ -3,36 +3,35 @@
 #include <SDL3_image/SDL_image.h>
 #include <filesystem>
 
-bool Assets::ChargerNiveau(SDL_Renderer* rendu, Assets& assets, Game& game) {
-	int niveaux = game.niveau;
+bool Assets::ChargerNiveau(SDL_Renderer* rendu, Assets& assets, int niveaux) {
 	for (int i = 0; i < assets.niveau.size(); ++i) {
 		SDL_DestroyTexture((assets.niveau)[i].texture);
 	}
 	assets.niveau.clear();
 	int a = 3;
-	switch (niveaux)
-	{
+	switch (niveaux){
 	case 0: {
-		// Asset menu;
+		assets.niveau.push_back(BackGround::Calque{ "0.1.png", 0.0f });
 		break;
 	}
 	case 1: {
-		assets.niveau.push_back(BackGround::Calque{ "2.9.png", 0.2 });
-		assets.niveau.push_back(BackGround::Calque{ "2.8.png", 0.3 });
-		assets.niveau.push_back(BackGround::Calque{ "2.7.png", 0.3 });
-		assets.niveau.push_back(BackGround::Calque{ "2.6.png", 0.3 });
-		assets.niveau.push_back(BackGround::Calque{ "2.5.png", 0.3 });
-		assets.niveau.push_back(BackGround::Calque{ "2.4.png", 0.3 });
-		assets.niveau.push_back(BackGround::Calque{ "2.3.png", 0.3 });
-		assets.niveau.push_back(BackGround::Calque{ "2.2.png", 0.3 });
-		assets.niveau.push_back(BackGround::Calque{ "2.1.png", 0.3 });
+		assets.niveau.push_back(BackGround::Calque{ "1.9.png", 0.2f });
+		assets.niveau.push_back(BackGround::Calque{ "1.8.png", 0.225f });
+		assets.niveau.push_back(BackGround::Calque{ "1.7.png", 0.25f });
+		assets.niveau.push_back(BackGround::Calque{ "1.6.png", 0.275f });
+		assets.niveau.push_back(BackGround::Calque{ "1.5.png", 0.3f });
+		assets.niveau.push_back(BackGround::Calque{ "1.4.png", 0.325f });
+		assets.niveau.push_back(BackGround::Calque{ "1.3.png", 0.35f });
+		assets.niveau.push_back(BackGround::Calque{ "1.2.png", 0.375f });
+		assets.niveau.push_back(BackGround::Calque{ "1.1.png", 0.4f });
 		break;
 	}
 	case 2: {
 		break;
 	}
 	case 10: {
-		// Asset Game Over;
+		assets.niveau.push_back(BackGround::Calque{ "GameOver.png", 0.0f });
+		break;
 	}
 	}
 
@@ -56,54 +55,59 @@ bool Assets::ChargerNiveau(SDL_Renderer* rendu, Assets& assets, Game& game) {
 
 bool Assets::ChargerAssets(SDL_Renderer* rendu, Assets& assets)
 {
-	std::vector<std::vector<SDL_Texture*>> PlayerAsset;
-	std::vector<SDL_Texture*> PlayerIdle;
-	std::vector<SDL_Texture*> PlayerAttack;
-	std::vector<SDL_Texture*> PlayerHurt;
-	std::vector<SDL_Texture*> PlayerDead;
+
+	std::vector<SDL_Texture*> Idle;
+	std::vector<SDL_Texture*> Attack;
+	std::vector<SDL_Texture*> Hurt;
+	std::vector<SDL_Texture*> Dead;
+	std::array<std::vector<SDL_Texture*>, 4> PlayerAsset{ Idle, Attack, Hurt, Dead };
+	std::array<std::vector<SDL_Texture*>, 4> Enemi_basicAsset{ Idle, Attack, Hurt, Dead };
+	std::array<std::vector<SDL_Texture*>, 4> Enemi_doubleShotAsset{ Idle, Attack, Hurt, Dead };
+	std::array<std::vector<SDL_Texture*>, 4> Enemi_fastShotAsset{ Idle, Attack, Hurt, Dead };
+	std::array<std::vector<SDL_Texture*>, 4> Enemi_TankAsset{ Idle, Attack, Hurt, Dead };
+	//Boss
 	const char* chemin = SDL_GetBasePath();
-	std::string cheminSPecial;
-	std::array<std::string, 6> type = { "Player", "Enemi_basic", "Enemi_doubleShot", "Enemi_fastShot", "Enemi_Tank", "Boss"};
+
+	std::array<std::string, 6> type = { "Player", "Enemi_basic", "Enemi_doubleShot", "Enemi_fastShot", "Enemi_Tank", "Boss" };
+	std::array<std::string, 4> mode = { "Idle", "Attack", "Hurt", "Dead" };
+
 	if (chemin) {
-		for (auto const& dir_entry : std::filesystem::directory_iterator{ chemin })
-			std::cout << dir_entry.path() << '\n';
-		for (int i = 0; i < 12; i++) {
-			cheminSPecial = "/assets/" + type[0] +  "/01-Idle/" + type[0] +  "_Idle_";
-			const std::string  cheminComplet = chemin + cheminSPecial + (std::to_string(i) + ".txt");
-			SDL_Texture* image = IMG_LoadTexture(rendu, cheminComplet.c_str());
-			if (!image) SDL_Log("Chargement de %s : %s", cheminComplet.c_str(), SDL_GetError());
-			PlayerIdle.push_back(image);
-		}
-		PlayerAsset.push_back(PlayerIdle);
+		for (int i = 0; i < type.size(); i++)
+		{
+			for (int y = 0; y < mode.size(); y++)
+			{
+				std::string cheminSpecial = "/assets/" + type[i] + "/" + mode[y] + "/" + type[i] + "_" + mode[y] + "_";
 
-		for (int i = 0; i < 8; i++) {
-			cheminSPecial = "/assets/Player/02-Attack/Player_Attack_";
-			const std::string  cheminComplet = chemin + cheminSPecial + (std::to_string(i) + ".txt");
-			SDL_Texture* image = IMG_LoadTexture(rendu, cheminComplet.c_str());
-			if (!image) SDL_Log("Chargement de %s : %s", cheminComplet.c_str(), SDL_GetError());
-			PlayerAttack.push_back(image);
-		}
-		PlayerAsset.push_back(PlayerIdle);
+				for (auto const& dir_entry : std::filesystem::directory_iterator{ chemin + cheminSpecial })
+				{
+					std::string cheminStr = dir_entry.path().string();
+					SDL_Texture* image = IMG_LoadTexture(rendu, cheminStr.c_str());
 
-		for (int i = 0; i < 10; i++) {
-			cheminSPecial = "/assets/Player/03-Hurt/Player_Hurt_";
-			const std::string  cheminComplet = chemin + cheminSPecial + (std::to_string(i) + ".txt");
-			SDL_Texture* image = IMG_LoadTexture(rendu, cheminComplet.c_str());
-			if (!image) SDL_Log("Chargement de %s : %s", cheminComplet.c_str(), SDL_GetError());
-			PlayerAttack.push_back(image);
-		}
-		PlayerAsset.push_back(PlayerHurt);
+					if (image != nullptr)
+					{
+						switch (i)
+						{
+						case 0: PlayerAsset[y].push_back(image);
+							break;
+						case 1: Enemi_basicAsset[y].push_back(image);
+							break;
+						case 2: Enemi_doubleShotAsset[y].push_back(image);
+							break;
+						case 3: Enemi_fastShotAsset[y].push_back(image);
+							break;
+						case 4: Enemi_TankAsset[y].push_back(image);
+							break;
+						}
 
-		for (int i = 0; i < 10; i++) {
-			cheminSPecial = "/assets/Player/04-Dead/Player_Dead_";
-			const std::string  cheminComplet = chemin + cheminSPecial + (std::to_string(i) + ".txt");
-			SDL_Texture* image = IMG_LoadTexture(rendu, cheminComplet.c_str());
-			if (!image) SDL_Log("Chargement de %s : %s", cheminComplet.c_str(), SDL_GetError());
-			PlayerAttack.push_back(image);
+					}
+				}
+			}
 		}
-		PlayerAsset.push_back(PlayerDead);
-
 		assets.texture->push_back(PlayerAsset);
+		assets.texture->push_back(Enemi_basicAsset);
+		assets.texture->push_back(Enemi_doubleShotAsset);
+		assets.texture->push_back(Enemi_fastShotAsset);
+		assets.texture->push_back(Enemi_TankAsset);
 	}
 	return true;
 }

@@ -5,39 +5,38 @@
 #include <SDL3/SDL_timer.h>
 
 
-std::vector<int> get_value(int type) {
+std::vector<float> get_value(int type) {
+	std::vector<float> value;
 	switch (type) {
 		case 2: {
-			std::vector<int> value = { 50, 50, 100, 1, 1 };  // width, height, speed, life, damage
-			return value;
+			return value = { 50.0f, 50.0f, 100.0f, 1.0f, 1.0f };  // width, height, speed, life, damage
 		}
 		case 3: {
-			std::vector<int> value = { 50, 50, 120, 2, 2 };
-			return value;
+			return value = { 50.0f, 50.0f, 120.0f, 2.0f, 2.0f };
 		}
 		case 4: {
-			std::vector<int> value = { 40, 40, 200, 1, 1 };
-			return value;
+			return value = { 40.0f, 40.0f, 200.0f, 1.0f, 1.0f };
 		}
 		case 5: {
-			std::vector<int> value = { 10, 70, 50, 6, 1 };
-			return value;
+			return value = { 10.0f, 70.0f, 50.0f, 6.0f, 1.0f };
 		}
 	}
+	
+	return value = {};
 }
 
 
-int SetEnnemies(Game& game, std::vector<std::vector<int>> coordonnes, int precedant) {
+int SetEnnemies(Game& game, std::vector<std::vector<float>> coordonnes, int precedant) {
 	bool dejaFait = false;
 	int dt = 0;
 	for (int i = 0; i < coordonnes.size(); i++) {
-		int type = coordonnes[i][0];
-		int x = coordonnes[i][1];
-		int y = coordonnes[i][2];
-		int time = coordonnes[i][3];
+		float type = coordonnes[i][0];
+		float x = coordonnes[i][1];
+		float y = coordonnes[i][2];
+		float time = coordonnes[i][3];
 		const Uint64 maintenant = SDL_GetTicksNS();
-		dt = game.Time;
-		std::vector<int> ennemiValue;
+		dt = static_cast<int>(game.Time);
+		std::vector<float> ennemiValue;
 
 		if (dt == time && (precedant-dt)<0) {
 			//type 2 = basic, type 3 = doubleShot, 4 = fastShot
@@ -67,7 +66,7 @@ int SetEnnemies(Game& game, std::vector<std::vector<int>> coordonnes, int preced
 	}
 }
 
-std::vector<std::vector<int>> ReadTXT(Game& game, const std::string& path, std::vector<std::vector<int>> coordonnes) {
+std::vector<std::vector<float>> ReadTXT(Game& game, const std::string& path, std::vector<std::vector<float>> coordonnes) {
 	std::ifstream file(path);
 	if (!file.is_open()) {
 		throw std::runtime_error("Impossible d'ouvrir le fichier : " + path);
@@ -75,14 +74,14 @@ std::vector<std::vector<int>> ReadTXT(Game& game, const std::string& path, std::
 	std::string b;
 	std::string line;
 	while (std::getline(file, line)) {
-		std::vector<int> coordonne{};
+		std::vector<float> coordonne{};
 		int z = 0;
 		for (int i = 0; i < 4; i++) {
 			for (int y = 0; y < 3; y++) {
 				char a = line[y + i * 3 + z];
 				b += a;
 			}
-			coordonne.push_back(std::stoi(b));
+			coordonne.push_back(std::stof(b));
 			z++;
 			b = "";
 		}
@@ -118,6 +117,8 @@ void colisionCheck(Game& game)
 	}
 	if (game.player.isDead) {
 		game.gameOver = true;
+		game.LoadNiveau = false;
+		game.jouable = false;
 	}
 }
 
@@ -126,57 +127,31 @@ void recommencer(Game& game)
 	game = Game();
 }
 
-bool Pause(Game& game, SDL_Renderer& rendu)
+bool Pause(Game& game, SDL_Renderer& rendu, int choix, bool* Choisi)
 {
-
-	SDL_Event e;
-	bool Choisi = false;
-	float choix = 0;
-	while (Choisi == false)
-	{
-
-		while (SDL_PollEvent(&e)) {
-			if (e.type == SDL_EVENT_QUIT) {
-				return false;
-			}
-			if (e.type == SDL_EVENT_KEY_DOWN && !e.key.repeat &&
-				e.key.scancode == SDL_SCANCODE_SPACE) {
-				Choisi = true;
-			}
-		}
-		const bool* touches = SDL_GetKeyboardState(nullptr);
-		if (touches[SDL_SCANCODE_RIGHT] - touches[SDL_SCANCODE_LEFT] != 0) {
-			choix = touches[SDL_SCANCODE_RIGHT] - touches[SDL_SCANCODE_LEFT];
-		}
-		if (touches[SDL_SCANCODE_DOWN]) {
-			choix = 0;
-		}
-
-		if (Choisi == true && choix > 1)
-		{
-			return true;
-		}
-		else if (Choisi == true && choix == 0)
-		{
-			recommencer(game);
-			return true;
-			// probleme avec game.TempsPerdu qui est reinitialiser
-		}
-		else if (Choisi == true && choix < 1)
-		{
-			return false;
-		}
-
-
-		SDL_SetRenderDrawColor(&rendu, (choix <0 ? 255 : 0), 0, (choix > 0 ? 255 : 0), 255);
-		SDL_RenderClear(&rendu);
-		SDL_RenderPresent(&rendu);
-		SDL_Delay(16);
-		game.Time -= 0.016;
+	if (*Choisi == true && choix == 2){ // quiter rouge
+		game.continuer = false;
+		return false;
 	}
+	else if (*Choisi == true && choix == 1) // recomencer noir
+	{
+		recommencer(game);
+		return true;
+		// probleme avec game.TempsPerdu qui est reinitialiser
+	}
+	else if (*Choisi == true && choix == 0) // coninuer bleu
+	{
+		return true;
+	}
+
+
+	SDL_SetRenderDrawColor(&rendu, (choix == 2 ? 255 : 0), 0, (choix == 0 ? 255 : 0), 255);
+	SDL_RenderClear(&rendu);
+	SDL_RenderPresent(&rendu);
+	return false;
 }
 
-void run(Game& game, float dx, float dy, float secondes, SDL_Renderer& rendu, bool* PlayerShoot, bool* EnnemyShoot, std::vector<std::vector<int>> coordonnes)
+void run(Game& game, int dx, int dy, float secondes, SDL_Renderer& rendu, bool* PlayerShoot, bool* EnnemyShoot, std::vector<std::vector<float>> coordonnes)
 {
 	game.precedant = SetEnnemies(game, coordonnes, game.precedant);
 	game.player.Move(secondes, dx, dy, game.playerData);
@@ -198,11 +173,12 @@ void run(Game& game, float dx, float dy, float secondes, SDL_Renderer& rendu, bo
 	if (*EnnemyShoot == true)
 	{
 		for (int i = 0; i < game.EnnemiData.size(); i++) {
-			switch (game.EnnemiData[i]->data_E.type) {
+			switch ((int)game.EnnemiData[i]->data_E.type) {
 			case 2: {																				//classic shot
 				Bullet bullet(game.EnnemiData[i]->shoot(game.EnnemiData[i]->data_E));
 				game.bulletsData.push_back(bullet);
 				*EnnemyShoot = false;
+				break;
 			}
 			case 3: {																				// Enemi doubleshot's shot
 				Bullet bullet(game.EnnemiData[i]->shoot(game.EnnemiData[i]->data_E));
@@ -210,6 +186,7 @@ void run(Game& game, float dx, float dy, float secondes, SDL_Renderer& rendu, bo
 				Bullet bullet2(game.EnnemiData[i]->second_shoot(game.EnnemiData[i]->data_E));
 				game.bulletsData.push_back(bullet2);
 				*EnnemyShoot = false;
+				break;
 			}
 			case 4: {																				// Enemi_fastShot
 				for (int nb = 0; nb < 5; nb++) {
@@ -219,8 +196,10 @@ void run(Game& game, float dx, float dy, float secondes, SDL_Renderer& rendu, bo
 					}
 					Bullet bullet(game.EnnemiData[i]->shoot(game.EnnemiData[i]->data_E));
 					game.bulletsData.push_back(bullet);
+					
 				}
 				*EnnemyShoot = false;
+				break;
 			}
 			}
 		}

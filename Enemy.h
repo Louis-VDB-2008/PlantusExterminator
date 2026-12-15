@@ -8,8 +8,8 @@ public:
 
 	std::vector<Entity::entityData> enemyData;
 
-	virtual void Move(float deltaTime, const float dx, const float dy, Entity::entityData& data_E) = 0;
-	Entity::entityData spawnEnemy(int x, int y, int width, int height, float speed, int life, int damage, int type);
+	virtual void Move(float deltaTime, const int dx, const int dy, Entity::entityData& data_E) = 0;
+	Entity::entityData spawnEnemy(float x, float y, float width, float height, float speed, float life, float damage, float type);
 	virtual Entity::entityData shoot(Entity::entityData data_E) = 0;
 	void collisionDetection(entityData& data, entityData& data_target) override {};
 	virtual Entity::entityData second_shoot(Entity::entityData data_E) = 0;

@@ -10,7 +10,7 @@ bool Bullet::Update(Entity::entityData& data)
 	return false;
 }
 
-void Bullet::Move(float deltaTime, const float dx, const float dy, Entity::entityData& data_B)
+void Bullet::Move(float deltaTime, const int dx, const int dy, Entity::entityData& data_B)
 {
 	if (data_B.type == 0) { // Player bullet
 		data_B.position_x += data_B.speed * deltaTime;

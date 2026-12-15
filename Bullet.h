@@ -9,7 +9,7 @@ public:
 	};
 
 	bool Update(Entity::entityData& data) override;
-	void Move(float deltaTime, const float dx, const float dy, Entity::entityData& data_B) override;
+	void Move(float deltaTime, const int dx, const int dy, Entity::entityData& data_B) override;
 	void collisionDetection(Entity::entityData& data, Entity::entityData& data_target) override;
 	Entity::entityData data_B;
 

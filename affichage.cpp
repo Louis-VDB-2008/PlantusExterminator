@@ -17,12 +17,11 @@ namespace {
 }
 
 
-void parallaxe(SDL_Renderer* rendu, BackGround* level, std::vector<BackGround::Calque>* calques, Uint64 t64)
+void parallaxe(SDL_Renderer* rendu, BackGround* level, std::vector<BackGround::Calque>* calques)
 {
 	Uint64 t64_2 = SDL_GetTicksNS();
 	int t2 = static_cast<int>(t64_2 / 1.0e7f);
 
-	int t = static_cast<int>(t64 / 1.0e9f);
 	for (auto& calque : *calques) {
 
 		calque.positionX = -t2 * calque.facteur;
@@ -44,38 +43,43 @@ void afficherParametre(SDL_Renderer* rendu, Game& game) {
 	Stat.push_back(Life.c_str());
 
 	const Uint64 maintenant = SDL_GetTicksNS();
-	const int dt = game.Time;
+	const int dt = static_cast<int>(game.Time);
 	std::string Time = "Time : " + std::to_string(dt);
 	Stat.push_back(Time.c_str());
 
 	SDL_SetRenderDrawColor(rendu, 255, 0, 0, 255);
 	for (int i = 0; i < Stat.size(); i++) {
-		SDL_RenderDebugText(rendu, 20, 20+i*10, Stat[i]);
+		SDL_RenderDebugText(rendu, 20.0f, 20.0f+i*10, Stat[i]);
 	}
 }
 
-bool dessiner(SDL_Renderer* rendu, Game& game, Entity::entityData data, std::vector<BackGround::Calque>* calques, Uint64 t, std::vector<Bullet> bulletsData, std::vector<std::unique_ptr<Enemy>>& EnnemiData)
+bool dessiner(SDL_Renderer* rendu, Game& game, std::vector<BackGround::Calque>* calques, Assets& assets)
 {
+
 	SDL_RenderClear(rendu);
-	const bool gagne = false;
-	parallaxe(rendu, &game.level, calques, t);
-	if (!gagne && !remplir(rendu, data, 0, 0, 255)) {
+	parallaxe(rendu, &game.level, calques);
+	if (game.jouable && !remplir(rendu, game.playerData, 0, 0, 255)) {
 		return false;
 	}
 	for (int i = 0; i < game.bulletsData.size(); i++) {
-		int couleur = game.bulletsData[i].data_B.type * 150;
-		if (!gagne && !remplir(rendu, game.bulletsData[i].data_B, couleur+100, couleur+190, couleur+150)) {
+		Uint8 couleur = game.bulletsData[i].data_B.type * 150;
+		if (game.jouable && !remplir(rendu, game.bulletsData[i].data_B, couleur+100, couleur+190, couleur+150)) {
 			return false;
+
 		}
 	}
 	for (int i = 0; i < game.EnnemiData.size(); i++) {
-		int couleur = game.EnnemiData[i]->data_E.type * 100;
-		if (!gagne && !remplir(rendu, game.EnnemiData[i]->data_E, couleur +200, couleur, couleur+25)) {
+		Uint8 couleur = game.EnnemiData[i]->data_E.type * 100;
+		if (game.jouable && !remplir(rendu, game.EnnemiData[i]->data_E, couleur +200, couleur, couleur+25)) {
 			return false;
 		}
 	}
 
 	afficherParametre(rendu, game);
 
-	return remplir(rendu, data, 255, 180, 65) && SDL_RenderPresent(rendu);
+	if (game.jouable && !remplir(rendu, game.playerData, 255, 180, 65)) {
+		return false;
+	}
+	
+	return SDL_RenderPresent(rendu);
 }

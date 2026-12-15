@@ -1,6 +1,6 @@
 #include "Enemi_doubleShot.h"
 
-void Enemi_doubleShot::Move(float deltaTime, const float dx, const float dy, Entity::entityData& data_E)  //mouvement de haut en bas
+void Enemi_doubleShot::Move(float deltaTime, const int dx, const int dy, Entity::entityData& data_E)  //mouvement de haut en bas
 {
 	if (timer_move == 500) {
 		timer_move = 0;

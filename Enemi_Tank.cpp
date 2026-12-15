@@ -1,6 +1,6 @@
 #include "Enemi_Tank.h"
 
-void Enemi_Tank::Move(float deltaTime, const float dx, const float dy, Entity::entityData& data_E)
+void Enemi_Tank::Move(float deltaTime, const int dx, const int dy, Entity::entityData& data_E)
 {
 	if (timer_move == 200) {
 		timer_move = 0;
@@ -19,7 +19,7 @@ Entity::entityData Enemi_Tank::shoot(Entity::entityData data_E)
 {
 	Entity::entityData bulletData{
 		data_E.position_x + data_E.width / 2, // x position of the bullet (centered on the enemy)
-		data_E.position_y + rand()% data_E.height /2, // random number between top and bottom of enemi
+		data_E.position_y + rand()% static_cast<int>(data_E.height) /2, // random number between top and bottom of enemi
 		5,
 		10,
 		400.0f,

@@ -1,6 +1,6 @@
 #include "Enemi_fastShot.h"
 
-void Enemi_fastShot::Move(float deltaTime, const float dx, const float dy, Entity::entityData& data_E)
+void Enemi_fastShot::Move(float deltaTime, const int dx, const int dy, Entity::entityData& data_E)
 {
 	if (timer_move == 180) {
 		timer_move = 0;

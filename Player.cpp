@@ -10,9 +10,9 @@ bool Player::Update(Entity::entityData& data)
 	return true;
 }
 
-void Player::Move(float deltaTime, const float dx, const float dy, Entity::entityData& data_P)
+void Player::Move(float deltaTime, const int dx, const int dy, Entity::entityData& data_P)
 {
-    const float longueur = std::sqrt(dx * dx + dy * dy);
+    double longueur = std::sqrt(dx * dx + dy * dy);
     if (longueur > 0.0f) {
         data_P.position_x += dx / longueur * data_P.speed * deltaTime;
         data_P.position_y += dy / longueur * data_P.speed * deltaTime;
@@ -61,7 +61,7 @@ Entity::entityData Player::shoot(Entity::entityData data_P)
     return bulletData;
 }
 
-Entity::entityData Player::initializePlayer(int x, int y, int width, int height, float speed, int life, int damage)
+Entity::entityData Player::initializePlayer(float x, float y, float width, float height, float speed, float life, float damage)
 {
     entityData data_P {
         x, y, width, height, speed, life, damage, 0

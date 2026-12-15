@@ -30,12 +30,16 @@ struct Game {
     int score = 0;
     int precedant = 0;
     float Time = 0;
+    bool LoadNiveau = false;
+    bool jouable = true;
+    bool continuer = true;
 };
 
 void recommencer(Game& game);
-bool Pause(Game& game, SDL_Renderer& rendu);
-void run(Game& game, float dx, float dy, float secondes, SDL_Renderer& rendu, bool* PlayerShoot, bool* EnnemyShoot, std::vector<std::vector<int>> coordonnes);
-int SetEnnemies(Game& game, std::vector<std::vector<int>> coordonnes, int precedant);
+bool Pause(Game& game, SDL_Renderer& rendu, int choix, bool* Choisi);
+void run(Game& game, int dx, int dy, float secondes, SDL_Renderer& rendu, bool* PlayerShoot, bool* EnnemyShoot, std::vector<std::vector<float>> coordonnes);
+int SetEnnemies(Game& game, std::vector<std::vector<float>> coordonnes, int precedant);
 bool victoire(const Game& game);
-std::vector<std::vector<int>> ReadTXT(Game& game, const std::string& path, std::vector<std::vector<int>> coordonnes);
+std::vector<std::vector<float>> ReadTXT(Game& game, const std::string& path, std::vector<std::vector<float>> coordonnes);
+std::vector<float> get_value(int type);
 void colisionCheck(Game& game);

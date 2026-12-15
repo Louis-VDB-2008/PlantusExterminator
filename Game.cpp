@@ -20,6 +20,9 @@ std::vector<float> get_value(int type) {
 		case 5: {
 			return value = { 10.0f, 70.0f, 50.0f, 6.0f, 1.0f };
 		}
+		case 6: {
+			return value = { 50.0f, 250.0f, 0.0f, 200.0f, 3.0f };
+		}
 	}
 	
 	return value = {};
@@ -52,6 +55,11 @@ int SetEnnemies(Game& game, std::vector<std::vector<float>> coordonnes, int prec
 			}
 			if (type == 4) {
 				ennemiValue = get_value(4);
+				Entity::entityData dataEnemi = { x, y, ennemiValue[0], ennemiValue[1], ennemiValue[2], ennemiValue[3], ennemiValue[4], type };
+				game.EnnemiData.push_back(std::make_unique<Enemi_fastShot>(dataEnemi));
+			}
+			if (type == 6) {
+				ennemiValue = get_value(6);
 				Entity::entityData dataEnemi = { x, y, ennemiValue[0], ennemiValue[1], ennemiValue[2], ennemiValue[3], ennemiValue[4], type };
 				game.EnnemiData.push_back(std::make_unique<Enemi_fastShot>(dataEnemi));
 			}

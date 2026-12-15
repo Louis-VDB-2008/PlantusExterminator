@@ -23,5 +23,5 @@ public:
 
 	int timer_move = 90;
 	bool Boss_Dead = false;
-	int Phase = 0;
+	int Phase = 1;
 };

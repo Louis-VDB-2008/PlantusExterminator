@@ -24,12 +24,12 @@ bool Boss::Update(Entity::entityData& data)
 	}
 
 	//change boss difficulty based on his life
-	float life = Entity::getLife(Boss_data);
-	if (life <= 150) {
-		Phase += 1;
+	float life = Entity::getLife(data);
+	if (life <= 150 && life > 100) {
+		Phase == 2;
 	}
 	else if (life <= 100) {
-		Phase += 1;
+		Phase == 3;
 	}
 }
 

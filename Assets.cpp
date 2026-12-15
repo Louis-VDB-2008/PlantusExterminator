@@ -60,6 +60,9 @@ bool Assets::ChargerAssets(SDL_Renderer* rendu, Assets& assets)
 	std::vector<SDL_Texture*> Hurt;
 	std::vector<SDL_Texture*> Dead;
 	std::vector<SDL_Texture*> Projectile;
+	std::vector<SDL_Texture*> Phase1;
+	std::vector<SDL_Texture*> Phase2;
+	std::vector<SDL_Texture*> Phase3;
 	std::array<std::vector<SDL_Texture*>, 4> PlayerAsset{ Idle, Attack, Hurt, Dead };
 	std::array<std::vector<SDL_Texture*>, 4> Enemi_basicAsset{ Idle, Attack, Hurt, Dead };
 	std::array<std::vector<SDL_Texture*>, 4> Enemi_doubleShotAsset{ Idle, Attack, Hurt, Dead };
@@ -67,7 +70,7 @@ bool Assets::ChargerAssets(SDL_Renderer* rendu, Assets& assets)
 	std::array<std::vector<SDL_Texture*>, 4> Enemi_TankAsset{ Idle, Attack, Hurt, Dead };
 	std::array<std::vector<SDL_Texture*>, 4> PlayerProjectile{ Projectile };
 	std::array<std::vector<SDL_Texture*>, 4> EnnemiProjectile{ Projectile };
-	//Boss
+	std::array<std::vector<SDL_Texture*>, 4> Boss { Phase1, Phase2, Phase3 };
 	const char* chemin = SDL_GetBasePath();
 
 	std::array<std::string, 5> type = { "Player", "Enemi_basic", "Enemi_doubleShot", "Enemi_fastShot", "Enemi_Tank"}; //, "Boss" 
@@ -109,6 +112,22 @@ bool Assets::ChargerAssets(SDL_Renderer* rendu, Assets& assets)
 				}
 			}
 		}
+		for (int i = 0; i < Boss.size(); i++)
+		{
+			std::string a = "1";
+			std::string cheminSpecial = "assets/Boss/Phase" + a;
+
+			for (auto const& dir_entry : std::filesystem::directory_iterator{ chemin + cheminSpecial })
+			{
+				std::string cheminStr = dir_entry.path().string();
+				SDL_Texture* image = IMG_LoadTexture(rendu, cheminStr.c_str());
+				int b = std::stoi(a);
+				b++;
+				a = std::to_string(b);
+
+				if (image != nullptr) Boss[i].push_back(image);
+			}
+		}
 		std::string CheminSpecial = "assets/Projectile_Player.png";
 		std::string cheminStr = chemin + CheminSpecial;
 		SDL_Texture* image = IMG_LoadTexture(rendu, cheminStr.c_str());
@@ -125,6 +144,7 @@ bool Assets::ChargerAssets(SDL_Renderer* rendu, Assets& assets)
 		assets.texture.push_back(Enemi_doubleShotAsset);
 		assets.texture.push_back(Enemi_fastShotAsset);
 		assets.texture.push_back(Enemi_TankAsset);
+		assets.texture.push_back(Boss);
 		assets.texture.push_back(PlayerProjectile);
 		assets.texture.push_back(EnnemiProjectile);
 	}

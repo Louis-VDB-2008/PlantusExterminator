@@ -11,6 +11,7 @@
 #include "Enemi_basic.h"
 #include "Enemi_doubleShot.h"
 #include "Enemi_fastShot.h"
+#include "Boss.h"
 
 
 

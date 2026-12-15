@@ -21,7 +21,7 @@ std::vector<float> get_value(int type) {
 			return value = { 10.0f, 70.0f, 50.0f, 6.0f, 1.0f };
 		}
 		case 6: {
-			return value = { 50.0f, 250.0f, 0.0f, 200.0f, 3.0f };
+			return value = { 200.0f, 500.0f, 0.0f, 10.0f, 3.0f };
 		}
 	}
 	
@@ -132,7 +132,7 @@ void colisionCheck(Game& game)
 
 void recommencer(Game& game)
 {
-	game = Game();
+	/*game = Game();*/
 }
 
 bool Pause(Game& game, SDL_Renderer& rendu, int choix, bool* Choisi)
@@ -209,6 +209,12 @@ void run(Game& game, int dx, int dy, float secondes, SDL_Renderer& rendu, bool* 
 				*EnnemyShoot = false;
 				break;
 			}
+			case 6: {																				// Boss
+				Boss boss(game.EnnemiData[i]->data_E);
+				game.bulletsData = boss.attack_phase1(game.EnnemiData[i]->data_E, game.bulletsData);
+				}
+				*EnnemyShoot = false;
+				break;
 			}
 		}
 	}

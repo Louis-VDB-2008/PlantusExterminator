@@ -14,8 +14,8 @@ namespace {
 		{
 		   static_cast<float>(data.position_x),
 		   static_cast<float>(data.position_y),
-		   target >= 1 && target <= 4 ? data.width +50 : data.width,
-		   target >= 1 && target <= 4 ? data.height + 50 : data.height,
+		   target >= 1 && target <= 4 ? data.width +50 : (target == 5 ? data.width +100: data.width),
+		   target >= 1 && target <= 4 ? data.height + 50 : (target == 5 ? data.height + 100 : data.height),
 		};
 		SDL_FRect source{ 0, 0, 61, 46 };
 		if (!SDL_RenderTexture(rendu, assets.texture[target][0][0], (target >= 1 && target <=4 ? &source : nullptr), &destination)) {
@@ -68,7 +68,7 @@ bool dessiner(SDL_Renderer* rendu, Game& game, std::vector<BackGround::Calque>* 
 	SDL_RenderClear(rendu);
 	parallaxe(rendu, &game.level, calques);
 	for (int i = 0; i < game.bulletsData.size(); i++) {
-		if (game.jouable && !remplir(rendu, assets, game.bulletsData[i].data_B, game.bulletsData[i].data_B.type+5)) {
+		if (game.jouable && !remplir(rendu, assets, game.bulletsData[i].data_B, game.bulletsData[i].data_B.type+6)) {
 			return false;
 		}
 	}

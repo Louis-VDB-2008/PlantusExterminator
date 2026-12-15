@@ -62,7 +62,7 @@ std::vector<Bullet> Boss::Attaque(Entity::entityData& data, Entity::entityData& 
 			break;
 		}
 		case 2: {
-			Boss::attack_phase2(data, data_target);
+			Boss::attack_phase2(data, data_target, bullet);
 			break;
 		}
 	}

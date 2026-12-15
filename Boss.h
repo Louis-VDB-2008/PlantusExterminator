@@ -14,10 +14,10 @@ public:
 	Entity::entityData second_shoot(Entity::entityData data_E) override;
 	void Slow(Entity::entityData data_target);
 
-	std::vector < Bullet > Attaque(Entity::entityData& data, Entity::entityData& data_target);   //call diferent pattern based on the actual state
+	std::vector<Bullet> Attaque(Entity::entityData& data, Entity::entityData& data_target, std::vector<Bullet> bullet);   //call diferent pattern based on the actual state
 
-	void attack_phase1(Entity::entityData& data);
-	void attack_phase2(Entity::entityData& data, Entity::entityData& data_target);
+	std::vector<Bullet> attack_phase1(Entity::entityData& data, std::vector<Bullet> bullet);
+	std::vector<Bullet> attack_phase2(Entity::entityData& data, Entity::entityData& data_target, std::vector<Bullet> bulletV);
 
 	Entity::entityData Boss_data{ 800, 300, 50, 250, 0, 200, 3, 6 };
 

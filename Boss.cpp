@@ -54,11 +54,11 @@ void Boss::Slow(Entity::entityData data_target)
 }
 
 
-std::vector<Bullet> Boss::Attaque(Entity::entityData& data, Entity::entityData& data_target)
+std::vector<Bullet> Boss::Attaque(Entity::entityData& data, Entity::entityData& data_target, std::vector<Bullet> bullet)
 {
 	switch (Phase) {
 		case 1:{
-			Boss::attack_phase1(data);
+			Boss::attack_phase1(data, bullet);
 			break;
 		}
 		case 2: {
@@ -72,41 +72,58 @@ std::vector<Bullet> Boss::Attaque(Entity::entityData& data, Entity::entityData& 
 	return Boss_bulletData;
 }
 
-void Boss::attack_phase1(Entity::entityData& data)
+std::vector<Bullet> Boss::attack_phase1(Entity::entityData& data, std::vector<Bullet> bulletV)
 {
 	int attack_chosen = rand() % 100;  //randomizing the pattern
 	if (attack_chosen <= 40) {         // 40% to shoot 5 projectile
+		Entity::entityData bulletD;
 		for (int i = 0; i < 5; i++) {
-			Boss::shoot(data);
+			bulletD = Boss::shoot(data);
+			Bullet bullet(bulletD);
+			bulletV.push_back(bullet);
 		}
+		return bulletV;
 	}
 	else if (attack_chosen <= 60 && attack_chosen > 40) {  //20% to cast a bramble
 			Bramble bramble1;
 			bramble1.init_bramble(data.position_y + rand() % static_cast<int>(data_E.height) / static_cast<float>(2));
 	}
 	else if (attack_chosen <= 90 && attack_chosen > 60) {  // 30% to shoot fast projectile
+		Entity::entityData bulletD;
 		for (int i = 0; i < 3; i++) {
-			Boss::second_shoot(data);
+			bulletD = Boss::second_shoot(data);
+			Bullet bullet(bulletD);
+			bulletV.push_back(bullet);
 		}
+		return bulletV;
 	}
+	return bulletV;
 }
 
-void Boss::attack_phase2(Entity::entityData& data, Entity::entityData& data_target)
+std::vector<Bullet> Boss::attack_phase2(Entity::entityData& data, Entity::entityData& data_target, std::vector<Bullet> bulletV)
 {
 	int attack_chosen = rand() % 100;
 	if (attack_chosen <= 30) {         // 30% to shoot 5 projectile (10% less)
+		Entity::entityData bulletD;
 		for (int i = 0; i < 5; i++) {
-			Boss::shoot(data);
+			bulletD = Boss::shoot(data);
+			Bullet bullet(bulletD);
+			bulletV.push_back(bullet);
 		}
+		return bulletV;
 	}
 	else if (attack_chosen <= 60 && attack_chosen > 40) {  //20% to cast a bramble
 		Bramble bramble1;
 		bramble1.init_bramble(data.position_y + rand() % static_cast<int>(data_E.height) / static_cast<float>(2));
 	}
 	else if (attack_chosen <= 80 && attack_chosen > 60) {  // 20% to shoot fast projectile (+2)
+		Entity::entityData bulletD;
 		for (int i = 0; i < 5; i++) {
-			Boss::second_shoot(data);
+			bulletD = Boss::second_shoot(data);
+			Bullet bullet(bulletD);
+			bulletV.push_back(bullet);
 		}
+		return bulletV;
 	}
 	else if (attack_chosen <= 90 && attack_chosen > 80) {  // 10% to slow player (slow is permanent)
 		Boss::Slow(data_target);
@@ -117,4 +134,5 @@ void Boss::attack_phase2(Entity::entityData& data, Entity::entityData& data_targ
 			bramble1.init_bramble(data.position_y + rand() % static_cast<int>(data_E.height) / static_cast<float>(2));
 		}
 	}
+	return bulletV;
 }

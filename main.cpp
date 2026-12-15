@@ -35,7 +35,7 @@ int main()
 	std::vector<std::vector<float>> coordonnes;
 	const char* chemin = SDL_GetBasePath();
 	std::string cheminLevel;
-	
+	assets.ChargerAssets(rendu, assets);
 	if (chemin) {
 		std::filesystem::path racine = std::filesystem::path(chemin)
 			.parent_path()  // Retire le '/' final

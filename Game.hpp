@@ -35,6 +35,7 @@ struct Game {
     bool jouable = true;
     bool continuer = true;
     int EnnemiVague = 0;
+    bool invincible = false;
 };
 
 void recommencer(Game& game);
@@ -46,4 +47,3 @@ bool victoire(const Game& game);
 std::vector<std::vector<float>> ReadTXT(Game& game, const std::string& path, std::vector<std::vector<float>> coordonnes);
 std::vector<float> get_value(int type);
 void colisionCheck(Game& game);
-bool invincible = false;

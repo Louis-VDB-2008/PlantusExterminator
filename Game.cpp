@@ -102,8 +102,14 @@ std::vector<std::vector<float>> ReadTXT(Game& game, const std::string& path, std
 void colisionCheck(Game& game)
 {
 	for (int i = 0; i < game.bulletsData.size(); i++) {
-		game.bulletsData[i].collisionDetection(game.bulletsData[i].data_B, game.playerData);
-		game.player.Update(game.playerData);
+		if (invincible == false) {
+			float precedant_life = game.playerData.life;
+			game.bulletsData[i].collisionDetection(game.bulletsData[i].data_B, game.playerData);
+			game.player.Update(game.playerData);
+			if (game.playerData.life < precedant_life) {
+				invincible = true;
+			}
+		}
 		for (int y = 0; y < game.EnnemiData.size(); y++) {
 			game.bulletsData[i].collisionDetection(game.bulletsData[i].data_B, game.EnnemiData[y]->data_E);
 			game.EnnemiData[y]->Update(game.EnnemiData[y]->data_E);

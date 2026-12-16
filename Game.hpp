@@ -46,3 +46,4 @@ bool victoire(const Game& game);
 std::vector<std::vector<float>> ReadTXT(Game& game, const std::string& path, std::vector<std::vector<float>> coordonnes);
 std::vector<float> get_value(int type);
 void colisionCheck(Game& game);
+bool invincible = false;

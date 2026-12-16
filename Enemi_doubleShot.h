@@ -12,6 +12,6 @@ public:
 	Entity::entityData second_shoot(Entity::entityData data_E) override;        //specific to this enemy type, shoot a second bullet at the bottom of the enemy
 	bool Update(Entity::entityData& data) override;
 
-	int timer_move = 210;
+	int timer_move = 100;
 };
 

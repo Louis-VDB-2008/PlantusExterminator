@@ -154,7 +154,13 @@ int main()
 
 	for (int i = 0; i < assets.niveau.size(); ++i) {
 		SDL_DestroyTexture(assets.niveau[i].texture);
-
+	}
+	for (int a = 0; a < assets.texture.size(); a++) {
+		for (int b = 0; b < assets.texture[a].size(); b++) {
+			for (int c = 0; c < assets.texture[a][b].size(); c++) {
+				SDL_DestroyTexture(assets.texture[a][b][c]);
+			}
+		}
 	}
 	return 0;
 }

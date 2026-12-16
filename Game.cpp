@@ -102,12 +102,12 @@ std::vector<std::vector<float>> ReadTXT(Game& game, const std::string& path, std
 void colisionCheck(Game& game)
 {
 	for (int i = 0; i < game.bulletsData.size(); i++) {
-		if (invincible == false) {
+		if (game.invincible == false) {
 			float precedant_life = game.playerData.life;
 			game.bulletsData[i].collisionDetection(game.bulletsData[i].data_B, game.playerData);
 			game.player.Update(game.playerData);
 			if (game.playerData.life < precedant_life) {
-				invincible = true;
+				game.invincible = true;
 			}
 		}
 		for (int y = 0; y < game.EnnemiData.size(); y++) {

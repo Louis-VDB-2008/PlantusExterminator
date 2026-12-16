@@ -35,6 +35,7 @@ bool Assets::ChargerNiveau(SDL_Renderer* rendu, Assets& assets, int niveaux) {
 	}
 	case 5: {
 		assets.niveau.push_back(BackGround::Calque{ "Victory.png", 0.0f });
+		break;
 	}
 	case 10: {
 		assets.niveau.push_back(BackGround::Calque{ "GameOver.png", 0.0f });
@@ -70,6 +71,8 @@ bool Assets::ChargerAssets(SDL_Renderer* rendu, Assets& assets)
 	std::vector<SDL_Texture*> Phase1;
 	std::vector<SDL_Texture*> Phase2;
 	std::vector<SDL_Texture*> Phase3;
+	std::vector<SDL_Texture*> Selectionner;
+	std::vector<SDL_Texture*> PasSelectionner;
 	std::array<std::vector<SDL_Texture*>, 4> PlayerAsset{ Idle, Attack, Hurt, Dead };
 	std::array<std::vector<SDL_Texture*>, 4> Enemi_basicAsset{ Idle, Attack, Hurt, Dead };
 	std::array<std::vector<SDL_Texture*>, 4> Enemi_doubleShotAsset{ Idle, Attack, Hurt, Dead };
@@ -78,6 +81,8 @@ bool Assets::ChargerAssets(SDL_Renderer* rendu, Assets& assets)
 	std::array<std::vector<SDL_Texture*>, 4> PlayerProjectile{ Projectile };
 	std::array<std::vector<SDL_Texture*>, 4> EnnemiProjectile{ Projectile };
 	std::array<std::vector<SDL_Texture*>, 4> Boss { Phase1, Phase2, Phase3 };
+	std::array<std::vector<SDL_Texture*>, 4> Button{ Selectionner, PasSelectionner };
+
 	const char* chemin = SDL_GetBasePath();
 
 	std::array<std::string, 5> type = { "Player", "Enemi_basic", "Enemi_doubleShot", "Enemi_fastShot", "Enemi_Tank"}; //, "Boss" 
@@ -135,6 +140,23 @@ bool Assets::ChargerAssets(SDL_Renderer* rendu, Assets& assets)
 				if (image != nullptr) Boss[i].push_back(image);
 			}
 		}
+		std::string cheminSpecial = "assets/Button/Selectionner";
+
+		for (auto const& dir_entry : std::filesystem::directory_iterator{ chemin + cheminSpecial })
+		{
+			std::string cheminStr = dir_entry.path().string();
+			SDL_Texture* image = IMG_LoadTexture(rendu, cheminStr.c_str());
+			if (image != nullptr) Button[0].push_back(image);
+		}
+		cheminSpecial = "assets/Button/PasSelectionner";
+
+		for (auto const& dir_entry : std::filesystem::directory_iterator{ chemin + cheminSpecial })
+		{
+			std::string cheminStr = dir_entry.path().string();
+			SDL_Texture* image = IMG_LoadTexture(rendu, cheminStr.c_str());
+			if (image != nullptr) Button[1].push_back(image);
+		}
+
 		std::string CheminSpecial = "assets/Projectile_Player.png";
 		std::string cheminStr = chemin + CheminSpecial;
 		SDL_Texture* image = IMG_LoadTexture(rendu, cheminStr.c_str());
@@ -154,6 +176,7 @@ bool Assets::ChargerAssets(SDL_Renderer* rendu, Assets& assets)
 		assets.texture.push_back(Boss);
 		assets.texture.push_back(PlayerProjectile);
 		assets.texture.push_back(EnnemiProjectile);
+		assets.texture.push_back(Button);
 	}
 	return true;
 }

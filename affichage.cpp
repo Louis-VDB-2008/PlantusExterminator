@@ -8,12 +8,24 @@
 
 
 namespace {
-    bool remplir(SDL_Renderer* rendu, Assets& assets, Entity::entityData& data, float target)
+    bool remplir(Game& game, SDL_Renderer* rendu, Assets& assets, Entity::entityData& data, float target, float cd_Attack)
     {
 		int image = data.timer * 15;
 		if (image >= assets.texture[target][data.etat].size()) {
 			data.timer = 0;
 			image = 0;
+			data.etat = 0;
+		}
+		if (target >= 1 && target <= 4 && (cd_Attack - game.Time) >= 1) {
+			data.etat = 1;
+		}
+		else if (target >= 1 && target <= 4 && (cd_Attack - game.Time) < 1){
+			data.etat = 0;
+		}
+		if (image >= assets.texture[target][data.etat].size()) {
+			data.timer = 0;
+			image = 0;
+			data.etat = 0;
 		}
 		const SDL_FRect destination
 		{
@@ -28,6 +40,22 @@ namespace {
 		}
 		return true;
     }
+
+	bool Buttons(Game& game, SDL_Renderer* rendu, Assets& assets, int choix) {
+		for (int i = 0; i < assets.texture[8][0].size(); i++) {
+			const SDL_FRect destination
+			{
+			   300 + 70 *i,
+			   300,
+			   60,
+			   60,
+			};
+
+			if (!SDL_RenderTexture(rendu, assets.texture[8][choix == i ? 0: 1][i], nullptr, &destination)) {
+				return false;
+			}
+		}
+	}
 }
 
 
@@ -37,13 +65,7 @@ void parallaxe(SDL_Renderer* rendu, BackGround* level, std::vector<BackGround::C
 	int t2 = static_cast<int>(t64_2 / 1.0e7f);
 
 	for (auto& calque : *calques) {
-
-		calque.positionX = -t2 * calque.facteur;
-		float decalage = calque.positionX;
-		float facteur = decalage / -800;
-		if (calque.positionX <= -800.0f) {
-			calque.positionX += 800.0f * facteur;
-		}
+		calque.positionX = -std::fmod(t2 * calque.facteur, 800);
 		level->chargerCalques(rendu, calque);
 	}
 }
@@ -67,24 +89,28 @@ void afficherParametre(SDL_Renderer* rendu, Game& game) {
 	}
 }
 
-bool dessiner(SDL_Renderer* rendu, Game& game, std::vector<BackGround::Calque>* calques, Assets& assets)
+bool dessiner(SDL_Renderer* rendu, Game& game, std::vector<BackGround::Calque>* calques, Assets& assets, int choix)
 {
 
 	SDL_RenderClear(rendu);
 	parallaxe(rendu, &game.level, calques);
 	for (int i = 0; i < game.bulletsData.size(); i++) {
-		if (game.jouable && !remplir(rendu, assets, game.bulletsData[i].data_B, game.bulletsData[i].data_B.type+6)) {
+		if (game.jouable && !remplir(game, rendu, assets, game.bulletsData[i].data_B, game.bulletsData[i].data_B.type+6, 0)) {
 			return false;
 		}
 	}
 	for (int i = 0; i < game.EnnemiData.size(); i++) {
-		if (game.jouable && !remplir(rendu, assets, game.EnnemiData[i]->data_E, game.EnnemiData[i]->data_E.type-1)) {
+		if (game.jouable && !remplir(game, rendu, assets, game.EnnemiData[i]->data_E, game.EnnemiData[i]->data_E.type-1, game.EnnemiData[i]->cd_attak)) {
 			return false;
 		}
 	}
 
 
-	if (game.jouable && !remplir(rendu, assets, game.playerData, 0)) {
+	if (game.jouable && !remplir(game, rendu, assets, game.playerData, 0, 0)) {
+		return false;
+	}
+
+	if (!game.jouable && !(Buttons(game, rendu, assets, choix))) {
 		return false;
 	}
 	afficherParametre(rendu, game);

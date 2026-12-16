@@ -2,7 +2,10 @@
 #include <fstream>
 #include <iostream>
 #include <string>
+#include <filesystem>
 #include <SDL3/SDL_timer.h>
+#include <SDL3/SDL_filesystem.h>
+#include <SDL3_image/SDL_image.h>
 
 
 std::vector<float> get_value(int type) {
@@ -102,12 +105,12 @@ std::vector<std::vector<float>> ReadTXT(Game& game, const std::string& path, std
 void colisionCheck(Game& game)
 {
 	for (int i = 0; i < game.bulletsData.size(); i++) {
-		if (invincible == false) {
+		if (game.invincible == false) {
 			float precedant_life = game.playerData.life;
 			game.bulletsData[i].collisionDetection(game.bulletsData[i].data_B, game.playerData);
 			game.player.Update(game.playerData);
 			if (game.playerData.life < precedant_life) {
-				invincible = true;
+				game.invincible = true;
 				game.player.cd_invincible = game.Time + 3;
 			}
 		}
@@ -148,11 +151,11 @@ void recommencer(Game& game)
 
 bool Pause(Game& game, SDL_Renderer& rendu, int choix, bool* Choisi)
 {
-	if (*Choisi == true && choix == 2){ // quiter rouge
+	if (*Choisi == true && choix == 2){ // quiter
 		game.continuer = false;
 		return false;
 	}
-	else if (*Choisi == true && choix == 1) // recomencer noir
+	else if (*Choisi == true && choix == 1) // recomencer 
 	{
 		recommencer(game);
 		return true;
@@ -162,11 +165,45 @@ bool Pause(Game& game, SDL_Renderer& rendu, int choix, bool* Choisi)
 	{
 		return true;
 	}
+	else if (*Choisi == true && choix == 3) // Paramaetre
+	{
+		
+		const char* chemin = SDL_GetBasePath();
+		SDL_Texture* cheminLevel;
+		if (chemin) {
+			std::filesystem::path racine = std::filesystem::path(chemin)
+				.parent_path()  // Retire le '/' final
+				.parent_path()  // Retire 'debug'
+				.parent_path(); // Retire '64'
 
+			std::filesystem::path cheminComplet = racine / "assets/Parametre.png"; // "/" ajoute entre deux / et permet de lier sans le +
+			std::string CheminStr = cheminComplet.string();
+			cheminLevel = IMG_LoadTexture(&rendu, CheminStr.c_str());
+			const SDL_FRect destination
+			{
+			   0,
+			   0,
+			   800,
+			   600,
+			};
+			SDL_RenderTexture(&rendu, cheminLevel, nullptr, &destination);
+			SDL_RenderPresent(&rendu);
+			bool continuer = false;
+			while (!continuer) {
+				SDL_Event e;
+				while (SDL_PollEvent(&e))
+				{
+					if (e.type == SDL_EVENT_KEY_DOWN && !e.key.repeat &&
+						e.key.scancode == SDL_SCANCODE_ESCAPE) {
+						continuer = true;
+					}
+				}
+			}
 
-	SDL_SetRenderDrawColor(&rendu, (choix == 2 ? 255 : 0), 0, (choix == 0 ? 255 : 0), 255);
-	SDL_RenderClear(&rendu);
-	SDL_RenderPresent(&rendu);
+		}
+
+		return false;
+	}
 	return false;
 }
 
@@ -175,8 +212,8 @@ void run(Game& game, int dx, int dy, float secondes, SDL_Renderer& rendu, bool* 
 	game.precedant = SetEnnemies(game, coordonnes, game.precedant);
 	game.player.Move(secondes, dx, dy, game.playerData);
 	
-	if (game.player.cd_invincible == game.Time) {
-		invincible = false;
+	if (game.player.cd_invincible <= game.Time) {
+		game.invincible = false;
 	}
 
 	for (int i = 0; i < game.EnnemiData.size(); i++) {
@@ -191,6 +228,7 @@ void run(Game& game, int dx, int dy, float secondes, SDL_Renderer& rendu, bool* 
 		Bullet bullet(game.player.shoot(game.playerData));
 		game.bulletsData.push_back(bullet);
 		*PlayerShoot = false;
+		game.playerData.etat = 1;
 	}
 
 	if (*EnnemyShoot == true)

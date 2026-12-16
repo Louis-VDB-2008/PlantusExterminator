@@ -40,7 +40,8 @@ int main()
 
 	bool PlayerShoot = false;
 	bool EnnemyShoot = false;
-	bool pause = false;
+	bool pause = true;
+	game.jouable = false;
 	bool quiter = false;
 	int choix = 0;
 	bool Choisi = false;
@@ -96,8 +97,7 @@ int main()
 			{
 				game.jouable = false;
 			}
-
-			game.jouable = true;
+			if (!pause) game.jouable = true;
 			game.LoadNiveau = false;
 		}
 
@@ -112,7 +112,7 @@ int main()
 		if (game.jouable == false) {
 			if (touches[SDL_SCANCODE_RIGHT] - touches[SDL_SCANCODE_LEFT] != 0) {
 				choix += touches[SDL_SCANCODE_RIGHT] - touches[SDL_SCANCODE_LEFT];
-				if (choix > 2) choix = 2;
+				if (choix > 3) choix = 3;
 				if (choix < 0) choix = 0;
 				SDL_Delay(100);
 			}
@@ -124,19 +124,22 @@ int main()
 			if (Pause(game, *rendu, choix, &Choisi)) {
 				pause = false;
 				game.jouable = true;
-				Choisi = false;
 				assets.ChargerNiveau(rendu, assets, game.niveau);
 			}
+			Choisi = false;
+		}
+		else if (victoire(game)) {
+			if (game.LoadNiveau == true) assets.ChargerNiveau(rendu, assets, 5);
+			game.LoadNiveau == false;
+			pause = true;
 		}
 		else if (game.gameOver) {
 			if (game.LoadNiveau == false) assets.ChargerNiveau(rendu, assets, 10);
-		}
-		else if (victoire(game)) {
-			if (game.LoadNiveau == true) assets.ChargerNiveau(rendu, assets, 10);
-			game.LoadNiveau == false;
+			pause = true;
 		}
 
-		if (!dessiner(rendu, game, &assets.niveau, assets)) {
+
+		if (!dessiner(rendu, game, &assets.niveau, assets, choix)) {
 			SDL_Log("Dessin : %s", SDL_GetError());
 			break;
 		}
@@ -145,7 +148,9 @@ int main()
 		if (game.jouable) {
 			game.Time += 0.016f;
 			game.playerData.timer += 0.016f;
-			game.playerData.timer;
+			for (int i = 0; i < game.EnnemiData.size(); i++) {
+				game.EnnemiData[i]->data_E.timer += 0.016f;
+			}
 		}
 	}
 	SDL_DestroyRenderer(rendu);

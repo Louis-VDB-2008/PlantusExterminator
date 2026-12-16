@@ -22,9 +22,8 @@ namespace {
 		   target >= 1 && target <= 4 ? data.width +50 : (target == 5 ? data.width +100: data.width),
 		   target >= 1 && target <= 4 ? data.height + 50 : (target == 5 ? data.height + 100 : data.height),
 		};
-		SDL_FRect source{ 0 + 30, 0, 61, 46 };
 
-		if (!SDL_RenderTexture(rendu, assets.texture[target][data.etat][image], (target >= 1 && target <=4 ? &source : nullptr), &destination)) {
+		if (!SDL_RenderTexture(rendu, assets.texture[target][data.etat][image], nullptr, &destination)) {
 			return false;
 		}
 		return true;

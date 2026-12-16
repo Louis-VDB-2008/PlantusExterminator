@@ -2,14 +2,14 @@
 
 void Enemi_fastShot::Move(float deltaTime, const int dx, const int dy, Entity::entityData& data_E)
 {
-	if (timer_move == 180) {
+	if (timer_move == 140) {
 		timer_move = 0;
 	}
-	if (timer_move < 90) {
+	if (timer_move < 70) {
 		data_E.position_y += data_E.speed * deltaTime;
 		timer_move += 1;
 	}
-	else if (timer_move < 180) {
+	else if (timer_move < 140) {
 		data_E.position_y -= data_E.speed * deltaTime;
 		timer_move += 1;
 	}

@@ -10,6 +10,6 @@ public:
 	bool Update(Entity::entityData& data) override;
 	Entity::entityData second_shoot(Entity::entityData data_E) override;
 
-	int timer_move = 90;
+	int timer_move = 70;
 };
 

@@ -25,12 +25,10 @@ bool Boss::Update(Entity::entityData& data)
 
 	//change boss difficulty based on his life
 	float life = Entity::getLife(data);
-	if (life <= 150 && life > 100) {
-		Phase == 2;
+	if (life <= 100) {
+		Phase = 2;
 	}
-	else if (life <= 100) {
-		Phase == 3;
-	}
+	return true;
 }
 
 Entity::entityData Boss::second_shoot(Entity::entityData data_E)			//fast shot
@@ -56,6 +54,7 @@ void Boss::Slow(Entity::entityData data_target)
 
 std::vector<Bullet> Boss::Attaque(Entity::entityData& data, Entity::entityData& data_target, std::vector<Bullet> bullet)
 {
+	Update(data_target);
 	switch (Phase) {
 		case 1:{
 			std::vector<Bullet> Boss_bulletData = Boss::attack_phase1(data, bullet);

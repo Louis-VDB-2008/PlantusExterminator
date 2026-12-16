@@ -31,21 +31,11 @@ int main()
 	Game game;
 	Assets assets{};
 
+	assets.ChargerAssets(rendu, assets);
+
 
 	std::vector<std::vector<float>> coordonnes;
-	const char* chemin = SDL_GetBasePath();
-	std::string cheminLevel;
-	assets.ChargerAssets(rendu, assets);
-	if (chemin) {
-		std::filesystem::path racine = std::filesystem::path(chemin)
-			.parent_path()  // Retire le '/' final
-			.parent_path()  // Retire 'debug'
-			.parent_path(); // Retire '64'
 
-		std::filesystem::path cheminComplet = racine / "Level" / (std::to_string(game.niveau) + ".txt"); // "/" ajoute entre deux / et permet de lier sans le +
-		 cheminLevel = cheminComplet.string(); // to string
-	}
-	coordonnes = ReadTXT(game, cheminLevel, coordonnes);
 
 
 	bool PlayerShoot = false;
@@ -64,6 +54,9 @@ int main()
 			if (e.type == SDL_EVENT_KEY_DOWN && !e.key.repeat &&
 				e.key.scancode == SDL_SCANCODE_SPACE) {
 				PlayerShoot = true;
+			}
+			if (e.type == SDL_EVENT_KEY_DOWN && !e.key.repeat &&
+				e.key.scancode == SDL_SCANCODE_RETURN) {
 				if (!game.jouable) Choisi = true;
 			}
 			if (e.type == SDL_EVENT_KEY_DOWN && !e.key.repeat &&
@@ -84,12 +77,27 @@ int main()
 			game.prochainNiveau = false;
 		}
 
-		if (game.LoadNiveau)
+		if (game.LoadNiveau && victoire(game) == false)
 		{
+			const char* chemin = SDL_GetBasePath();
+			std::string cheminLevel;
+			if (chemin) {
+				std::filesystem::path racine = std::filesystem::path(chemin)
+					.parent_path()  // Retire le '/' final
+					.parent_path()  // Retire 'debug'
+					.parent_path(); // Retire '64'
+
+				std::filesystem::path cheminComplet = racine / "Level" / (std::to_string(game.niveau) + ".txt"); // "/" ajoute entre deux / et permet de lier sans le +
+				cheminLevel = cheminComplet.string(); // to string
+			}
+			coordonnes.clear();
+  			coordonnes = ReadTXT(game, cheminLevel, coordonnes);
 			if (!assets.ChargerNiveau(rendu, assets, game.niveau))
 			{
 				game.jouable = false;
 			}
+
+			game.jouable = true;
 			game.LoadNiveau = false;
 		}
 
@@ -123,6 +131,10 @@ int main()
 		else if (game.gameOver) {
 			if (game.LoadNiveau == false) assets.ChargerNiveau(rendu, assets, 10);
 		}
+		else if (victoire(game)) {
+			if (game.LoadNiveau == true) assets.ChargerNiveau(rendu, assets, 10);
+			game.LoadNiveau == false;
+		}
 
 		if (!dessiner(rendu, game, &assets.niveau, assets)) {
 			SDL_Log("Dessin : %s", SDL_GetError());
@@ -130,7 +142,11 @@ int main()
 		}
 
 		SDL_Delay(16);
-		if (game.jouable) game.Time += 0.016f;
+		if (game.jouable) {
+			game.Time += 0.016f;
+			game.playerData.timer += 0.016f;
+			game.playerData.timer;
+		}
 	}
 	SDL_DestroyRenderer(rendu);
 	SDL_DestroyWindow(fenetre);

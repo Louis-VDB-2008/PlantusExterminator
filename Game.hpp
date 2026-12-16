@@ -21,7 +21,7 @@ inline constexpr int hauteurFenetre = 600;
 
 struct Game {
     Player player;
-    Entity::entityData playerData = player.initializePlayer(368, 268, 64, 64, 240.0f, 3, 1); // x, y, w, h, speed, life, damage
+    Entity::entityData playerData = player.initializePlayer(368, 268, 64, 64, 240.0f, 100, 50); // x, y, w, h, speed, life, damage
     BackGround level;
     std::vector < Bullet > bulletsData{};
     std::vector<std::unique_ptr<Enemy>> EnnemiData{};
@@ -34,10 +34,12 @@ struct Game {
     bool LoadNiveau = false;
     bool jouable = true;
     bool continuer = true;
+    int EnnemiVague = 0;
 };
 
 void recommencer(Game& game);
 bool Pause(Game& game, SDL_Renderer& rendu, int choix, bool* Choisi);
+bool Victoire(Game& game);
 void run(Game& game, int dx, int dy, float secondes, SDL_Renderer& rendu, bool* PlayerShoot, bool* EnnemyShoot, std::vector<std::vector<float>> coordonnes);
 int SetEnnemies(Game& game, std::vector<std::vector<float>> coordonnes, int precedant);
 bool victoire(const Game& game);

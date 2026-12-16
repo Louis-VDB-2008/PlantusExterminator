@@ -27,7 +27,14 @@ bool Assets::ChargerNiveau(SDL_Renderer* rendu, Assets& assets, int niveaux) {
 		break;
 	}
 	case 2: {
+		assets.niveau.push_back(BackGround::Calque{ "2.4.png", 0.25f });
+		assets.niveau.push_back(BackGround::Calque{ "2.3.png", 0.3f });
+		assets.niveau.push_back(BackGround::Calque{ "2.2.png", 0.35f });
+		assets.niveau.push_back(BackGround::Calque{ "2.1.png", 0.4f });
 		break;
+	}
+	case 5: {
+		assets.niveau.push_back(BackGround::Calque{ "Victory.png", 0.0f });
 	}
 	case 10: {
 		assets.niveau.push_back(BackGround::Calque{ "GameOver.png", 0.0f });
@@ -150,3 +157,4 @@ bool Assets::ChargerAssets(SDL_Renderer* rendu, Assets& assets)
 	}
 	return true;
 }
+

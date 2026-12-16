@@ -94,6 +94,7 @@ std::vector<std::vector<float>> ReadTXT(Game& game, const std::string& path, std
 			b = "";
 		}
 		coordonnes.push_back(coordonne);
+		game.EnnemiVague += 1;
 	}
 	return coordonnes;
 }
@@ -117,9 +118,12 @@ void colisionCheck(Game& game)
 		if (game.EnnemiData[i]->enemyDead) {
 			game.EnnemiData.erase(game.EnnemiData.begin() + i);
 			game.score += 10;
-			if (game.score == 30) {
+			if (game.score == game.EnnemiVague*10) {
 				game.prochainNiveau = true;
 				game.niveau += 1;
+				game.precedant = 0;
+				game.Time = 0;
+				game.jouable = false;
 			}
 		}
 	}
@@ -233,6 +237,9 @@ void run(Game& game, int dx, int dy, float secondes, SDL_Renderer& rendu, bool* 
 }
 bool victoire(const Game& game)
 {
+	if (game.niveau == 3) {
+		return true;
+	}
 	return false;
 }
 

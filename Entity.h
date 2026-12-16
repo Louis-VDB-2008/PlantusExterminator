@@ -15,6 +15,8 @@ public:
 		float life;
 		float damage;
 		float type; // 0 = player, 2-6 = enemy (2 = classic, 3 = double, 4 = fast, 5 = tank, 6 = boss), 1 = bullet enemy
+		int etat = 0; //0 = Idle, 1 = Attaque; 2 = Hurt; 3 = Mort
+		float timer = 0;
 	};
 
 

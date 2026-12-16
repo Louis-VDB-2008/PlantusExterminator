@@ -8,8 +8,13 @@
 
 
 namespace {
-    bool remplir(SDL_Renderer* rendu, Assets& assets, Entity::entityData& data, float target )
+    bool remplir(SDL_Renderer* rendu, Assets& assets, Entity::entityData& data, float target)
     {
+		int image = data.timer * 15;
+		if (image >= assets.texture[target][data.etat].size()) {
+			data.timer = 0;
+			image = 0;
+		}
 		const SDL_FRect destination
 		{
 		   static_cast<float>(data.position_x),
@@ -17,8 +22,9 @@ namespace {
 		   target >= 1 && target <= 4 ? data.width +50 : (target == 5 ? data.width +100: data.width),
 		   target >= 1 && target <= 4 ? data.height + 50 : (target == 5 ? data.height + 100 : data.height),
 		};
-		SDL_FRect source{ 0, 0, 61, 46 };
-		if (!SDL_RenderTexture(rendu, assets.texture[target][0][0], (target >= 1 && target <=4 ? &source : nullptr), &destination)) {
+		SDL_FRect source{ 0 + 30, 0, 61, 46 };
+
+		if (!SDL_RenderTexture(rendu, assets.texture[target][data.etat][image], (target >= 1 && target <=4 ? &source : nullptr), &destination)) {
 			return false;
 		}
 		return true;
@@ -79,7 +85,7 @@ bool dessiner(SDL_Renderer* rendu, Game& game, std::vector<BackGround::Calque>* 
 	}
 
 
-	if (game.jouable && !remplir(rendu, assets, game.playerData, 0 )) {
+	if (game.jouable && !remplir(rendu, assets, game.playerData, 0)) {
 		return false;
 	}
 	afficherParametre(rendu, game);

@@ -20,8 +20,8 @@ Entity::entityData Enemi_fastShot::shoot(Entity::entityData data_E)
 	Entity::entityData bulletData{
 		data_E.position_x + data_E.width / 2, // x position of the bullet (centered on the enemy)
 		data_E.position_y, // top of the enemy
-		5,
-		10,
+		15,
+		40,
 		700.0f,  //more speed than usual
 		1,
 		data_E.damage, // damage of the bullet (same as enemy)

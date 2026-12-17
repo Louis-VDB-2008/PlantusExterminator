@@ -51,7 +51,7 @@ Entity::entityData Boss::big_shoot(Entity::entityData data_E)
 	Entity::entityData bulletData{
 		data_E.position_x + data_E.width / 2,
 		data_E.position_y + rand() % static_cast<int>(data_E.height) / 2,
-		300,
+		600,
 		70,
 		100.0f,
 		1,
@@ -99,7 +99,7 @@ std::vector<Bullet> Boss::attack_phase1(Entity::entityData& data, std::vector<Bu
 	}
 	else if (attack_chosen <= 60 && attack_chosen > 40) {  //20% to cast a bramble
 		Entity::entityData bulletD;
-		for (int i = 0; i < 5; i++) {
+		for (int i = 0; i < 2; i++) {
 			bulletD = Boss::big_shoot(data);
 			Bullet bullet(bulletD);
 			bulletV.push_back(bullet);
@@ -132,7 +132,7 @@ std::vector<Bullet> Boss::attack_phase2(Entity::entityData& data, Entity::entity
 	}
 	else if (attack_chosen <= 60 && attack_chosen > 40) {  //20% to cast a bramble
 		Entity::entityData bulletD;
-		for (int i = 0; i < 5; i++) {
+		for (int i = 0; i < 4; i++) {
 			bulletD = Boss::big_shoot(data);
 			Bullet bullet(bulletD);
 			bulletV.push_back(bullet);

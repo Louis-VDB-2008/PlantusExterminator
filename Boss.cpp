@@ -20,14 +20,15 @@ bool Boss::Update(Entity::entityData& data)
 	if (!isAlive(data))
 	{
 		Boss_Dead = true;
+		enemyDead = true;
 		return false;
 	}
 
-	//change boss difficulty based on his life
-	float life = Entity::getLife(data);
-	if (life <= 100) {
+	if (data.life <= 100)
+	{
 		Phase = 2;
 	}
+
 	return true;
 }
 
@@ -61,27 +62,38 @@ Entity::entityData Boss::big_shoot(Entity::entityData data_E)
 	return bulletData;
 }
 
-void Boss::Slow(Entity::entityData data_target)
+void Boss::Slow(Entity::entityData& data_target)
 {
 	data_target.speed -= 10.0f;
+
+	if (data_target.speed < 20.0f)
+	{
+		data_target.speed = 20.0f;
+	}
 }
 
-
-std::vector<Bullet> Boss::Attaque(Entity::entityData& data, Entity::entityData& data_target, std::vector<Bullet> bullet)
+std::vector<Bullet> Boss::Attaque(
+	Entity::entityData& data,
+	Entity::entityData& data_target,
+	std::vector<Bullet> bullet)
 {
-	Update(data_target);
-	switch (Phase) {
-		case 1:{
-			std::vector<Bullet> Boss_bulletData = Boss::attack_phase1(data, bullet);
-			return Boss_bulletData;
-			break;
-		}
-		case 2: {
-			std::vector<Bullet> Boss_bulletData = Boss::attack_phase2(data, data_target, bullet);
-			return Boss_bulletData;
-			break;
-		}
+	if (!Update(data))
+	{
+		return bullet;
 	}
+
+	data.etat = ATTACK;
+	data.timer = 0;
+
+	switch (Phase)
+	{
+	case 1:
+		return attack_phase1(data, bullet);
+
+	case 2:
+		return attack_phase2(data, data_target, bullet);
+	}
+
 	return bullet;
 }
 
@@ -148,14 +160,21 @@ std::vector<Bullet> Boss::attack_phase2(Entity::entityData& data, Entity::entity
 		}
 		return bulletV;
 	}
-	else if (attack_chosen <= 90 && attack_chosen > 80) {  // 10% to slow player (slow is permanent)
+	else if (attack_chosen <= 90 && attack_chosen > 80)
+	{
 		Boss::Slow(data_target);
+
+		data.etat = SLOW;
+		data.timer = 0;
 	}
 	else if (attack_chosen <= 100 && attack_chosen > 90) {  // 10% to cast 2 bramble
-		for (int i = 0; i < 2; i++) {
-			Bramble bramble1;
-			bramble1.init_bramble(data.position_y + rand() % static_cast<int>(data_E.height) / static_cast<float>(2));
+		Entity::entityData bulletD;
+		for (int i = 0; i < 6; i++) {
+			bulletD = Boss::big_shoot(data);
+			Bullet bullet(bulletD);
+			bulletV.push_back(bullet);
 		}
+		return bulletV;
 	}
 	return bulletV;
 }

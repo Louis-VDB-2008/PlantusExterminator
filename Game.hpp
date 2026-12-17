@@ -12,12 +12,25 @@
 #include "Enemi_doubleShot.h"
 #include "Enemi_fastShot.h"
 #include "Boss.h"
+#include "Audio.h"
 
 
 
 inline constexpr int largeurFenetre = 800;
 inline constexpr int hauteurFenetre = 600;
 
+enum SoundType
+{
+    BOSS_DEATH,
+    BOSS_HIT,
+    PLAYER_DEATH,
+    PLAYER_HIT,
+    ENEMI_DEATH,
+    ENEMI_HIT,
+    SOUND_COUNT
+};
+
+using SoundArray = std::array<Audio, SOUND_COUNT>;
 
 struct Game {
     Player player;
@@ -41,9 +54,9 @@ struct Game {
 void recommencer(Game& game);
 bool Pause(Game& game, SDL_Renderer& rendu, int choix, bool* Choisi);
 bool Victoire(Game& game);
-void run(Game& game, int dx, int dy, float secondes, SDL_Renderer& rendu, bool* PlayerShoot, bool* EnnemyShoot, std::vector<std::vector<float>> coordonnes);
+void run(Game& game, int dx, int dy, float secondes, SDL_Renderer& rendu, bool* PlayerShoot, bool* EnnemyShoot, std::vector<std::vector<float>> coordonnes, SoundArray& Songs);
 int SetEnnemies(Game& game, std::vector<std::vector<float>> coordonnes, int precedant);
 bool victoire(const Game& game);
 std::vector<std::vector<float>> ReadTXT(Game& game, const std::string& path, std::vector<std::vector<float>> coordonnes);
 std::vector<float> get_value(int type);
-void colisionCheck(Game& game);
+void colisionCheck(Game& game, SoundArray& Songs);

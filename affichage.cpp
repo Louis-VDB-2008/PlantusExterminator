@@ -8,37 +8,141 @@
 
 
 namespace {
-    bool remplir(Game& game, SDL_Renderer* rendu, Assets& assets, Entity::entityData& data, float target, float cd_Attack)
+    bool remplir(Game& game, SDL_Renderer* rendu, Assets& assets,
+        Entity::entityData& data, float target, float cd_Attack)
     {
-		int image = data.timer * 15;
-		if (image >= assets.texture[target][data.etat].size()) {
-			data.timer = 0;
-			image = 0;
-			data.etat = 0;
-		}
-		if (target >= 1 && target <= 4 && (cd_Attack - game.Time) >= 1) {
-			data.etat = 1;
-		}
-		else if (target >= 1 && target <= 4 && (cd_Attack - game.Time) < 1){
-			data.etat = 0;
-		}
-		if (image >= assets.texture[target][data.etat].size()) {
-			data.timer = 0;
-			image = 0;
-			data.etat = 0;
-		}
-		const SDL_FRect destination
-		{
-		   static_cast<float>(data.position_x),
-		   static_cast<float>(data.position_y),
-		   target >= 1 && target <= 4 ? data.width +50 : (target == 5 ? data.width +100: data.width),
-		   target >= 1 && target <= 4 ? data.height + 50 : (target == 5 ? data.height + 100 : data.height),
-		};
+        const int fps = 15;
 
-		if (!SDL_RenderTexture(rendu, assets.texture[target][data.etat][image], nullptr, &destination)) {
-			return false;
-		}
-		return true;
+        // Gestion des attaques des ennemis classiques
+        if (target >= 1 && target <= 4 && data.etat < 2)
+        {
+            int nouvelEtat = (cd_Attack - game.Time >= 1) ? 1 : 0;
+
+            if (data.etat != nouvelEtat)
+            {
+                data.etat = nouvelEtat;
+                data.timer = 0;
+            }
+        }
+
+        auto& animations = assets.texture[target];
+
+        if (animations[data.etat].empty())
+        {
+            data.animationFinished = true;
+            return true;
+        }
+
+        int image = static_cast<int>(data.timer * fps);
+        int nbImages = static_cast<int>(animations[data.etat].size());
+
+        // Fin de l'animation
+        if (image >= nbImages)
+        {
+            if (data.etat == 3)
+            {
+                // Rester sur la derniere image de mort
+                image = nbImages - 1;
+                data.animationFinished = true;
+            }
+            else
+            {
+                // Retour a Idle
+                data.etat = 0;
+                data.timer = 0;
+                image = 0;
+                data.animationFinished = true;
+            }
+        }
+
+        if (animations[data.etat].empty())
+        {
+            return true;
+        }
+
+        const SDL_FRect destination
+        {
+            data.position_x,
+            data.position_y,
+            target >= 1 && target <= 4 ? data.width + 50 :
+                (target == 5 ? data.width + 100 : data.width),
+            target >= 1 && target <= 4 ? data.height + 50 :
+                (target == 5 ? data.height + 100 : data.height)
+        };
+
+        return SDL_RenderTexture(
+            rendu, animations[data.etat][image],
+            nullptr, &destination);
+    }
+
+    bool afficherBoss(SDL_Renderer* rendu, Assets& assets, Boss& boss)
+    {
+        auto& data = boss.data_E;
+
+        int phase = boss.Phase - 1;
+        int image = 0;
+
+        constexpr float slowDuration = 1.5f;
+        constexpr float slowInterval = 0.15f;
+        constexpr float attackDuration = 0.5f;
+
+        switch (data.etat)
+        {
+        case Boss::IDLE:
+        {
+            image = 0;
+            break;
+        }
+
+        case Boss::ATTACK:
+        {
+            image = 1;
+
+            if (data.timer >= attackDuration)
+            {
+                data.etat = Boss::IDLE;
+                data.timer = 0;
+                image = 0;
+            }
+
+            break;
+        }
+
+        case Boss::SLOW:
+        {
+            int alternance = static_cast<int>(
+                data.timer / slowInterval);
+
+            image = (alternance % 2 == 0) ? 2 : 0;
+
+            if (data.timer >= slowDuration || boss.Phase != 2)
+            {
+                data.etat = Boss::IDLE;
+                data.timer = 0;
+                image = 0;
+            }
+
+            break;
+        }
+        }
+
+        auto& textures = assets.texture[5][phase];
+
+        if (image >= textures.size() || textures[image] == nullptr)
+        {
+            return false;
+        }
+
+        const SDL_FRect destination
+        {
+            data.position_x,
+            data.position_y,
+            data.width + 100,
+            data.height + 100
+        };
+
+        return SDL_RenderTexture(
+            rendu, textures[image], nullptr, &destination);
     }
 
 	bool Buttons(Game& game, SDL_Renderer* rendu, Assets& assets, int choix) {
@@ -99,11 +203,36 @@ bool dessiner(SDL_Renderer* rendu, Game& game, std::vector<BackGround::Calque>* 
 			return false;
 		}
 	}
-	for (int i = 0; i < game.EnnemiData.size(); i++) {
-		if (game.jouable && !remplir(game, rendu, assets, game.EnnemiData[i]->data_E, game.EnnemiData[i]->data_E.type-1, game.EnnemiData[i]->cd_attak)) {
-			return false;
-		}
-	}
+    for (int i = 0; i < game.EnnemiData.size(); i++)
+    {
+        if (!game.jouable)
+        {
+            continue;
+        }
+
+        auto& ennemi = game.EnnemiData[i];
+
+        if (ennemi->data_E.type == 6)
+        {
+            Boss* boss = dynamic_cast<Boss*>(ennemi.get());
+
+            if (boss == nullptr ||
+                !afficherBoss(rendu, assets, *boss))
+            {
+                return false;
+            }
+        }
+        else
+        {
+            if (!remplir(game, rendu, assets,
+                ennemi->data_E,
+                ennemi->data_E.type - 1,
+                ennemi->cd_attak))
+            {
+                return false;
+            }
+        }
+    }
 
 
 	if (game.jouable && !remplir(game, rendu, assets, game.playerData, 0, 0)) {

@@ -22,6 +22,10 @@ void Bullet::Move(float deltaTime, const int dx, const int dy, Entity::entityDat
 
 void Bullet::collisionDetection(Entity::entityData& data, Entity::entityData& data_target)
 {
+	if (!isAlive || data_target.life <= 0)
+	{
+		return;
+	}
 	if (data.position_x < data_target.position_x + data_target.width &&
 		data.position_x + data.width > data_target.position_x &&
 		data.position_y < data_target.position_y + data_target.height &&

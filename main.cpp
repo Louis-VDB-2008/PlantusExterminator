@@ -7,13 +7,14 @@
 
 #include "affichage.hpp"
 #include "Assets.h"
+#include "Audio.h"
 
 int main()
 {
 	constexpr int windowWidth = 800;
 	constexpr int windowHeight = 600;
 
-	if (!SDL_Init(SDL_INIT_VIDEO)) {
+	if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO)) {
 		SDL_Log("Initialisation : %s", SDL_GetError());
 		return 1;
 	}
@@ -36,7 +37,26 @@ int main()
 
 	std::vector<std::vector<float>> coordonnes;
 
+	const char* chemin = SDL_GetBasePath();
 
+	SoundArray Songs;
+
+	if (chemin)
+	{
+		std::filesystem::path racine = std::filesystem::path(chemin)
+			.parent_path()
+			.parent_path()
+			.parent_path();
+
+		Songs[BOSS_DEATH].Load(racine / "assets/Boss_death.wav");
+		Songs[BOSS_HIT].Load(racine / "assets/Boss_hit.wav");
+
+		Songs[PLAYER_DEATH].Load(racine / "assets/Player_death.wav");
+		Songs[PLAYER_HIT].Load(racine / "assets/Player_hit.wav");
+
+		Songs[ENEMI_DEATH].Load(racine / "assets/Enemi_death.wav");
+		Songs[ENEMI_HIT].Load(racine / "assets/Enemi_hit.wav");
+	}
 
 	bool PlayerShoot = false;
 	bool EnnemyShoot = false;
@@ -80,7 +100,6 @@ int main()
 
 		if (game.LoadNiveau && victoire(game) == false)
 		{
-			const char* chemin = SDL_GetBasePath();
 			std::string cheminLevel;
 			if (chemin) {
 				std::filesystem::path racine = std::filesystem::path(chemin)
@@ -118,7 +137,7 @@ int main()
 			}
 		}
 		
-		if (game.jouable == true) run(game, dx, dy, dt, *rendu, &PlayerShoot, &EnnemyShoot, coordonnes);
+		if (game.jouable == true) run(game, dx, dy, dt, *rendu, &PlayerShoot, &EnnemyShoot, coordonnes, Songs);
 		else if (pause == true) {
 			if (game.LoadNiveau == false) assets.ChargerNiveau(rendu, assets, 0);
 			if (Pause(game, *rendu, choix, &Choisi)) {
@@ -144,6 +163,10 @@ int main()
 			break;
 		}
 
+		for (int i = 0; i < Songs.size(); i++) {
+			Songs[i].Update();
+		}
+
 		SDL_Delay(16);
 		if (game.jouable) {
 			game.Time += 0.016f;
@@ -155,6 +178,10 @@ int main()
 	}
 	SDL_DestroyRenderer(rendu);
 	SDL_DestroyWindow(fenetre);
+	for (int i = 0; i < Songs.size(); i++)
+	{
+		Songs[i].Stop();
+	}
 	SDL_Quit();
 
 	for (int i = 0; i < assets.niveau.size(); ++i) {

@@ -14,7 +14,7 @@ public:
 	void collisionDetection(entityData& data, entityData& data_target) override {};
 	virtual Entity::entityData second_shoot(Entity::entityData data_E) = 0;
 
-	int cd_attak = 2;
+	float cd_attak = 2.0f;
 
 	Entity::entityData data_E;
 	bool enemyDead = false;

@@ -124,20 +124,22 @@ bool Assets::ChargerAssets(SDL_Renderer* rendu, Assets& assets)
 				}
 			}
 		}
-		for (int i = 0; i < Boss.size(); i++)
+		for (int i = 0; i < 2; i++)
 		{
-			std::string a = "1";
-			std::string cheminSpecial = "assets/Boss/Phase" + a;
+			std::string dossier = std::string(chemin)
+				+ "assets/Boss/Phase"
+				+ std::to_string(i + 1) + "/";
 
-			for (auto const& dir_entry : std::filesystem::directory_iterator{ chemin + cheminSpecial })
+			Boss[i].push_back(
+				IMG_LoadTexture(rendu, (dossier + "Idle.png").c_str()));
+
+			Boss[i].push_back(
+				IMG_LoadTexture(rendu, (dossier + "Attack.png").c_str()));
+
+			if (i == 1)
 			{
-				std::string cheminStr = dir_entry.path().string();
-				SDL_Texture* image = IMG_LoadTexture(rendu, cheminStr.c_str());
-				int b = std::stoi(a);
-				b++;
-				a = std::to_string(b);
-
-				if (image != nullptr) Boss[i].push_back(image);
+				Boss[i].push_back(
+					IMG_LoadTexture(rendu, (dossier + "Slow.png").c_str()));
 			}
 		}
 		std::string cheminSpecial = "assets/Button/Selectionner";

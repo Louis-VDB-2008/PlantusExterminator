@@ -1,7 +1,6 @@
 #pragma once
 #include "Enemy.h"
 #include "Bullet.h"
-#include "Bramble.h"
 class Boss : public Enemy
 {
 public:
@@ -13,7 +12,7 @@ public:
 	Entity::entityData shoot(Entity::entityData data_E) override;
 	Entity::entityData second_shoot(Entity::entityData data_E) override;
 	Entity::entityData big_shoot(Entity::entityData data_E);
-	void Slow(Entity::entityData data_target);
+	void Slow(Entity::entityData& data_target);
 
 	std::vector<Bullet> Attaque(Entity::entityData& data, Entity::entityData& data_target, std::vector<Bullet> bullet);   //call diferent pattern based on the actual state
 
@@ -25,4 +24,11 @@ public:
 	int timer_move = 90;
 	bool Boss_Dead = false;
 	int Phase = 1;
+
+	enum Action
+	{
+		IDLE,
+		ATTACK,
+		SLOW
+	};
 };

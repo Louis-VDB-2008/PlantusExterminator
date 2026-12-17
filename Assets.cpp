@@ -169,6 +169,23 @@ bool Assets::ChargerAssets(SDL_Renderer* rendu, Assets& assets)
 		image = IMG_LoadTexture(rendu, cheminStr.c_str());
 		EnnemiProjectile[0].push_back(image);
 
+		std::vector<SDL_Texture*> BarPhase1;
+		std::vector<SDL_Texture*> BarPhase2;
+		std::array<std::vector<SDL_Texture*>, 4> BossLifeBar{ BarPhase1, BarPhase2 };
+
+		// Chargement des images 1.png, 2.png, 3.png (Phase 1)
+		for (int i = 1; i <= 3; i++) {
+			std::string cheminBar = std::string(chemin) + "assets/healthbar/" + std::to_string(i) + ".png";
+			SDL_Texture* img = IMG_LoadTexture(rendu, cheminBar.c_str());
+			if (img != nullptr) BossLifeBar[0].push_back(img);
+		}
+
+		// Chargement des images 4.png, 5.png, 6.png (Phase 2)
+		for (int i = 4; i <= 6; i++) {
+			std::string cheminBar = std::string(chemin) + "assets/healthbar/" + std::to_string(i) + ".png";
+			SDL_Texture* img = IMG_LoadTexture(rendu, cheminBar.c_str());
+			if (img != nullptr) BossLifeBar[1].push_back(img);
+		}
 
 		assets.texture.push_back(PlayerAsset);
 		assets.texture.push_back(Enemi_basicAsset);
@@ -179,6 +196,7 @@ bool Assets::ChargerAssets(SDL_Renderer* rendu, Assets& assets)
 		assets.texture.push_back(PlayerProjectile);
 		assets.texture.push_back(EnnemiProjectile);
 		assets.texture.push_back(Button);
+		assets.texture.push_back(BossLifeBar);
 	}
 	return true;
 }

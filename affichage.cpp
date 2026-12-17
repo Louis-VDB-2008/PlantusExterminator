@@ -75,6 +75,7 @@ namespace {
             nullptr, &destination);
     }
 
+
     bool afficherBoss(SDL_Renderer* rendu, Assets& assets, Boss& boss)
     {
         auto& data = boss.data_E;
@@ -160,6 +161,51 @@ namespace {
 			}
 		}
 	}
+
+    void afficherBarreDeVieBoss(SDL_Renderer* rendu, Assets& assets, Boss& boss)
+    {
+        // Vérification
+        if (assets.texture.size() <= 9) return;
+
+        const float vieMax = 200.0f;
+        float vieActuelle = static_cast<float>(bossData.life);
+
+        float ratio = vieActuelle / vieMax;
+        if (ratio < 0.0f) ratio = 0.0f;
+        if (ratio > 1.0f) ratio = 1.0f;
+
+        // 0 pour Phase 1 (gris), 1 pour Phase 2 (rouge)
+        int phaseIndex = boss.Phase - 1;
+        if (phaseIndex < 0) phaseIndex = 0;
+        if (phaseIndex > 1) phaseIndex = 1;
+
+        if (assets.texture[9][phaseIndex].size() < 3) return;
+
+        SDL_Texture* texFond = assets.texture[9][phaseIndex][0]; // 1.png ou 4.png en fonction de la phase
+        SDL_Texture* texFill = assets.texture[9][phaseIndex][1]; // 2.png ou 5.png
+        SDL_Texture* texCadre = assets.texture[9][phaseIndex][2]; // 3.png ou 6.png
+
+        const SDL_FRect pos{
+            200.0f,
+            20.0f,
+            400.0f,
+            50.0f
+        };
+
+        //Fond vide
+        SDL_RenderTexture(rendu, texFond, nullptr, &pos);
+
+        //rouge rognée en foncion de la vie
+        float texW = 0.0f, texH = 0.0f;
+        SDL_GetTextureSize(texFill, &texW, &texH);
+
+        const SDL_FRect redFill{ 0.0f, 0.0f, texW * ratio, texH };
+        const SDL_FRect cadreFill{ pos.x, pos.y, pos.w * ratio, pos.h };
+        SDL_RenderTexture(rendu, texFill, &redFill, &cadreFill);
+
+        // 3. Cadre et cœur par-dessus
+        SDL_RenderTexture(rendu, texCadre, nullptr, &pos);
+    }
 }
 
 
@@ -216,11 +262,11 @@ bool dessiner(SDL_Renderer* rendu, Game& game, std::vector<BackGround::Calque>* 
         {
             Boss* boss = dynamic_cast<Boss*>(ennemi.get());
 
-            if (boss == nullptr ||
-                !afficherBoss(rendu, assets, *boss))
+            if (boss == nullptr || !afficherBoss(rendu, assets, *boss))
             {
                 return false;
             }
+            afficherBarreDeVieBoss(rendu, assets, *boss);
         }
         else
         {

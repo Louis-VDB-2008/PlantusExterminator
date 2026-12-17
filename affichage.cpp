@@ -150,8 +150,8 @@ namespace {
 		for (int i = 0; i < assets.texture[8][0].size(); i++) {
 			const SDL_FRect destination
 			{
-			   300 + 70 *i,
-			   300,
+			   250 + 70 *i,
+			   400,
 			   60,
 			   60,
 			};
@@ -168,7 +168,7 @@ namespace {
         if (assets.texture.size() <= 9) return;
 
         const float vieMax = 200.0f;
-        float vieActuelle = static_cast<float>(bossData.life);
+        float vieActuelle = static_cast<float>(boss.data_E.life);
 
         float ratio = vieActuelle / vieMax;
         if (ratio < 0.0f) ratio = 0.0f;
@@ -223,15 +223,18 @@ void parallaxe(SDL_Renderer* rendu, BackGround* level, std::vector<BackGround::C
 void afficherParametre(SDL_Renderer* rendu, Game& game) {
 	std::vector<const char*> Stat;
 	std::string Score = "Score : " + std::to_string(game.score);
-
 	Stat.push_back(Score.c_str());
-	std::string Life = "Vie restante : " + std::to_string(game.playerData.life);
+
+	std::string Life = "Vie restante : " + std::to_string(static_cast<int>(game.playerData.life));
 	Stat.push_back(Life.c_str());
 
 	const Uint64 maintenant = SDL_GetTicksNS();
 	const int dt = static_cast<int>(game.Time);
 	std::string Time = "Time : " + std::to_string(dt);
 	Stat.push_back(Time.c_str());
+
+    std::string Level = "Level : " + std::to_string(game.niveau);
+    Stat.push_back(Life.c_str());
 
 	SDL_SetRenderDrawColor(rendu, 255, 0, 0, 255);
 	for (int i = 0; i < Stat.size(); i++) {

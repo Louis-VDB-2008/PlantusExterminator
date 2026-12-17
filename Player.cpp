@@ -17,11 +17,8 @@ void Player::Move(float deltaTime, const int dx, const int dy, Entity::entityDat
         data_P.position_x += dx / longueur * data_P.speed * deltaTime;
         data_P.position_y += dy / longueur * data_P.speed * deltaTime;
     }
-
-
-
-    //data_P.position_x = std::clamp(data_P.position_x, 0.0f, 800.0f - data_P.width);
-    // data_P.position_y = std::clamp(data_P.position_y, 0.0f, 600.0f - data_P.height);
+    data_P.position_x = std::clamp(data_P.position_x, 0.0f, 800.0f - data_P.width);
+    data_P.position_y = std::clamp(data_P.position_y, 0.0f, 600.0f - data_P.height);
 }
 
 void Player::collisionDetection(Entity::entityData& data, Entity::entityData& data_target)

@@ -1,7 +1,7 @@
 #pragma once
-//#include "Entity.h"
 #include "Bullet.h"
 #include <algorithm>
+#include <iostream>
 
 class Player : public Entity
 {

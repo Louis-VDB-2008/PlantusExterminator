@@ -5,8 +5,8 @@ Entity::entityData Boss::shoot(Entity::entityData data_E)
 	Entity::entityData bulletData{
 		data_E.position_x + data_E.width / 2, // x position of the bullet (centered on the enemy)
 		data_E.position_y + rand() % static_cast<int>(data_E.height) / 2, // random number between top and bottom of enemi
-		5,
-		10,
+		15,
+		40,
 		400.0f,
 		1,
 		data_E.damage, // damage of the bullet (same as enemy)
@@ -36,11 +36,26 @@ Entity::entityData Boss::second_shoot(Entity::entityData data_E)			//fast shot
 	Entity::entityData bulletData{
 		data_E.position_x + data_E.width / 2,
 		data_E.position_y + rand() % static_cast<int>(data_E.height) / 2,
-		5,
-		10,
+		15,
+		40,
 		700.0f,
 		1,
 		data_E.damage,
+		1
+	};
+	return bulletData;
+}
+
+Entity::entityData Boss::big_shoot(Entity::entityData data_E)
+{
+	Entity::entityData bulletData{
+		data_E.position_x + data_E.width / 2,
+		data_E.position_y + rand() % static_cast<int>(data_E.height) / 2,
+		300,
+		70,
+		100.0f,
+		1,
+		data_E.damage + 1,
 		1
 	};
 	return bulletData;
@@ -82,10 +97,15 @@ std::vector<Bullet> Boss::attack_phase1(Entity::entityData& data, std::vector<Bu
 		}
 		return bulletV;
 	}
-/*	else if (attack_chosen <= 60 && attack_chosen > 40) {  //20% to cast a bramble
-			Bramble bramble1;
-			bramble1.init_bramble(data.position_y + rand() % static_cast<int>(data_E.height) / static_cast<float>(2));
-	}*/
+	else if (attack_chosen <= 60 && attack_chosen > 40) {  //20% to cast a bramble
+		Entity::entityData bulletD;
+		for (int i = 0; i < 5; i++) {
+			bulletD = Boss::big_shoot(data);
+			Bullet bullet(bulletD);
+			bulletV.push_back(bullet);
+		}
+		return bulletV;
+	}
 	else if (attack_chosen <= 90 && attack_chosen > 60) {  // 30% to shoot fast projectile
 		Entity::entityData bulletD;
 		for (int i = 0; i < 3; i++) {
@@ -111,8 +131,13 @@ std::vector<Bullet> Boss::attack_phase2(Entity::entityData& data, Entity::entity
 		return bulletV;
 	}
 	else if (attack_chosen <= 60 && attack_chosen > 40) {  //20% to cast a bramble
-		Bramble bramble1;
-		bramble1.init_bramble(data.position_y + rand() % static_cast<int>(data_E.height) / static_cast<float>(2));
+		Entity::entityData bulletD;
+		for (int i = 0; i < 5; i++) {
+			bulletD = Boss::big_shoot(data);
+			Bullet bullet(bulletD);
+			bulletV.push_back(bullet);
+		}
+		return bulletV;
 	}
 	else if (attack_chosen <= 80 && attack_chosen > 60) {  // 20% to shoot fast projectile (+2)
 		Entity::entityData bulletD;

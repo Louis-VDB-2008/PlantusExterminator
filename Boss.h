@@ -12,6 +12,7 @@ public:
 	
 	Entity::entityData shoot(Entity::entityData data_E) override;
 	Entity::entityData second_shoot(Entity::entityData data_E) override;
+	Entity::entityData big_shoot(Entity::entityData data_E);
 	void Slow(Entity::entityData data_target);
 
 	std::vector<Bullet> Attaque(Entity::entityData& data, Entity::entityData& data_target, std::vector<Bullet> bullet);   //call diferent pattern based on the actual state

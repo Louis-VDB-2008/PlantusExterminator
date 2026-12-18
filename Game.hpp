@@ -34,7 +34,7 @@ using SoundArray = std::array<Audio, SOUND_COUNT>; // tablea d'audio avec comme 
 
 struct Game {
     Player player;
-    Entity::entityData playerData = player.initializePlayer(368, 268, 64, 64, 240.0f, 100, 50); // x, y, w, h, speed, life, damage
+    Entity::entityData playerData = player.initializePlayer(368, 268, 64, 64, 240.0f, 5, 2); // x, y, w, h, speed, life, damage
     BackGround level;
     std::vector < Bullet > bulletsData{};
     std::vector<std::unique_ptr<Enemy>> EnnemiData{};

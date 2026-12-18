@@ -270,10 +270,10 @@ void run(Game& game, int dx, int dy, float secondes, SDL_Renderer& rendu, bool* 
 	for (int i = 0; i < game.EnnemiData.size(); i++)
 	{
 		std::unique_ptr<Enemy>& ennemi = game.EnnemiData[i];
-		Entity::entityData data = ennemi->data_E;
+		Entity::entityData& data = ennemi->data_E;
 		
 
-		if (!ennemi->enemyDead || !data.life <= 0)
+		if (ennemi->enemyDead || data.life <= 0)
 		{
 			continue;
 		}
@@ -331,7 +331,7 @@ void run(Game& game, int dx, int dy, float secondes, SDL_Renderer& rendu, bool* 
 	*EnnemyShoot = false;
 	for (int i = 0; i < game.bulletsData.size(); i++)
 	{
-		Bullet bullet = game.bulletsData[i];
+		Bullet& bullet = game.bulletsData[i];
 		bullet.Move(secondes, dx, dy, bullet.data_B);
 		bullet.Update(bullet.data_B);
 	}

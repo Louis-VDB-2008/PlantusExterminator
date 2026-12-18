@@ -6,8 +6,7 @@
 #include "affichage.hpp"
 
 namespace {
-    bool remplir(Game& game, SDL_Renderer* rendu, Assets& assets,
-        Entity::entityData& data, float target, float cd_Attack)
+    bool remplir(Game& game, SDL_Renderer* rendu, Assets& assets, Entity::entityData& data, float target, float cd_Attack)
     {
         if (target >= 1 && target <= 4 && data.etat < 2)
         {
@@ -55,7 +54,7 @@ namespace {
             data.position_x,
             data.position_y,
             target >= 1 && target <= 4 ? data.width + 50 : (target == 5 ? data.width + 100 : data.width),
-            target >= 1 && target <= 4 ? data.height + 50 :(target == 5 ? data.height + 100 : data.height)
+            target >= 1 && target <= 4 ? data.height + 50 : (target == 5 ? data.height + 100 : data.height)
         };
         return SDL_RenderTexture(rendu, animations[data.etat][image],nullptr, &destination);
     }
@@ -193,7 +192,7 @@ void afficherParametre(SDL_Renderer* rendu, Game& game) {
 	Stat.push_back(Time.c_str());
 
     std::string Level = "Level : " + std::to_string(game.niveau);
-    Stat.push_back(Life.c_str());
+    Stat.push_back(Level.c_str());
 
 	SDL_SetRenderDrawColor(rendu, 255, 0, 0, 255);
 	for (int i = 0; i < Stat.size(); i++) {

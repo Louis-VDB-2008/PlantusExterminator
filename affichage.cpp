@@ -3,21 +3,15 @@
 #include <SDL3_image/SDL_image.h>
 #include <string>
 
-
 #include "affichage.hpp"
-
 
 namespace {
     bool remplir(Game& game, SDL_Renderer* rendu, Assets& assets,
         Entity::entityData& data, float target, float cd_Attack)
     {
-        const int fps = 15;
-
-        // Gestion des attaques des ennemis classiques
         if (target >= 1 && target <= 4 && data.etat < 2)
         {
             int nouvelEtat = (cd_Attack - game.Time >= 1) ? 1 : 0;
-
             if (data.etat != nouvelEtat)
             {
                 data.etat = nouvelEtat;
@@ -25,7 +19,8 @@ namespace {
             }
         }
 
-        auto& animations = assets.texture[target];
+        std::array<std::vector<SDL_Texture*>, 4> animations = assets.texture[target];
+
 
         if (animations[data.etat].empty())
         {
@@ -33,8 +28,8 @@ namespace {
             return true;
         }
 
-        int image = static_cast<int>(data.timer * fps);
-        int nbImages = static_cast<int>(animations[data.etat].size());
+        int image = data.timer *10; // rapiditer de l'animation
+        int nbImages = animations[data.etat].size();
 
         // Fin de l'animation
         if (image >= nbImages)
@@ -55,31 +50,20 @@ namespace {
             }
         }
 
-        if (animations[data.etat].empty())
-        {
-            return true;
-        }
-
         const SDL_FRect destination
         {
             data.position_x,
             data.position_y,
-            target >= 1 && target <= 4 ? data.width + 50 :
-                (target == 5 ? data.width + 100 : data.width),
-            target >= 1 && target <= 4 ? data.height + 50 :
-                (target == 5 ? data.height + 100 : data.height)
+            target >= 1 && target <= 4 ? data.width + 50 : (target == 5 ? data.width + 100 : data.width),
+            target >= 1 && target <= 4 ? data.height + 50 :(target == 5 ? data.height + 100 : data.height)
         };
-
-        return SDL_RenderTexture(
-            rendu, animations[data.etat][image],
-            nullptr, &destination);
+        return SDL_RenderTexture(rendu, animations[data.etat][image],nullptr, &destination);
     }
 
 
     bool afficherBoss(SDL_Renderer* rendu, Assets& assets, Boss& boss)
     {
-        auto& data = boss.data_E;
-
+        Entity::entityData data = boss.data_E;
         int phase = boss.Phase - 1;
         int image = 0;
 
@@ -98,41 +82,30 @@ namespace {
         case Boss::ATTACK:
         {
             image = 1;
-
             if (data.timer >= attackDuration)
             {
                 data.etat = Boss::IDLE;
                 data.timer = 0;
                 image = 0;
             }
-
             break;
         }
 
         case Boss::SLOW:
         {
-            int alternance = static_cast<int>(
-                data.timer / slowInterval);
-
+            int alternance = static_cast<int>(data.timer / slowInterval);
             image = (alternance % 2 == 0) ? 2 : 0;
-
             if (data.timer >= slowDuration || boss.Phase != 2)
             {
                 data.etat = Boss::IDLE;
                 data.timer = 0;
                 image = 0;
             }
-
             break;
         }
         }
 
-        auto& textures = assets.texture[5][phase];
-
-        if (image >= textures.size() || textures[image] == nullptr)
-        {
-            return false;
-        }
+        std::vector<SDL_Texture*> textures = assets.texture[5][phase];
 
         const SDL_FRect destination
         {
@@ -141,9 +114,7 @@ namespace {
             data.width + 100,
             data.height + 100
         };
-
-        return SDL_RenderTexture(
-            rendu, textures[image], nullptr, &destination);
+        return SDL_RenderTexture(rendu, textures[image], nullptr, &destination);
     }
 
 	bool Buttons(Game& game, SDL_Renderer* rendu, Assets& assets, int choix) {
@@ -155,29 +126,21 @@ namespace {
 			   60,
 			   60,
 			};
-
-			if (!SDL_RenderTexture(rendu, assets.texture[8][choix == i ? 0: 1][i], nullptr, &destination)) {
-				return false;
-			}
+			if (!SDL_RenderTexture(rendu, assets.texture[8][choix == i ? 0: 1][i], nullptr, &destination)) return false;
 		}
 	}
 
     void afficherBarreDeVieBoss(SDL_Renderer* rendu, Assets& assets, Boss& boss)
     {
         // Vérification
-        if (assets.texture.size() <= 9) return;
-
         const float vieMax = 200.0f;
-        float vieActuelle = static_cast<float>(boss.data_E.life);
+        float vieActuelle = boss.data_E.life;
 
         float ratio = vieActuelle / vieMax;
-        if (ratio < 0.0f) ratio = 0.0f;
-        if (ratio > 1.0f) ratio = 1.0f;
+        ratio = std::clamp(ratio, 0.0f, 1.0f);
 
-        // 0 pour Phase 1 (gris), 1 pour Phase 2 (rouge)
-        int phaseIndex = boss.Phase - 1;
-        if (phaseIndex < 0) phaseIndex = 0;
-        if (phaseIndex > 1) phaseIndex = 1;
+        float phaseIndex = boss.Phase - 1; // 0 pour Phase 1 (gris), 1 pour Phase 2 (rouge)
+        phaseIndex = std::clamp(phaseIndex, 0.0f, 1.0f);
 
         if (assets.texture[9][phaseIndex].size() < 3) return;
 
@@ -191,20 +154,17 @@ namespace {
             400.0f,
             50.0f
         };
+        SDL_RenderTexture(rendu, texFond, nullptr, &pos); //Fond vide
 
-        //Fond vide
-        SDL_RenderTexture(rendu, texFond, nullptr, &pos);
-
-        //rouge rognée en foncion de la vie
-        float texW = 0.0f, texH = 0.0f;
-        SDL_GetTextureSize(texFill, &texW, &texH);
+        float texW = 0.0f;
+        float texH = 0.0f;
+        SDL_GetTextureSize(texFill, &texW, &texH);//rouge rognée en foncion de la vie
 
         const SDL_FRect redFill{ 0.0f, 0.0f, texW * ratio, texH };
         const SDL_FRect cadreFill{ pos.x, pos.y, pos.w * ratio, pos.h };
         SDL_RenderTexture(rendu, texFill, &redFill, &cadreFill);
 
-        // 3. Cadre et cœur par-dessus
-        SDL_RenderTexture(rendu, texCadre, nullptr, &pos);
+        SDL_RenderTexture(rendu, texCadre, nullptr, &pos); // Cadre et cœur par-dessus
     }
 }
 
@@ -213,7 +173,6 @@ void parallaxe(SDL_Renderer* rendu, BackGround* level, std::vector<BackGround::C
 {
 	Uint64 t64_2 = SDL_GetTicksNS();
 	int t2 = static_cast<int>(t64_2 / 1.0e7f);
-
 	for (auto& calque : *calques) {
 		calque.positionX = -std::fmod(t2 * calque.facteur, 800);
 		level->chargerCalques(rendu, calque);
@@ -254,43 +213,27 @@ bool dessiner(SDL_Renderer* rendu, Game& game, std::vector<BackGround::Calque>* 
 	}
     for (int i = 0; i < game.EnnemiData.size(); i++)
     {
-        if (!game.jouable)
+        if (game.jouable)
         {
-            continue;
-        }
+            std::unique_ptr<Enemy> &ennemi = game.EnnemiData[i];
 
-        auto& ennemi = game.EnnemiData[i];
-
-        if (ennemi->data_E.type == 6)
-        {
-            Boss* boss = dynamic_cast<Boss*>(ennemi.get());
-
-            if (boss == nullptr || !afficherBoss(rendu, assets, *boss))
+            if (ennemi->data_E.type == 6)
             {
-                return false;
+                Boss* boss = dynamic_cast<Boss*>(ennemi.get());
+
+                if (boss == nullptr || !afficherBoss(rendu, assets, *boss)) return false;
+                afficherBarreDeVieBoss(rendu, assets, *boss);
             }
-            afficherBarreDeVieBoss(rendu, assets, *boss);
-        }
-        else
-        {
-            if (!remplir(game, rendu, assets,
-                ennemi->data_E,
-                ennemi->data_E.type - 1,
-                ennemi->cd_attak))
+            else
             {
-                return false;
+                if (!remplir(game, rendu, assets,ennemi->data_E,ennemi->data_E.type - 1,ennemi->cd_attak)) return false;
             }
         }
+
     }
 
-
-	if (game.jouable && !remplir(game, rendu, assets, game.playerData, 0, 0)) {
-		return false;
-	}
-
-	if (!game.jouable && !(Buttons(game, rendu, assets, choix))) {
-		return false;
-	}
+	if (game.jouable && !remplir(game, rendu, assets, game.playerData, 0, 0)) return false;
+	if (!game.jouable && !(Buttons(game, rendu, assets, choix))) return false;
 	afficherParametre(rendu, game);
 	return SDL_RenderPresent(rendu);
 }

@@ -11,24 +11,12 @@
 std::vector<float> get_value(int type) {
 	std::vector<float> value;
 	switch (type) {
-		case 2: {
-			return value = { 50.0f, 50.0f, 100.0f, 1.0f, 1.0f };  // width, height, speed, life, damage
-		}
-		case 3: {
-			return value = { 50.0f, 50.0f, 120.0f, 2.0f, 2.0f };
-		}
-		case 4: {
-			return value = { 40.0f, 40.0f, 200.0f, 1.0f, 1.0f };
-		}
-		case 5: {
-			return value = { 10.0f, 70.0f, 50.0f, 6.0f, 1.0f };
-		}
-		case 6:
-		{
-			return value = { 200.0f, 500.0f, 0.0f, 200.0f, 3.0f };
-		}
+		case 2: return value = { 50.0f, 50.0f, 100.0f, 1.0f, 1.0f };  // width, height, speed, life, damage
+		case 3: return value = { 50.0f, 50.0f, 120.0f, 2.0f, 2.0f };
+		case 4: return value = { 40.0f, 40.0f, 200.0f, 1.0f, 1.0f };
+		case 5: return value = { 10.0f, 70.0f, 50.0f, 6.0f, 1.0f };
+		case 6:return value = { 200.0f, 500.0f, 0.0f, 200.0f, 3.0f };
 	}
-	
 	return value = {};
 }
 
@@ -44,7 +32,8 @@ int SetEnnemies(Game& game, std::vector<std::vector<float>> coordonnes, int prec
 		const Uint64 maintenant = SDL_GetTicksNS();
 		dt = static_cast<int>(game.Time);
 		std::vector<float> ennemiValue;
-
+		x = std::clamp(x, 0.0f, 800.0f - 50);
+		y = std::clamp(y, 0.0f, 600.0f - 50);
 		if (dt == time && (precedant-dt)<0) {
 			//type 2 = basic, type 3 = doubleShot, 4 = fastShot
 			if (type == 2) {
@@ -74,19 +63,13 @@ int SetEnnemies(Game& game, std::vector<std::vector<float>> coordonnes, int prec
 			dejaFait = true;
 		}
 	}
-	if (dejaFait == true) {
-		return dt;
-	}
-	else {
-		return precedant;
-	}
+	if (dejaFait == true) return dt;
+	else return precedant;
 }
 
 std::vector<std::vector<float>> ReadTXT(Game& game, const std::string& path, std::vector<std::vector<float>> coordonnes) {
 	std::ifstream file(path);
-	if (!file.is_open()) {
-		throw std::runtime_error("Impossible d'ouvrir le fichier : " + path);
-	}
+	if (!file.is_open()) throw std::runtime_error("Impossible d'ouvrir le fichier : " + path);
 	std::string b;
 	std::string line;
 	while (std::getline(file, line)) {
@@ -109,17 +92,12 @@ std::vector<std::vector<float>> ReadTXT(Game& game, const std::string& path, std
 
 void colisionCheck(Game& game, SoundArray& Songs)
 {
-	// Detection des collisions
 	for (int i = 0; i < game.bulletsData.size(); i++)
 	{
-		// Collision avec le joueur
 		if (game.invincible == false)
 		{
 			float precedant_life = game.playerData.life;
-
-			game.bulletsData[i].collisionDetection(
-				game.bulletsData[i].data_B, game.playerData);
-
+			game.bulletsData[i].collisionDetection(game.bulletsData[i].data_B, game.playerData);
 			game.player.Update(game.playerData);
 
 			if (game.playerData.life < precedant_life)
@@ -142,38 +120,24 @@ void colisionCheck(Game& game, SoundArray& Songs)
 				game.player.cd_invincible = game.Time + 3;
 			}
 		}
-
-		// Collision avec les ennemis
 		for (int y = 0; y < game.EnnemiData.size(); y++)
 		{
 			float precedant_life = game.EnnemiData[y]->data_E.life;
-
-			game.bulletsData[i].collisionDetection(
-				game.bulletsData[i].data_B,
-				game.EnnemiData[y]->data_E);
-
+			game.bulletsData[i].collisionDetection(game.bulletsData[i].data_B,game.EnnemiData[y]->data_E);
 			game.EnnemiData[y]->Update(game.EnnemiData[y]->data_E);
-
 			if (game.EnnemiData[y]->data_E.life < precedant_life)
 			{
-				auto& data = game.EnnemiData[y]->data_E;
-
+				Entity::entityData data = game.EnnemiData[y]->data_E;
+				
 				if (data.type == 6)
 				{
-					if (data.life <= 0)
-					{
-						Songs[BOSS_DEATH].Play();
-					}
-					else
-					{
-						Songs[BOSS_HIT].Play();
-					}
+					if (data.life <= 0) Songs[BOSS_DEATH].Play();
+					else Songs[BOSS_HIT].Play();
 				}
 				else
 				{
 					data.timer = 0;
 					data.animationFinished = false;
-
 					if (data.life <= 0)
 					{
 						data.etat = 3;
@@ -188,28 +152,17 @@ void colisionCheck(Game& game, SoundArray& Songs)
 			}
 		}
 	}
-
-	// Suppression des projectiles
 	for (int i = 0; i < game.bulletsData.size();)
 	{
-		if (!game.bulletsData[i].isAlive)
-		{
-			game.bulletsData.erase(game.bulletsData.begin() + i);
-		}
-		else
-		{
-			++i;
-		}
+		if (!game.bulletsData[i].isAlive)game.bulletsData.erase(game.bulletsData.begin() + i);
+		else ++i;
 	}
-
-	// Suppression des ennemis morts
 	for (int i = 0; i < game.EnnemiData.size();)
 	{
 		if (game.EnnemiData[i]->enemyDead &&(game.EnnemiData[i]->data_E.animationFinished || game.EnnemiData[i]->data_E.type == 6))
 		{
 			game.EnnemiData.erase(game.EnnemiData.begin() + i);
 			game.score += 10;
-
 			if (game.score == game.EnnemiVague * 10)
 			{
 				game.prochainNiveau = true;
@@ -219,16 +172,10 @@ void colisionCheck(Game& game, SoundArray& Songs)
 				game.jouable = false;
 			}
 		}
-		else
-		{
-			++i;
-		}
+		else ++i;
 	}
 
-	if (game.player.isDead &&
-		game.playerData.animationFinished &&
-		game.playerData.etat == 3 &&
-		!game.gameOver)
+	if (game.player.isDead &&game.playerData.animationFinished && game.playerData.etat == 3 && !game.gameOver)
 	{
 		game.gameOver = true;
 		game.LoadNiveau = false;
@@ -251,9 +198,8 @@ bool Pause(Game& game, SDL_Renderer& rendu, int choix, bool* Choisi)
 	{
 		recommencer(game);
 		return true;
-		// probleme avec game.TempsPerdu qui est reinitialiser
 	}
-	else if (*Choisi == true && choix == 0) // coninuer bleu
+	else if (*Choisi == true && choix == 0 && !victoire(game)) // coninuer
 	{
 		return true;
 	}
@@ -299,31 +245,19 @@ bool Pause(Game& game, SDL_Renderer& rendu, int choix, bool* Choisi)
 	return false;
 }
 
-void run(Game& game, int dx, int dy, float secondes,
-	SDL_Renderer& rendu, bool* PlayerShoot, bool* EnnemyShoot,
-	std::vector<std::vector<float>> coordonnes, SoundArray& Songs)
+void run(Game& game, int dx, int dy, float secondes, SDL_Renderer& rendu, bool* PlayerShoot, bool* EnnemyShoot, std::vector<std::vector<float>> coordonnes, SoundArray& Songs)
 {
 	game.precedant = SetEnnemies(game, coordonnes, game.precedant);
-
-	if (!game.player.isDead)
-	{
-		game.player.Move(secondes, dx, dy, game.playerData);
-	}
-
-	if (game.player.cd_invincible <= game.Time)
-	{
-		game.invincible = false;
-	}
+	if (!game.player.isDead) game.player.Move(secondes, dx, dy, game.playerData);
+	if (game.player.cd_invincible <= game.Time)game.invincible = false;
 
 	if (*PlayerShoot)
 	{
 		*PlayerShoot = false;
-
 		if (!game.player.isDead)
 		{
 			Bullet bullet(game.player.shoot(game.playerData));
 			game.bulletsData.push_back(bullet);
-
 			if (game.playerData.etat < 2)
 			{
 				game.playerData.etat = 1;
@@ -335,10 +269,11 @@ void run(Game& game, int dx, int dy, float secondes,
 
 	for (int i = 0; i < game.EnnemiData.size(); i++)
 	{
-		auto& ennemi = game.EnnemiData[i];
-		auto& data = ennemi->data_E;
+		std::unique_ptr<Enemy>& ennemi = game.EnnemiData[i];
+		Entity::entityData data = ennemi->data_E;
+		
 
-		if (ennemi->enemyDead || data.life <= 0)
+		if (!ennemi->enemyDead || !data.life <= 0)
 		{
 			continue;
 		}
@@ -382,14 +317,10 @@ void run(Game& game, int dx, int dy, float secondes,
 
 		case 6:
 		{
-			Boss* boss = dynamic_cast<Boss*>(ennemi.get());
+			Boss* boss = dynamic_cast<Boss*>(ennemi.get()); // car boss a une fonction attaque que les ennemi n'ont pas
 			if (boss != nullptr)
 			{
-				game.bulletsData = boss->Attaque(
-					boss->data_E,
-					game.playerData,
-					game.bulletsData);
-
+				game.bulletsData = boss->Attaque(boss->data_E,game.playerData,game.bulletsData);
 				float cooldown = boss->Phase = 2.0f;
 				boss->cd_attak = game.Time + cooldown;
 			}
@@ -400,8 +331,7 @@ void run(Game& game, int dx, int dy, float secondes,
 	*EnnemyShoot = false;
 	for (int i = 0; i < game.bulletsData.size(); i++)
 	{
-		auto& bullet = game.bulletsData[i];
-
+		Bullet bullet = game.bulletsData[i];
 		bullet.Move(secondes, dx, dy, bullet.data_B);
 		bullet.Update(bullet.data_B);
 	}

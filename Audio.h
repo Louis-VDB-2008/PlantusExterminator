@@ -5,25 +5,21 @@
 
 class Audio
 {
-private:
-    std::vector<SDL_AudioStream*> streams;
-    SDL_AudioSpec spec{};
-
-    Uint8* buffer = nullptr;
-    Uint32 length = 0;
-
 public:
-    Audio() = default;
-    Audio(const Audio&) = delete;
-    Audio& operator=(const Audio&) = delete;
 
-    bool Load(const std::filesystem::path& path);
+    Audio() = default;
+    ~Audio();
+    std::vector<SDL_AudioStream*> streams; //vector de sons jouer actuellement
+    SDL_AudioSpec spec{}; // Contient les informations du son.
+
+    Uint8* buffer = nullptr; // Pointeur vers le buffer des données audio.
+    Uint32 length = 0; // Taille du buffer
 
     void Play();
     void Stop();
     void Update();
-
+    bool Load(const std::filesystem::path& path);
     bool IsPlaying() const;
 
-    ~Audio();
+
 };

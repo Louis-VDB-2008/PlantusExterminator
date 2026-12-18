@@ -47,15 +47,14 @@ int main()
 			.parent_path()
 			.parent_path()
 			.parent_path();
+		Songs[BOSS_DEATH].Load(racine / "assets/Sounds/Boss_death.wav");
+		Songs[BOSS_HIT].Load(racine / "assets/Sounds/Boss_hit.wav");
 
-		Songs[BOSS_DEATH].Load(racine / "assets/Boss_death.wav");
-		Songs[BOSS_HIT].Load(racine / "assets/Boss_hit.wav");
+		Songs[PLAYER_DEATH].Load(racine / "assets/Sounds/Player_death.wav");
+		Songs[PLAYER_HIT].Load(racine / "assets/Sounds/Player_hit.wav");
 
-		Songs[PLAYER_DEATH].Load(racine / "assets/Player_death.wav");
-		Songs[PLAYER_HIT].Load(racine / "assets/Player_hit.wav");
-
-		Songs[ENEMI_DEATH].Load(racine / "assets/Enemi_death.wav");
-		Songs[ENEMI_HIT].Load(racine / "assets/Enemi_hit.wav");
+		Songs[ENEMI_DEATH].Load(racine / "assets/Sounds/Enemi_death.wav");
+		Songs[ENEMI_HIT].Load(racine / "assets/Sounds/Enemi_hit.wav");
 	}
 
 	bool PlayerShoot = false;

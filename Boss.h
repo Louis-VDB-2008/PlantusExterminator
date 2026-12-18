@@ -14,7 +14,7 @@ public:
 	Entity::entityData big_shoot(Entity::entityData data_E);
 	void Slow(Entity::entityData& data_target);
 
-	std::vector<Bullet> Attaque(Entity::entityData& data, Entity::entityData& data_target, std::vector<Bullet> bullet);   //call diferent pattern based on the actual state
+	std::vector<Bullet> Attaque(Entity::entityData& data, Entity::entityData& data_target, std::vector<Bullet> bullet);   //diferent pattern en fonction de la phase
 
 	std::vector<Bullet> attack_phase1(Entity::entityData& data, std::vector<Bullet> bullet);
 	std::vector<Bullet> attack_phase2(Entity::entityData& data, Entity::entityData& data_target, std::vector<Bullet> bulletV);

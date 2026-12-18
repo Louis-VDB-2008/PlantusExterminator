@@ -30,7 +30,7 @@ enum SoundType
     SOUND_COUNT
 };
 
-using SoundArray = std::array<Audio, SOUND_COUNT>;
+using SoundArray = std::array<Audio, SOUND_COUNT>; // tablea d'audio
 
 struct Game {
     Player player;
@@ -53,7 +53,6 @@ struct Game {
 
 void recommencer(Game& game);
 bool Pause(Game& game, SDL_Renderer& rendu, int choix, bool* Choisi);
-bool Victoire(Game& game);
 void run(Game& game, int dx, int dy, float secondes, SDL_Renderer& rendu, bool* PlayerShoot, bool* EnnemyShoot, std::vector<std::vector<float>> coordonnes, SoundArray& Songs);
 int SetEnnemies(Game& game, std::vector<std::vector<float>> coordonnes, int precedant);
 bool victoire(const Game& game);

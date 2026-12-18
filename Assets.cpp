@@ -4,9 +4,7 @@
 #include <filesystem>
 
 bool Assets::ChargerNiveau(SDL_Renderer* rendu, Assets& assets, int niveaux) {
-	for (int i = 0; i < assets.niveau.size(); ++i) {
-		SDL_DestroyTexture((assets.niveau)[i].texture);
-	}
+	for (int i = 0; i < assets.niveau.size(); ++i) SDL_DestroyTexture((assets.niveau)[i].texture);
 	assets.niveau.clear();
 	int a = 3;
 	switch (niveaux){
@@ -54,9 +52,7 @@ bool Assets::ChargerNiveau(SDL_Renderer* rendu, Assets& assets, int niveaux) {
 		}
 	}
 	else SDL_Log("Chemin de base : %s", SDL_GetError());
-	if (niveaux != 10 && niveaux != 0) {
-		return true;
-	}
+	if (niveaux != 10 && niveaux != 0) return true; // jouable
 	else return false;
 }
 
@@ -126,20 +122,15 @@ bool Assets::ChargerAssets(SDL_Renderer* rendu, Assets& assets)
 		}
 		for (int i = 0; i < 2; i++)
 		{
-			std::string dossier = std::string(chemin)
-				+ "assets/Boss/Phase"
-				+ std::to_string(i + 1) + "/";
+			std::string dossier = std::string(chemin)+ "assets/Boss/Phase" + std::to_string(i + 1) + "/";
 
-			Boss[i].push_back(
-				IMG_LoadTexture(rendu, (dossier + "Idle.png").c_str()));
+			Boss[i].push_back(IMG_LoadTexture(rendu, (dossier + "Idle.png").c_str()));
 
-			Boss[i].push_back(
-				IMG_LoadTexture(rendu, (dossier + "Attack.png").c_str()));
+			Boss[i].push_back(IMG_LoadTexture(rendu, (dossier + "Attack.png").c_str()));
 
 			if (i == 1)
 			{
-				Boss[i].push_back(
-					IMG_LoadTexture(rendu, (dossier + "Slow.png").c_str()));
+				Boss[i].push_back(IMG_LoadTexture(rendu, (dossier + "Slow.png").c_str()));
 			}
 		}
 		std::string cheminSpecial = "assets/Button/Selectionner";
@@ -173,15 +164,15 @@ bool Assets::ChargerAssets(SDL_Renderer* rendu, Assets& assets)
 		std::vector<SDL_Texture*> BarPhase2;
 		std::array<std::vector<SDL_Texture*>, 4> BossLifeBar{ BarPhase1, BarPhase2 };
 
-		// Chargement des images 1.png, 2.png, 3.png (Phase 1)
-		for (int i = 1; i <= 3; i++) {
+		
+		for (int i = 1; i <= 3; i++) {// Chargement des images 1.png, 2.png, 3.png (Phase 1)
 			std::string cheminBar = std::string(chemin) + "assets/healthbar/" + std::to_string(i) + ".png";
 			SDL_Texture* img = IMG_LoadTexture(rendu, cheminBar.c_str());
 			if (img != nullptr) BossLifeBar[0].push_back(img);
 		}
 
-		// Chargement des images 4.png, 5.png, 6.png (Phase 2)
-		for (int i = 4; i <= 6; i++) {
+		
+		for (int i = 4; i <= 6; i++) {// Chargement des images 4.png, 5.png, 6.png (Phase 2)
 			std::string cheminBar = std::string(chemin) + "assets/healthbar/" + std::to_string(i) + ".png";
 			SDL_Texture* img = IMG_LoadTexture(rendu, cheminBar.c_str());
 			if (img != nullptr) BossLifeBar[1].push_back(img);

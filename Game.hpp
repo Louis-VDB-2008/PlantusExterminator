@@ -30,7 +30,7 @@ enum SoundType
     SOUND_COUNT
 };
 
-using SoundArray = std::array<Audio, SOUND_COUNT>; // tablea d'audio
+using SoundArray = std::array<Audio, SOUND_COUNT>; // tablea d'audio avec comme nom SoundArray
 
 struct Game {
     Player player;

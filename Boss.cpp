@@ -47,7 +47,7 @@ Entity::entityData Boss::big_shoot(Entity::entityData data_E)
 {
 	Entity::entityData bulletData{
 		data_E.position_x + data_E.width / 2,
-		data_E.position_y + rand() % static_cast<int>(data_E.height) / 2,
+		data_E.position_y + rand() % static_cast<int>(data_E.height),
 		600,
 		70,
 		100.0f,
